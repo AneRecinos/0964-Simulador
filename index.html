@@ -60,10 +60,9 @@
     }
     .mono { font-family: var(--mono); }
 
-    /* Layout */
     .app-shell {
       display: grid;
-      grid-template-columns: 270px 1fr;
+      grid-template-columns: 280px 1fr;
       min-height: 100vh;
     }
     @media (max-width: 960px) {
@@ -74,14 +73,14 @@
     .sidebar {
       background: var(--bg-elevated);
       border-right: 1px solid var(--border);
-      padding: 18px 14px;
+      padding: 16px 14px;
       position: sticky;
       top: 0;
       height: 100vh;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 10px;
     }
 
     .brand {
@@ -108,7 +107,7 @@
       background: transparent;
       border: 1px solid transparent;
       color: var(--fg);
-      padding: 10px 12px;
+      padding: 9px 11px;
       border-radius: 10px;
       cursor: pointer;
       display: flex;
@@ -141,7 +140,7 @@
 
     .main-area {
       padding: 22px 26px 48px;
-      max-width: 1220px;
+      max-width: 1260px;
       width: 100%;
       margin: 0 auto;
     }
@@ -155,14 +154,13 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       padding-bottom: 14px;
       border-bottom: 1px solid var(--border);
     }
-    .module-title { font-size: 22px; font-weight: 700; margin: 0; }
+    .module-title { font-size: 21px; font-weight: 700; margin: 0; }
     .module-desc { font-size: 13px; color: var(--muted); margin: 3px 0 0; }
 
-    /* Cards & Controls */
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -225,11 +223,6 @@
     }
     .btn-primary:hover { background: var(--primary-hover); }
     .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 7px; }
-    .btn-pill.active-pill {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
 
     .pill-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 
@@ -298,7 +291,6 @@
       font-size: 15px;
       cursor: pointer;
       display: inline-flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
       transition: all 0.12s;
@@ -349,6 +341,20 @@
     .kmap-cell.val-1 { background: var(--accent-soft); color: var(--accent); }
     .kmap-cell:hover { outline: 2px solid var(--primary); }
 
+    .group-card {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      cursor: pointer;
+      transition: all 0.15s;
+      margin-bottom: 8px;
+    }
+    .group-card:hover, .group-card.active-group {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-soft);
+    }
+
     svg text { user-select: none; }
   </style>
 </head>
@@ -358,7 +364,7 @@
   <aside class="sidebar">
     <div class="brand">
       <div class="brand-title">Org. Computacional (0964)</div>
-      <div class="brand-sub">USAC • Ing. Carlos Lozano • Días 1–3</div>
+      <div class="brand-sub">USAC • Ing. Carlos Lozano • Días 1–4</div>
     </div>
 
     <div class="nav-group-label">Día 1 • Sistemas Numéricos</div>
@@ -375,21 +381,21 @@
       <span class="nav-badge">M2</span>
       <div>
         <div>Complementos r y (r − 1)</div>
-        <div style="font-size:12px;color:var(--muted)">C1, C2, C7, C8, C9, C10, C15, C16 y cualquier base</div>
+        <div style="font-size:12px;color:var(--muted)">C1, C2, C7, C8, C9, C10, C15, C16 y más</div>
       </div>
     </button>
     <button class="nav-btn" data-mod="mod3" onclick="switchModule('mod3')">
       <span class="nav-badge">M3</span>
       <div>
         <div>Aritmética con Signo y ALU</div>
-        <div style="font-size:12px;color:var(--muted)">C2, C1, Signo-Magnitud y detección de Overflow</div>
+        <div style="font-size:12px;color:var(--muted)">C2, C1, Signo-Magnitud y Overflow</div>
       </div>
     </button>
     <button class="nav-btn" data-mod="mod4" onclick="switchModule('mod4')">
       <span class="nav-badge">M4</span>
       <div>
         <div>Códigos BCD, Gray y ASCII</div>
-        <div style="font-size:12px;color:var(--muted)">BCD +6, Exceso-3, Aiken 2421, Hamming y Paridad</div>
+        <div style="font-size:12px;color:var(--muted)">BCD +6, Exceso-3, Aiken, Hamming y Paridad</div>
       </div>
     </button>
 
@@ -397,15 +403,24 @@
     <button class="nav-btn" data-mod="mod5" onclick="switchModule('mod5')">
       <span class="nav-badge">M5</span>
       <div>
-        <div>Álgebra de Boole y Tablas</div>
-        <div style="font-size:12px;color:var(--muted)">Evaluador, De Morgan, Dual, K-Map y Quine-McCluskey</div>
+        <div>Tablas de Verdad y Boole</div>
+        <div style="font-size:12px;color:var(--muted)">Tabla paso a paso, SOP/POS, Dual y De Morgan</div>
       </div>
     </button>
     <button class="nav-btn" data-mod="mod6" onclick="switchModule('mod6')">
       <span class="nav-badge">M6</span>
       <div>
         <div>Compuertas y Circuitos SVG</div>
-        <div style="font-size:12px;color:var(--muted)">Simulador interactivo y síntesis 100% NAND / NOR</div>
+        <div style="font-size:12px;color:var(--muted)">Simulador en vivo y síntesis 100% NAND / NOR</div>
+      </div>
+    </button>
+
+    <div class="nav-group-label">Día 4 • Simplificación Gráfica</div>
+    <button class="nav-btn" data-mod="mod7" onclick="switchModule('mod7')">
+      <span class="nav-badge">M7</span>
+      <div>
+        <div>Mapas de Karnaugh y Q-M</div>
+        <div style="font-size:12px;color:var(--muted)">Lazos 2–5 vars, Don't Care, EPIs y Riesgos</div>
       </div>
     </button>
 
@@ -485,7 +500,7 @@
 
         <div id="m1Error" class="alert alert-danger hidden"></div>
 
-        <div class="grid-4" style="margin-bottom:16px;" id="m1SummaryCards">
+        <div class="grid-4" style="margin-bottom:16px;">
           <div class="stat-box"><div class="stat-label">Resultado Base Destino</div><div class="stat-value" id="m1ResTarget">—</div></div>
           <div class="stat-box"><div class="stat-label">Binario (Base 2)</div><div class="stat-value" id="m1ResBin">—</div></div>
           <div class="stat-box"><div class="stat-label">Octal (Base 8)</div><div class="stat-value" id="m1ResOct">—</div></div>
@@ -509,7 +524,6 @@
         </div>
       </div>
 
-      <!-- Subtab 2: Ecuaciones de base y comparador -->
       <div id="m1-eq" class="m1-sub hidden">
         <div class="grid-2">
           <div class="card">
@@ -538,7 +552,6 @@
         </div>
       </div>
 
-      <!-- Subtab 3: Bus de direcciones -->
       <div id="m1-bus" class="m1-sub hidden">
         <div class="card">
           <div class="card-title">
@@ -594,7 +607,6 @@
           </div>
         </div>
       </div>
-
       <div id="m2Out"></div>
     </section>
 
@@ -618,35 +630,14 @@
             </div>
           </div>
           <div class="grid-4">
-            <div>
-              <label>Operando A (decimal)</label>
-              <input type="number" id="m3A" value="84" oninput="calcM3()">
-            </div>
-            <div>
-              <label>Operación</label>
-              <select id="m3Op" onchange="calcM3()">
-                <option value="+">Suma (A + B)</option>
-                <option value="-" selected>Resta (A − B)</option>
-              </select>
-            </div>
-            <div>
-              <label>Operando B (decimal)</label>
-              <input type="number" id="m3B" value="52" oninput="calcM3()">
-            </div>
+            <div><label>Operando A (decimal)</label><input type="number" id="m3A" value="84" oninput="calcM3()"></div>
+            <div><label>Operación</label><select id="m3Op" onchange="calcM3()"><option value="+">Suma (A + B)</option><option value="-" selected>Resta (A − B)</option></select></div>
+            <div><label>Operando B (decimal)</label><input type="number" id="m3B" value="52" oninput="calcM3()"></div>
             <div>
               <label>Sistema &amp; Ancho (n bits)</label>
               <div style="display:flex;gap:6px;">
-                <select id="m3Sys" onchange="calcM3()">
-                  <option value="c2" selected>Complemento a 2 (C₂)</option>
-                  <option value="c1">Complemento a 1 (C₁)</option>
-                  <option value="sm">Signo-Magnitud</option>
-                </select>
-                <select id="m3Bits" onchange="calcM3()" style="width:92px;">
-                  <option value="4">4 bits</option>
-                  <option value="8" selected>8 bits</option>
-                  <option value="12">12 bits</option>
-                  <option value="16">16 bits</option>
-                </select>
+                <select id="m3Sys" onchange="calcM3()"><option value="c2" selected>Complemento a 2 (C₂)</option><option value="c1">Complemento a 1 (C₁)</option><option value="sm">Signo-Magnitud</option></select>
+                <select id="m3Bits" onchange="calcM3()" style="width:92px;"><option value="4">4 bits</option><option value="8" selected>8 bits</option><option value="12">12 bits</option><option value="16">16 bits</option></select>
               </div>
             </div>
           </div>
@@ -665,10 +656,7 @@
             </div>
           </div>
           <div class="grid-2" style="margin-bottom:12px;">
-            <div>
-              <label>Patrón binario (4 a 32 bits)</label>
-              <input type="text" id="m3PatInput" class="mono" value="10011011" oninput="renderM3Inspector()">
-            </div>
+            <div><label>Patrón binario (4 a 32 bits)</label><input type="text" id="m3PatInput" class="mono" value="10011011" oninput="renderM3Inspector()"></div>
             <div style="display:flex;align-items:flex-end;gap:8px;">
               <button class="btn btn-sm" onclick="invertM3Pattern()">Invertir bits (C₁)</button>
               <button class="btn btn-sm" onclick="c2M3Pattern()">Aplicar C₂</button>
@@ -692,20 +680,13 @@
       <div id="m4-bcd" class="m4-sub">
         <div class="grid-2">
           <div class="card">
-            <div class="card-title">
-              <span>Codificador Decimal → BCD / Exceso-3 / 2421</span>
-              <button class="btn btn-sm" onclick="setVal('m4DecIn','947.58');calcM4Codes()">Ej. 947.58</button>
-            </div>
+            <div class="card-title"><span>Codificador Decimal → BCD / Exceso-3 / 2421</span><button class="btn btn-sm" onclick="setVal('m4DecIn','947.58');calcM4Codes()">Ej. 947.58</button></div>
             <label>Número decimal (entero o con punto)</label>
             <input type="text" id="m4DecIn" class="mono" value="947.58" oninput="calcM4Codes()">
             <div id="m4CodesOut" style="margin-top:12px;"></div>
           </div>
-
           <div class="card">
-            <div class="card-title">
-              <span>Validador de Trama BCD 8421</span>
-              <button class="btn btn-sm" onclick="setVal('m4BcdCheck','1001 1010 0101 1100');checkBcdFrame()">Ej. Tarea 3.4</button>
-            </div>
+            <div class="card-title"><span>Validador de Trama BCD 8421</span><button class="btn btn-sm" onclick="setVal('m4BcdCheck','1001 1010 0101 1100');checkBcdFrame()">Ej. Tarea 3.4</button></div>
             <label>Trama binaria en bloques de 4 bits</label>
             <input type="text" id="m4BcdCheck" class="mono" value="1001 1010 0101 1100" oninput="checkBcdFrame()">
             <div id="m4BcdCheckOut" style="margin-top:12px;"></div>
@@ -727,13 +708,7 @@
           <div class="grid-3">
             <div><label>Operando M (entero ≥ 0)</label><input type="number" id="m4MathA" min="0" value="786" oninput="calcM4Math()"></div>
             <div><label>Operando N (entero ≥ 0)</label><input type="number" id="m4MathB" min="0" value="459" oninput="calcM4Math()"></div>
-            <div>
-              <label>Modo de Operación</label>
-              <select id="m4MathMode" onchange="calcM4Math()">
-                <option value="bcd" selected>Suma en BCD 8421 (Corrección +6)</option>
-                <option value="ex3">Resta M − N en Exceso-3 (C₉ autocomplementario)</option>
-              </select>
-            </div>
+            <div><label>Modo de Operación</label><select id="m4MathMode" onchange="calcM4Math()"><option value="bcd" selected>Suma en BCD 8421 (Corrección +6)</option><option value="ex3">Resta M − N en Exceso-3 (C₉ autocomplementario)</option></select></div>
           </div>
           <div id="m4MathOut" style="margin-top:14px;"></div>
         </div>
@@ -751,22 +726,12 @@
             </div>
             <div class="grid-2">
               <div><label>Cadena de bits</label><input type="text" id="m4GrayIn" class="mono" value="10110110" oninput="calcM4Gray()"></div>
-              <div>
-                <label>Dirección</label>
-                <select id="m4GrayDir" onchange="calcM4Gray()">
-                  <option value="b2g">Binario Natural → Código Gray</option>
-                  <option value="g2b">Código Gray → Binario Natural</option>
-                </select>
-              </div>
+              <div><label>Dirección</label><select id="m4GrayDir" onchange="calcM4Gray()"><option value="b2g">Binario Natural → Código Gray</option><option value="g2b">Código Gray → Binario Natural</option></select></div>
             </div>
             <div id="m4GrayOut" style="margin-top:12px;"></div>
           </div>
-
           <div class="card">
-            <div class="card-title">
-              <span>Distancia de Hamming entre dos Tramas</span>
-              <button class="btn btn-sm" onclick="setVal('m4HamA','10110100');setVal('m4HamB','11100111');calcHamming()">Ej. Tarea 4.4</button>
-            </div>
+            <div class="card-title"><span>Distancia de Hamming entre dos Tramas</span><button class="btn btn-sm" onclick="setVal('m4HamA','10110100');setVal('m4HamB','11100111');calcHamming()">Ej. Tarea 4.4</button></div>
             <div class="grid-2">
               <div><label>Palabra A</label><input type="text" id="m4HamA" class="mono" value="10110100" oninput="calcHamming()"></div>
               <div><label>Palabra B</label><input type="text" id="m4HamB" class="mono" value="11100111" oninput="calcHamming()"></div>
@@ -792,35 +757,36 @@
       </div>
     </section>
 
-    <!-- ==================== MODULO 5 ==================== -->
+    <!-- ==================== MODULO 5: TABLAS DE VERDAD Y BOOLE ==================== -->
     <section id="mod5" class="mod-section hidden">
       <div class="card">
         <div class="card-title">
-          <span>Evaluador y Simplificador de Cualquier Expresión Booleana</span>
+          <span>Generador de Tablas de Verdad Paso a Paso y Evaluador Booleano</span>
           <div class="pill-row">
+            <button class="btn btn-sm" onclick="m5Preset('(A ^ B) * (C + D\') + A\' * C * D')">Tarea 3 (1.1)</button>
+            <button class="btn btn-sm" onclick="m5Preset('((X\' + Y) ^ (Y * Z\'))\'')">Tarea 3 (1.5)</button>
             <button class="btn btn-sm" onclick="m5Preset('A\'BC + AB\'C + ABC\' + ABC')">Mayoría (Clase)</button>
-            <button class="btn btn-sm" onclick="m5Preset('(A ^ B) * (C + D\') + A\' * C * D')">Tarea 1.1</button>
-            <button class="btn btn-sm" onclick="m5Preset('((X\' + Y) ^ (Y * Z\'))\'')">Tarea 1.5</button>
             <button class="btn btn-sm" onclick="m5Preset('[(A\' + B*C)\' * (D + E\'*F)\' + (A*D\')\' ]\'')">De Morgan 3.3</button>
-            <button class="btn btn-sm" onclick="m5Preset('A\'B\'C\'D\' + A\'B\'C\'D + A\'BC\'D + A\'BCD + AB\'C\'D\' + AB\'C\'D + ABC\'D + ABCD')">Tarea 4.1</button>
+            <button class="btn btn-sm" onclick="m5Preset('A\'B + BC\' + AC')">Tarea 4 (1.1)</button>
           </div>
         </div>
 
         <div style="margin-bottom:8px;">
-          <label>Expresión F (variables hasta 6, ej. A, B, C, D o S3, S2, S1, S0)</label>
-          <input type="text" id="m5ExprF" class="mono" value="A'BC + AB'C + ABC' + ABC" oninput="calcM5()">
+          <label>Ingresa cualquier operación booleana F (soporta variables como A,B,C,D o S3,S2,S1,S0; operadores ', !, ~, ·, *, +, ⊕, ^, ⊙, →)</label>
+          <input type="text" id="m5ExprF" class="mono" value="(A ^ B) * (C + D') + A' * C * D" oninput="calcM5()">
         </div>
 
         <div class="pill-row" style="margin-bottom:12px;">
           <span style="font-size:12px;color:var(--muted)">Insertar símbolo:</span>
-          <button class="btn btn-sm mono" onclick="insertSym('m5ExprF','\'')">'</button>
+          <button class="btn btn-sm mono" onclick="insertSym('m5ExprF','\'')">' (NOT)</button>
           <button class="btn btn-sm mono" onclick="insertSym('m5ExprF',' · ')">· (AND)</button>
           <button class="btn btn-sm mono" onclick="insertSym('m5ExprF',' + ')">+ (OR)</button>
           <button class="btn btn-sm mono" onclick="insertSym('m5ExprF',' ⊕ ')">⊕ (XOR)</button>
           <button class="btn btn-sm mono" onclick="insertSym('m5ExprF',' ⊙ ')">⊙ (XNOR)</button>
           <button class="btn btn-sm mono" onclick="insertSym('m5ExprF',' -> ')">→ (Implica)</button>
           <button class="btn btn-sm mono" onclick="insertSym('m5ExprF','()')">( )</button>
-          <button class="btn btn-sm btn-primary" onclick="sendToCircuit()">Enviar al Simulador de Circuitos (M6) →</button>
+          <button class="btn btn-sm btn-primary" onclick="sendToKmap()">Resolver en Mapa K (M7) →</button>
+          <button class="btn btn-sm" onclick="sendToCircuit()">Dibujar Circuito (M6) →</button>
         </div>
 
         <div class="grid-2">
@@ -831,6 +797,9 @@
           <div style="display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap;">
             <button class="btn btn-sm" onclick="setVal('m5ExprF','(A -> B) * (B -> C)');setVal('m5ExprG','A -> C');calcM5()">Probar Tarea 1.3</button>
             <button class="btn btn-sm" onclick="setVal('m5ExprF','(A + B)(B + C)(C + A)');setVal('m5ExprG','AB + BC + CA');calcM5()">Auto-dual 3.5</button>
+            <label style="display:inline-flex;align-items:center;gap:6px;margin:0;cursor:pointer;color:var(--fg);">
+              <input type="checkbox" id="m5ShowSteps" checked onchange="calcM5()" style="width:auto;"> Mostrar columnas intermedias
+            </label>
           </div>
         </div>
       </div>
@@ -838,9 +807,18 @@
       <div id="m5Error" class="alert alert-danger hidden"></div>
       <div id="m5EquivAlert" class="hidden"></div>
 
+      <!-- TABLA DE VERDAD PROTAGONISTA -->
+      <div class="card">
+        <div class="card-title">
+          <span>Tabla de Verdad Completa (Evaluación por Sub-operaciones + Minitérminos / Maxitérminos)</span>
+          <span id="m5TableStats" class="tag tag-green"></span>
+        </div>
+        <div id="m5TruthOut"></div>
+      </div>
+
       <div class="grid-2">
         <div class="card">
-          <div class="card-title"><span>Simplificación Mínima (Quine-McCluskey) &amp; Formas Canónicas</span></div>
+          <div class="card-title"><span>Formas Canónicas (SOP / POS) y Forma Mínima</span></div>
           <div id="m5SimpOut"></div>
         </div>
         <div class="card">
@@ -848,23 +826,9 @@
           <div id="m5AlgebraOut"></div>
         </div>
       </div>
-
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-title">
-            <span>Tabla de Verdad Interactiva</span>
-            <span style="font-size:12px;color:var(--muted)">Haz clic en la salida F para editar filas manualmente</span>
-          </div>
-          <div id="m5TruthOut"></div>
-        </div>
-        <div class="card">
-          <div class="card-title"><span>Mapa de Karnaugh (2, 3 o 4 variables)</span></div>
-          <div id="m5KmapOut"></div>
-        </div>
-      </div>
     </section>
 
-    <!-- ==================== MODULO 6 ==================== -->
+    <!-- ==================== MODULO 6: COMPUERTAS Y CIRCUITOS ==================== -->
     <section id="mod6" class="mod-section hidden">
       <div class="subtabs">
         <button class="subtab-btn active" onclick="switchSubtab('mod6','m6-synth',this)">1. Sintetizador de Circuitos SVG (Estándar / Solo NAND / Solo NOR)</button>
@@ -934,7 +898,7 @@
 
         <div class="card">
           <div class="card-title"><span>Alerta de Diseño: Demostración Interactiva de No-Asociatividad de NAND / NOR</span></div>
-          <p style="font-size:13px;color:var(--muted);margin-top:0;">En clase se advierte que <code>((A + B)' + C)' ≠ (A + B + C)'</code>. Haz clic en A, B, C para comprobar exactamente en qué combinaciones difieren.</p>
+          <p style="font-size:13px;color:var(--muted);margin-top:0;">En clase se advierte que <code>((A + B)' + C)' ≠ (A + B + C)'</code>.</p>
           <div id="m6AssocDemo"></div>
         </div>
       </div>
@@ -964,41 +928,165 @@
         </div>
       </div>
     </section>
+
+    <!-- ==================== MODULO 7: KARNAUGH Y QUINE-MCCLUSKEY (DÍA 4) ==================== -->
+    <section id="mod7" class="mod-section hidden">
+      <div class="subtabs">
+        <button class="subtab-btn active" onclick="switchSubtab('mod7','m7-kmap',this)">1. Mapa de Karnaugh Visual (2–5 Variables, Lazos y Don't Care)</button>
+        <button class="subtab-btn" onclick="switchSubtab('mod7','m7-qm',this)">2. Método Tabular Completo de Quine-McCluskey</button>
+        <button class="subtab-btn" onclick="switchSubtab('mod7','m7-guide',this)">3. Guía Rápida: SOP vs POS y Reglas de Agrupación</button>
+      </div>
+
+      <!-- Entrada compartida de Módulo 7 -->
+      <div class="card">
+        <div class="card-title">
+          <span>Configurar Problema (Minitérminos Σm, Maxitérminos ΠM, Expresión o Clic en Celdas)</span>
+          <div class="pill-row">
+            <span style="font-size:12px;color:var(--muted)">Ejemplos Día 4:</span>
+            <button class="btn btn-sm" onclick="m7PresetSop(4,'0,1,2,5,8,9,10','')">Clase 4 var (4 esquinas)</button>
+            <button class="btn btn-sm" onclick="m7PresetSop(4,'1,3,7,11,15','0,2,5')">Don't Care (Clase)</button>
+            <button class="btn btn-sm" onclick="m7PresetSop(4,'0,1,3,7,8,12,14,15','')">Cíclica (Tarea 2.4)</button>
+            <button class="btn btn-sm" onclick="m7PresetSop(5,'0,2,4,6,9,11,13,15,17,21,25,27,29,31','')">5 Vars (Tarea 3.4)</button>
+            <button class="btn btn-sm" onclick="m7PresetSop(4,'0,1,2,5,6,7,8,9,10,14','')">Q-M (Tarea 4.1)</button>
+            <button class="btn btn-sm" onclick="m7PresetExpr('A\'B + AC')">Hazard (Tarea 4.3)</button>
+          </div>
+        </div>
+
+        <div class="grid-4" style="margin-bottom:10px;">
+          <div>
+            <label>Número de Variables</label>
+            <select id="m7VarsCount" onchange="m7RebuildDefaults()">
+              <option value="2">2 variables (A, B)</option>
+              <option value="3">3 variables (A, B, C)</option>
+              <option value="4" selected>4 variables (A, B, C, D)</option>
+              <option value="5">5 variables (A, B, C, D, E)</option>
+            </select>
+          </div>
+          <div>
+            <label>Nombres de Variables (separados por coma)</label>
+            <input type="text" id="m7VarNames" class="mono" value="A,B,C,D" oninput="m7ApplyInput()">
+          </div>
+          <div>
+            <label>Tipo de Entrada</label>
+            <select id="m7InputType" onchange="m7ToggleInputType()">
+              <option value="sop" selected>Minitérminos Σm + Don't Care d</option>
+              <option value="pos">Maxitérminos ΠM + Don't Care d</option>
+              <option value="expr">Expresión Booleana</option>
+            </select>
+          </div>
+          <div>
+            <label>Objetivo de Agrupación</label>
+            <select id="m7Goal" onchange="m7Solve()">
+              <option value="sop" selected>SOP Mínima (Agrupar 1s)</option>
+              <option value="pos">POS Mínima (Agrupar 0s)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="m7RowMinterms" class="grid-2">
+          <div>
+            <label id="m7MainListLabel">Minitérminos Σm (índices separados por coma)</label>
+            <input type="text" id="m7MainList" class="mono" value="0,1,2,5,8,9,10" oninput="m7ApplyInput()">
+          </div>
+          <div>
+            <label>Condiciones Don't Care d(...) (opcional, se marcan como X)</label>
+            <input type="text" id="m7DcList" class="mono" value="" placeholder="Ej: 0,2,5" oninput="m7ApplyInput()">
+          </div>
+        </div>
+
+        <div id="m7RowExpr" class="hidden">
+          <label>Expresión Booleana (se convierte automáticamente al Mapa K)</label>
+          <input type="text" id="m7ExprIn" class="mono" value="A'B + AC" oninput="m7ApplyInput()">
+        </div>
+      </div>
+
+      <div id="m7Error" class="alert alert-danger hidden"></div>
+
+      <!-- SUBTAB 1: MAPA K VISUAL -->
+      <div id="m7-kmap" class="m7-sub">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">
+              <span>Mapa de Karnaugh Interactivo (ejes en Código Gray)</span>
+              <div class="pill-row">
+                <button class="btn btn-sm" onclick="m7ClearAll(0)">Limpiar a 0</button>
+                <button class="btn btn-sm" onclick="m7ClearAll(1)">Llenar con 1</button>
+              </div>
+            </div>
+            <p style="font-size:12px;color:var(--muted);margin-top:0;">Haz clic en cualquier celda para ciclar <code>0 → 1 → X (Don't Care)</code>. Pasa el mouse o haz clic en un grupo de la derecha para aislarlo.</p>
+            <div id="m7KmapBoard" style="overflow-x:auto;"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>Solución Mínima y Explicación de Cada Lazo</span>
+              <span id="m7GoalBadge" class="tag tag-green"></span>
+            </div>
+            <div id="m7SolutionOut"></div>
+          </div>
+        </div>
+
+        <div id="m7ExtraAnalysis" class="card"></div>
+      </div>
+
+      <!-- SUBTAB 2: QUINE-MCCLUSKEY TABULAR -->
+      <div id="m7-qm" class="m7-sub hidden">
+        <div class="card">
+          <div class="card-title"><span>Método Tabular Completo de Quine-McCluskey (Paso 1, Paso 2 y Tabla de Cobertura)</span></div>
+          <div id="m7QmOut"></div>
+        </div>
+      </div>
+
+      <!-- SUBTAB 3: GUÍA RÁPIDA SOP / POS / KARNAUGH -->
+      <div id="m7-guide" class="m7-sub hidden">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title"><span>SOP vs. POS en Tablas de Verdad</span></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Característica</th><th>SOP (Suma de Productos)</th><th>POS (Producto de Sumas)</th></tr></thead>
+                <tbody>
+                  <tr><td>Filas / Celdas usadas</td><td>Salida = <strong>1</strong> (Minitérminos m<sub>i</sub>)</td><td>Salida = <strong>0</strong> (Maxitérminos M<sub>i</sub>)</td></tr>
+                  <tr><td>Operación interna</td><td>Multiplicación (AND)</td><td>Suma (OR)</td></tr>
+                  <tr><td>Operación que une</td><td>Suma (OR)</td><td>Multiplicación (AND)</td></tr>
+                  <tr><td>Variable en 0</td><td class="mono">Negada (A')</td><td class="mono">Normal (A)</td></tr>
+                  <tr><td>Variable en 1</td><td class="mono">Normal (A)</td><td class="mono">Negada (A')</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="alert alert-info" style="margin-top:12px;">
+              <strong>¿Cuál conviene?</strong> Elige la forma que tenga menos filas o forme grupos más grandes (por ejemplo, si una tabla tiene seis 1s y solo dos 0s, POS suele ser más corta).
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title"><span>Reglas de Oro del Mapa de Karnaugh</span></div>
+            <div class="step-item"><strong>1. Ejes siempre en Código Gray:</strong> <code>00, 01, 11, 10</code> (solo cambia 1 bit entre vecinos; <code>m₁₂–m₁₅</code> van antes que <code>m₈–m₁₁</code>).</div>
+            <div class="step-item"><strong>2. Tamaños válidos 2ᵏ:</strong> Solo grupos rectangulares/cuadrados de <code>1, 2, 4, 8, 16, 32</code> celdas. Un grupo de 2ᵏ elimina exactamente <code>k</code> variables.</div>
+            <div class="step-item"><strong>3. Topología toroidal:</strong> El borde izquierdo toca al derecho, el superior toca al inferior, y las <strong>4 esquinas</strong> (<code>m₀, m₂, m₈, m₁₀</code>) forman un grupo de 4.</div>
+            <div class="step-item"><strong>4. Don't Care (X):</strong> Trata una <code>X</code> como <code>1</code> (en SOP) o como <code>0</code> (en POS) <strong>solo</strong> si agranda un grupo con al menos un <code>1</code> o <code>0</code> real. Nunca hagas un grupo de puras <code>X</code>.</div>
+            <div class="step-item"><strong>5. Implicante Esencial (EPI):</strong> Es un grupo máximo que cubre al menos una celda real que ningún otro grupo cubre; todo EPI es obligatorio en la respuesta.</div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 </div>
 
 <script>
 /* ==================== UTILIDADES GENERALES ==================== */
 const DIGITS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-
 function setVal(id, v) { document.getElementById(id).value = v; }
-function esc(s) {
-  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-}
-
-function gcdBig(a, b) {
-  a = a < 0n ? -a : a;
-  b = b < 0n ? -b : b;
-  while (b !== 0n) { const t = a % b; a = b; b = t; }
-  return a || 1n;
-}
+function esc(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
 
 function toggleTheme() {
   const html = document.documentElement;
   const btn = document.getElementById('themeBtn');
   if (html.classList.contains('dark')) {
-    html.classList.remove('dark');
-    html.classList.add('light');
-    btn.textContent = '🌙 Cambiar a Oscuro';
+    html.classList.remove('dark'); html.classList.add('light'); btn.textContent = '🌙 Cambiar a Oscuro';
   } else {
-    html.classList.remove('light');
-    html.classList.add('dark');
-    btn.textContent = '☀️ Cambiar a Claro';
+    html.classList.remove('light'); html.classList.add('dark'); btn.textContent = '☀️ Cambiar a Claro';
   }
-  if (!document.getElementById('mod6').classList.contains('hidden')) {
-    buildCircuit();
-    renderGateDemo();
-  }
+  if (!document.getElementById('mod6').classList.contains('hidden')) { buildCircuit(); renderGateDemo(); }
 }
 
 const MODULE_META = {
@@ -1006,8 +1094,9 @@ const MODULE_META = {
   mod2: ['Módulo 2: Complementos en Base r y (r − 1)', 'Calcula complementos exactos respetando ceros iniciales y finales en cualquier base (2 a 16).'],
   mod3: ['Módulo 3: Aritmética con Signo y Detección de Overflow', 'Ejecuta sumas y restas en C₂, C₁ y Signo-Magnitud observando acarreos bit a bit y desbordamiento.'],
   mod4: ['Módulo 4: Códigos Digitales (BCD, Exceso-3, Gray, ASCII)', 'Codifica, valida tramas, suma con corrección +6, resta en Exceso-3, calcula Gray, Hamming y paridad.'],
-  mod5: ['Módulo 5: Álgebra de Boole, Tablas y Quine-McCluskey', 'Ingresa cualquier expresión booleana para ver su tabla de verdad, simplificación óptima, Dual, De Morgan y K-Map.'],
-  mod6: ['Módulo 6: Simulador de Compuertas y Síntesis NAND / NOR', 'Visualiza y prueba en vivo cualquier función lógica sintetizada en compuertas estándar, 100% NAND o 100% NOR.']
+  mod5: ['Módulo 5: Tablas de Verdad Paso a Paso y Álgebra de Boole', 'Ingresa cualquier operación lógica para obtener su tabla de verdad completa con columnas intermedias, SOP/POS, Dual y De Morgan.'],
+  mod6: ['Módulo 6: Simulador de Compuertas y Síntesis NAND / NOR', 'Visualiza y prueba en vivo cualquier función lógica sintetizada en compuertas estándar, 100% NAND o 100% NOR.'],
+  mod7: ['Módulo 7: Mapas de Karnaugh (2–5 Variables) y Quine-McCluskey', 'Resuelve paso a paso con lazos de colores sobre el mapa, condiciones Don\'t Care (X), EPIs, método tabular y riesgos estáticos.']
 };
 
 function switchModule(id) {
@@ -1017,6 +1106,7 @@ function switchModule(id) {
   document.getElementById('headerTitle').textContent = MODULE_META[id][0];
   document.getElementById('headerDesc').textContent = MODULE_META[id][1];
   if (id === 'mod6') { buildCircuit(); renderGateDemo(); renderAssocDemo(); }
+  if (id === 'mod7') { m7Solve(); }
 }
 
 function switchSubtab(modId, subId, btn) {
@@ -1038,84 +1128,17 @@ function parseInBase(str, base) {
   else if (clean.startsWith('+')) { clean = clean.slice(1); }
   const parts = clean.split('.');
   if (parts.length > 2) throw new Error('El número tiene más de un punto decimal.');
-  const intStr = parts[0] || '0';
-  const fracStr = parts[1] || '';
-  if (!intStr && !fracStr) throw new Error('Número vacío.');
-
+  const intStr = parts[0] || '0', fracStr = parts[1] || '';
   const b = BigInt(base);
   for (const ch of intStr + fracStr) {
     const d = DIGITS.indexOf(ch);
-    if (d === -1 || d >= base) {
-      throw new Error(`El símbolo "${ch}" no es válido en base ${base} (dígitos permitidos: 0–${DIGITS[base-1]}).`);
-    }
+    if (d === -1 || d >= base) throw new Error(`El símbolo "${ch}" no es válido en base ${base}.`);
   }
-
   let intVal = 0n;
   for (const ch of intStr) intVal = intVal * b + BigInt(DIGITS.indexOf(ch));
-
   let fracNum = 0n, fracDen = 1n;
-  for (const ch of fracStr) {
-    fracNum = fracNum * b + BigInt(DIGITS.indexOf(ch));
-    fracDen *= b;
-  }
-
+  for (const ch of fracStr) { fracNum = fracNum * b + BigInt(DIGITS.indexOf(ch)); fracDen *= b; }
   return { sign, intStr, fracStr, intVal, fracNum, fracDen };
-}
-
-function rationalToBase(sign, intVal, fracNum, fracDen, baseOut, prec) {
-  const b = BigInt(baseOut);
-  const divSteps = [];
-  let q = intVal;
-  if (q === 0n) {
-    divSteps.push({ dividend: '0', quotient: '0', rem: '0', sym: '0' });
-  } else {
-    while (q > 0n) {
-      const rem = q % b;
-      const nextQ = q / b;
-      divSteps.push({ dividend: q.toString(), quotient: nextQ.toString(), rem: rem.toString(), sym: DIGITS[Number(rem)] });
-      q = nextQ;
-    }
-  }
-  const intOut = divSteps.map(s => s.sym).reverse().join('');
-
-  const mulSteps = [];
-  let curNum = fracNum;
-  let fracOut = '';
-  let exact = (curNum === 0n);
-  let periodic = false;
-  const seen = new Map();
-
-  if (curNum > 0n) {
-    for (let i = 0; i < prec; i++) {
-      if (curNum === 0n) { exact = true; break; }
-      if (seen.has(curNum.toString())) { periodic = true; }
-      seen.set(curNum.toString(), i);
-      const prod = curNum * b;
-      const dig = prod / fracDen;
-      const nextRem = prod % fracDen;
-      const sym = DIGITS[Number(dig)];
-      mulSteps.push({
-        before: rationalToDecStr(curNum, fracDen, 8),
-        mult: baseOut,
-        prod: rationalToDecStr(prod, fracDen, 8),
-        intDigit: sym,
-        rem: rationalToDecStr(nextRem, fracDen, 8)
-      });
-      fracOut += sym;
-      curNum = nextRem;
-      if (curNum === 0n) { exact = true; break; }
-    }
-  }
-
-  return {
-    str: (sign < 0n ? '-' : '') + intOut + (fracOut ? '.' + fracOut : ''),
-    intOut,
-    fracOut,
-    divSteps,
-    mulSteps,
-    exact,
-    periodic
-  };
 }
 
 function rationalToDecStr(num, den, maxDigits = 10) {
@@ -1123,20 +1146,41 @@ function rationalToDecStr(num, den, maxDigits = 10) {
   let rem = num % den;
   if (rem === 0n) return intP.toString();
   let frac = '';
-  for (let i = 0; i < maxDigits && rem !== 0n; i++) {
-    rem *= 10n;
-    frac += (rem / den).toString();
-    rem %= den;
-  }
+  for (let i = 0; i < maxDigits && rem !== 0n; i++) { rem *= 10n; frac += (rem / den).toString(); rem %= den; }
   return intP.toString() + '.' + frac;
 }
 
-function m1Preset(val, bIn, bOut) {
-  document.getElementById('m1Input').value = val;
-  document.getElementById('m1BaseIn').value = bIn;
-  document.getElementById('m1BaseOut').value = bOut;
-  calcM1();
+function rationalToBase(sign, intVal, fracNum, fracDen, baseOut, prec) {
+  const b = BigInt(baseOut);
+  const divSteps = [];
+  let q = intVal;
+  if (q === 0n) divSteps.push({ dividend: '0', quotient: '0', rem: '0', sym: '0' });
+  else {
+    while (q > 0n) {
+      const rem = q % b, nextQ = q / b;
+      divSteps.push({ dividend: q.toString(), quotient: nextQ.toString(), rem: rem.toString(), sym: DIGITS[Number(rem)] });
+      q = nextQ;
+    }
+  }
+  const intOut = divSteps.map(s => s.sym).reverse().join('');
+  const mulSteps = [];
+  let curNum = fracNum, fracOut = '', exact = (curNum === 0n), periodic = false;
+  const seen = new Map();
+  if (curNum > 0n) {
+    for (let i = 0; i < prec; i++) {
+      if (curNum === 0n) { exact = true; break; }
+      if (seen.has(curNum.toString())) periodic = true;
+      seen.set(curNum.toString(), i);
+      const prod = curNum * b, dig = prod / fracDen, nextRem = prod % fracDen, sym = DIGITS[Number(dig)];
+      mulSteps.push({ before: rationalToDecStr(curNum, fracDen, 8), mult: baseOut, prod: rationalToDecStr(prod, fracDen, 8), intDigit: sym, rem: rationalToDecStr(nextRem, fracDen, 8) });
+      fracOut += sym; curNum = nextRem;
+      if (curNum === 0n) { exact = true; break; }
+    }
+  }
+  return { str: (sign < 0n ? '-' : '') + intOut + (fracOut ? '.' + fracOut : ''), intOut, fracOut, divSteps, mulSteps, exact, periodic };
 }
+
+function m1Preset(val, bIn, bOut) { setVal('m1Input', val); setVal('m1BaseIn', bIn); setVal('m1BaseOut', bOut); calcM1(); }
 
 function calcM1() {
   const errBox = document.getElementById('m1Error');
@@ -1144,14 +1188,12 @@ function calcM1() {
   const bIn = Math.min(36, Math.max(2, parseInt(document.getElementById('m1BaseIn').value) || 10));
   const bOut = Math.min(36, Math.max(2, parseInt(document.getElementById('m1BaseOut').value) || 2));
   const prec = Math.min(16, Math.max(1, parseInt(document.getElementById('m1Prec').value) || 6));
-
   document.getElementById('m1PolyBase').textContent = bIn;
   document.getElementById('m1DivBase').textContent = bOut;
 
   try {
     const parsed = parseInBase(raw, bIn);
     errBox.classList.add('hidden');
-
     const resTarget = rationalToBase(parsed.sign, parsed.intVal, parsed.fracNum, parsed.fracDen, bOut, prec);
     const resBin = rationalToBase(parsed.sign, parsed.intVal, parsed.fracNum, parsed.fracDen, 2, prec * 2);
     const resOct = rationalToBase(parsed.sign, parsed.intVal, parsed.fracNum, parsed.fracDen, 8, prec);
@@ -1163,35 +1205,22 @@ function calcM1() {
     document.getElementById('m1ResOct').textContent = resOct.str + '₈';
     document.getElementById('m1ResHex').textContent = resHex.str + '₁₆';
 
-    // Paso 1: Expansión polinomial
-    let polyHtml = '<div class="mono" style="font-size:13px;margin-bottom:10px;word-break:break-word;">';
-    const terms = [];
-    const rows = [];
-    const nInt = parsed.intStr.length;
+    const terms = [], rows = [], nInt = parsed.intStr.length;
     for (let i = 0; i < nInt; i++) {
-      const ch = parsed.intStr[i];
-      const d = DIGITS.indexOf(ch);
-      const exp = nInt - 1 - i;
-      const weight = BigInt(bIn) ** BigInt(exp);
-      const prod = BigInt(d) * weight;
+      const ch = parsed.intStr[i], d = DIGITS.indexOf(ch), exp = nInt - 1 - i;
+      const weight = BigInt(bIn) ** BigInt(exp), prod = BigInt(d) * weight;
       terms.push(`${d}·${bIn}<sup>${exp}</sup>`);
       const role = exp === nInt - 1 ? '<span class="tag tag-blue">MSD/MSB</span>' : (exp === 0 && !parsed.fracStr ? '<span class="tag tag-purple">LSD/LSB</span>' : '');
       rows.push(`<tr><td class="mono">${ch} (${d})</td><td class="mono">${bIn}<sup>${exp}</sup> = ${weight}</td><td class="mono">${prod}</td><td>${role}</td></tr>`);
     }
     for (let j = 0; j < parsed.fracStr.length; j++) {
-      const ch = parsed.fracStr[j];
-      const d = DIGITS.indexOf(ch);
-      const exp = -(j + 1);
+      const ch = parsed.fracStr[j], d = DIGITS.indexOf(ch), exp = -(j + 1);
       const den = BigInt(bIn) ** BigInt(j + 1);
-      const termDec = rationalToDecStr(BigInt(d), den, 10);
       terms.push(`${d}·${bIn}<sup>${exp}</sup>`);
-      rows.push(`<tr><td class="mono">${ch} (${d})</td><td class="mono">${bIn}<sup>${exp}</sup> = 1/${den}</td><td class="mono">${termDec}</td><td>Fracción</td></tr>`);
+      rows.push(`<tr><td class="mono">${ch} (${d})</td><td class="mono">${bIn}<sup>${exp}</sup> = 1/${den}</td><td class="mono">${rationalToDecStr(BigInt(d), den, 10)}</td><td>Fracción</td></tr>`);
     }
-    polyHtml += `${parsed.sign < 0n ? '−(' : ''}${terms.join(' + ')}${parsed.sign < 0n ? ')' : ''} = <strong>${resDec.str}₁₀</strong></div>`;
-    polyHtml += `<div class="table-wrap"><table><thead><tr><th>Dígito</th><th>Peso (rⁱ)</th><th>Aporte en Base 10</th><th>Posición</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
-    document.getElementById('m1PolyOut').innerHTML = polyHtml;
+    document.getElementById('m1PolyOut').innerHTML = `<div class="mono" style="font-size:13px;margin-bottom:10px;word-break:break-word;">${parsed.sign < 0n ? '−(' : ''}${terms.join(' + ')}${parsed.sign < 0n ? ')' : ''} = <strong>${resDec.str}₁₀</strong></div><div class="table-wrap"><table><thead><tr><th>Dígito</th><th>Peso (rⁱ)</th><th>Aporte en Base 10</th><th>Posición</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
 
-    // Paso 2: Divisiones y Multiplicaciones
     let divHtml = '<div style="font-size:13px;margin-bottom:8px;"><strong>Parte Entera (÷ ' + bOut + '):</strong> leer residuos de abajo hacia arriba ↑</div>';
     divHtml += '<div class="table-wrap" style="margin-bottom:12px;"><table><thead><tr><th>División</th><th>Cociente</th><th>Residuo</th><th>Orden</th></tr></thead><tbody>';
     resTarget.divSteps.forEach((s, idx) => {
@@ -1199,38 +1228,22 @@ function calcM1() {
       divHtml += `<tr><td class="mono">${s.dividend} ÷ ${bOut}</td><td class="mono">${s.quotient}</td><td class="mono"><strong>${s.rem}</strong> (${s.sym})</td><td><span style="font-size:12px;color:var(--muted)">${tag}</span></td></tr>`;
     });
     divHtml += '</tbody></table></div>';
-
     if (parsed.fracNum > 0n) {
       divHtml += '<div style="font-size:13px;margin-bottom:8px;"><strong>Parte Fraccionaria (× ' + bOut + '):</strong> leer enteros de arriba hacia abajo ↓</div>';
       divHtml += '<div class="table-wrap"><table><thead><tr><th>Fracción</th><th>× ' + bOut + '</th><th>Dígito Entero</th><th>Nueva Fracción</th></tr></thead><tbody>';
-      resTarget.mulSteps.forEach(s => {
-        divHtml += `<tr><td class="mono">${s.before}</td><td class="mono">${s.prod}</td><td class="mono"><strong>${s.intDigit}</strong></td><td class="mono">${s.rem}</td></tr>`;
-      });
+      resTarget.mulSteps.forEach(s => { divHtml += `<tr><td class="mono">${s.before}</td><td class="mono">${s.prod}</td><td class="mono"><strong>${s.intDigit}</strong></td><td class="mono">${s.rem}</td></tr>`; });
       divHtml += '</tbody></table></div>';
-      if (!resTarget.exact) {
-        divHtml += `<div class="alert alert-warn" style="margin-top:8px;">Truncado a ${prec} dígitos fraccionarios${resTarget.periodic ? ' (fracción periódica/recurrente)' : ''}.</div>`;
-      }
+      if (!resTarget.exact) divHtml += `<div class="alert alert-warn" style="margin-top:8px;">Truncado a ${prec} dígitos fraccionarios${resTarget.periodic ? ' (fracción periódica)' : ''}.</div>`;
     }
     document.getElementById('m1DivOut').innerHTML = divHtml;
 
-    // Paso 3: Agrupamiento directo de bits
-    let bInt = resBin.intOut;
-    let bFrac = resBin.fracOut;
-    const padOctL = (3 - (bInt.length % 3)) % 3;
-    const bIntOct = '0'.repeat(padOctL) + bInt;
-    const padOctR = bFrac ? (3 - (bFrac.length % 3)) % 3 : 0;
-    const bFracOct = bFrac + '0'.repeat(padOctR);
-
-    const padHexL = (4 - (bInt.length % 4)) % 4;
-    const bIntHex = '0'.repeat(padHexL) + bInt;
-    const padHexR = bFrac ? (4 - (bFrac.length % 4)) % 4 : 0;
-    const bFracHex = bFrac + '0'.repeat(padHexR);
-
-    const octGroupsInt = bIntOct.match(/.{3}/g) || [];
-    const octGroupsFrac = bFracOct ? bFracOct.match(/.{3}/g) : [];
-    const hexGroupsInt = bIntHex.match(/.{4}/g) || [];
-    const hexGroupsFrac = bFracHex ? bFracHex.match(/.{4}/g) : [];
-
+    const bInt = resBin.intOut, bFrac = resBin.fracOut;
+    const padOctL = (3 - (bInt.length % 3)) % 3, padOctR = bFrac ? (3 - (bFrac.length % 3)) % 3 : 0;
+    const padHexL = (4 - (bInt.length % 4)) % 4, padHexR = bFrac ? (4 - (bFrac.length % 4)) % 4 : 0;
+    const octGroupsInt = ('0'.repeat(padOctL) + bInt).match(/.{3}/g) || [];
+    const octGroupsFrac = bFrac ? (bFrac + '0'.repeat(padOctR)).match(/.{3}/g) : [];
+    const hexGroupsInt = ('0'.repeat(padHexL) + bInt).match(/.{4}/g) || [];
+    const hexGroupsFrac = bFrac ? (bFrac + '0'.repeat(padHexR)).match(/.{4}/g) : [];
     const renderGroupRow = (gInt, gFrac, padL, padR, base) => {
       const blocksInt = gInt.map((g, i) => {
         const val = DIGITS[parseInt(g, 2)];
@@ -1244,15 +1257,10 @@ function calcM1() {
       }).join(' ');
       return blocksInt + (gFrac.length ? ' <strong class="mono">.</strong> ' + blocksFrac : '') + ` <span class="mono">= <strong>${base === 8 ? resOct.str : resHex.str}<sub>${base}</sub></strong></span>`;
     };
-
     document.getElementById('m1GroupOut').innerHTML = `
       <div class="step-item"><strong>Binario → Octal (bloques de 3 bits, relleno en ámbar):</strong><br><div style="margin-top:6px;">${renderGroupRow(octGroupsInt, octGroupsFrac, padOctL, padOctR, 8)}</div></div>
-      <div class="step-item"><strong>Binario → Hexadecimal (bloques de 4 bits, relleno en ámbar):</strong><br><div style="margin-top:6px;">${renderGroupRow(hexGroupsInt, hexGroupsFrac, padHexL, padHexR, 16)}</div></div>
-    `;
-  } catch (e) {
-    errBox.textContent = e.message;
-    errBox.classList.remove('hidden');
-  }
+      <div class="step-item"><strong>Binario → Hexadecimal (bloques de 4 bits, relleno en ámbar):</strong><br><div style="margin-top:6px;">${renderGroupRow(hexGroupsInt, hexGroupsFrac, padHexL, padHexR, 16)}</div></div>`;
+  } catch (e) { errBox.textContent = e.message; errBox.classList.remove('hidden'); }
 }
 
 function solveBaseEq() {
@@ -1264,56 +1272,37 @@ function solveBaseEq() {
     const target = parseInBase(right, rBase);
     if (target.fracNum !== 0n) throw new Error('Usa enteros para la ecuación de base.');
     let maxD = 0;
-    for (const ch of left) {
-      const d = DIGITS.indexOf(ch);
-      if (d < 0) throw new Error(`Símbolo inválido "${ch}".`);
-      if (d > maxD) maxD = d;
-    }
-    const minR = Math.max(2, maxD + 1);
-    const sols = [];
+    for (const ch of left) { const d = DIGITS.indexOf(ch); if (d < 0) throw new Error(`Símbolo inválido "${ch}".`); if (d > maxD) maxD = d; }
+    const minR = Math.max(2, maxD + 1), sols = [];
     for (let r = minR; r <= 100; r++) {
       let val = 0n;
       for (const ch of left) val = val * BigInt(r) + BigInt(DIGITS.indexOf(ch));
       if (val === target.intVal) sols.push(r);
     }
     const poly = left.split('').map((ch, i) => `${DIGITS.indexOf(ch)}·r<sup>${left.length - 1 - i}</sup>`).join(' + ');
-    if (sols.length) {
-      out.innerHTML = `<div class="alert alert-ok">Polinomio: <span class="mono">${poly} = ${target.intVal}₁₀</span> (con r ≥ ${minR})<br>Solución encontrada: <strong class="mono" style="font-size:17px;">r = ${sols.join(', ')}</strong> ✓</div>`;
-    } else {
-      out.innerHTML = `<div class="alert alert-warn">No existe base entera r ∈ [${minR}, 100] que cumpla ${poly} = ${target.intVal}₁₀.</div>`;
-    }
-  } catch (e) {
-    out.innerHTML = `<div class="alert alert-danger">${esc(e.message)}</div>`;
-  }
+    out.innerHTML = sols.length
+      ? `<div class="alert alert-ok">Polinomio: <span class="mono">${poly} = ${target.intVal}₁₀</span> (con r ≥ ${minR})<br>Solución: <strong class="mono" style="font-size:17px;">r = ${sols.join(', ')}</strong> ✓</div>`
+      : `<div class="alert alert-warn">No existe base entera r ∈ [${minR}, 100] que cumpla ${poly} = ${target.intVal}₁₀.</div>`;
+  } catch (e) { out.innerHTML = `<div class="alert alert-danger">${esc(e.message)}</div>`; }
 }
 
 function sortMultiBase() {
-  const txt = document.getElementById('m1SortInput').value;
-  const out = document.getElementById('m1SortOut');
+  const txt = document.getElementById('m1SortInput').value, out = document.getElementById('m1SortOut');
   try {
     const items = txt.split(',').map(s => s.trim()).filter(Boolean).map(tok => {
       const m = tok.match(/^(.+)_(\d+)$/);
       if (!m) throw new Error(`Formato inválido "${tok}". Usa numero_base, ej. 2F.8_16`);
-      const base = parseInt(m[2]);
-      if (base < 2 || base > 36) throw new Error(`Base fuera de rango en "${tok}".`);
-      const p = parseInBase(m[1], base);
-      const valFloat = Number(p.sign) * (Number(p.intVal) + Number(p.fracNum) / Number(p.fracDen));
-      const decStr = (p.sign < 0n ? '-' : '') + rationalToDecStr(p.intVal * p.fracDen + p.fracNum, p.fracDen, 10);
-      return { raw: `${m[1]}<sub>${base}</sub>`, base, valFloat, decStr };
-    });
-    items.sort((a, b) => a.valFloat - b.valFloat);
+      const base = parseInt(m[2]), p = parseInBase(m[1], base);
+      return { raw: `${m[1]}<sub>${base}</sub>`, valFloat: Number(p.sign) * (Number(p.intVal) + Number(p.fracNum) / Number(p.fracDen)), decStr: (p.sign < 0n ? '-' : '') + rationalToDecStr(p.intVal * p.fracDen + p.fracNum, p.fracDen, 10) };
+    }).sort((a, b) => a.valFloat - b.valFloat);
     out.innerHTML = '<div class="table-wrap"><table><thead><tr><th>Orden</th><th>Original</th><th>Equivalente Base 10</th></tr></thead><tbody>' +
-      items.map((it, idx) => `<tr><td><strong>#${idx + 1}</strong></td><td class="mono">${it.raw}</td><td class="mono">${it.decStr}₁₀</td></tr>`).join('') +
-      '</tbody></table></div>';
-  } catch (e) {
-    out.innerHTML = `<div class="alert alert-danger">${esc(e.message)}</div>`;
-  }
+      items.map((it, idx) => `<tr><td><strong>#${idx + 1}</strong></td><td class="mono">${it.raw}</td><td class="mono">${it.decStr}₁₀</td></tr>`).join('') + '</tbody></table></div>';
+  } catch (e) { out.innerHTML = `<div class="alert alert-danger">${esc(e.message)}</div>`; }
 }
 
 function calcBus() {
   const n = Math.min(64, Math.max(1, parseInt(document.getElementById('m1BusBits').value) || 24));
-  const total = 1n << BigInt(n);
-  const maxAddr = total - 1n;
+  const total = 1n << BigInt(n), maxAddr = total - 1n;
   document.getElementById('m1BusOut').innerHTML = `
     <div class="grid-4">
       <div class="stat-box"><div class="stat-label">Total de Direcciones (2ⁿ)</div><div class="stat-value">${total.toLocaleString('en-US')}</div></div>
@@ -1321,83 +1310,43 @@ function calcBus() {
       <div class="stat-box"><div class="stat-label">Dirección Máxima (Hex)</div><div class="stat-value">0x${maxAddr.toString(16).toUpperCase()}</div></div>
       <div class="stat-box"><div class="stat-label">Dirección Máxima (Octal)</div><div class="stat-value">${maxAddr.toString(8)}₈</div></div>
     </div>
-    <div class="stat-box" style="margin-top:12px;"><div class="stat-label">Binario (${n} bits en 1)</div><div class="stat-value">${maxAddr.toString(2)}₂</div></div>
-  `;
+    <div class="stat-box" style="margin-top:12px;"><div class="stat-label">Binario (${n} bits en 1)</div><div class="stat-value">${maxAddr.toString(2)}₂</div></div>`;
 }
 
 /* ==================== MÓDULO 2: COMPLEMENTOS ==================== */
-function m2Preset(num, base) {
-  document.getElementById('m2Input').value = num;
-  document.getElementById('m2Base').value = base;
-  calcM2();
-}
-
+function m2Preset(num, base) { setVal('m2Input', num); setVal('m2Base', base); calcM2(); }
 function calcM2() {
   const raw = document.getElementById('m2Input').value.trim().toUpperCase().replace(/,/g, '.').replace(/\s+/g, '');
   const r = Math.min(16, Math.max(2, parseInt(document.getElementById('m2Base').value) || 10));
   const out = document.getElementById('m2Out');
   if (!raw) { out.innerHTML = ''; return; }
-
   const parts = raw.split('.');
   if (parts.length > 2) { out.innerHTML = '<div class="alert alert-danger">Solo se permite un punto decimal.</div>'; return; }
-  const intStr = parts[0] || '';
-  const fracStr = parts[1] || '';
-
-  for (const ch of intStr + fracStr) {
-    const d = DIGITS.indexOf(ch);
-    if (d < 0 || d >= r) {
-      out.innerHTML = `<div class="alert alert-danger">El dígito "${esc(ch)}" no existe en base ${r}.</div>`;
-      return;
-    }
-  }
-
-  const n = intStr.length;
-  const m = fracStr.length;
-  const maxD = r - 1;
-
-  // C_{r-1} dígito a dígito
-  const cr1Int = intStr.split('').map(c => DIGITS[maxD - DIGITS.indexOf(c)]).join('');
-  const cr1Frac = fracStr.split('').map(c => DIGITS[maxD - DIGITS.indexOf(c)]).join('');
-  const cr1Str = (n === 0 ? '0' : cr1Int) + (m > 0 ? '.' + cr1Frac : '');
-
-  // C_r: sumar 1 al dígito menos significativo (con carry); si N == 0 -> C_r = 0
+  const intStr = parts[0] || '', fracStr = parts[1] || '';
+  for (const ch of intStr + fracStr) { const d = DIGITS.indexOf(ch); if (d < 0 || d >= r) { out.innerHTML = `<div class="alert alert-danger">Dígito "${esc(ch)}" inválido en base ${r}.</div>`; return; } }
+  const n = intStr.length, m = fracStr.length, maxD = r - 1;
+  const cr1Str = (n === 0 ? '0' : intStr.split('').map(c => DIGITS[maxD - DIGITS.indexOf(c)]).join('')) + (m > 0 ? '.' + fracStr.split('').map(c => DIGITS[maxD - DIGITS.indexOf(c)]).join('') : '');
   const allDigits = (intStr + fracStr).split('').map(c => DIGITS.indexOf(c));
   const isZero = allDigits.every(d => d === 0);
-  let crInt = '', crFrac = '';
-  if (isZero) {
-    crInt = '0'.repeat(Math.max(1, n));
-    crFrac = '0'.repeat(m);
-  } else {
+  let crInt = '0'.repeat(Math.max(1, n)), crFrac = '0'.repeat(m);
+  if (!isZero) {
     const compArr = allDigits.map(d => maxD - d);
     let carry = 1;
-    for (let i = compArr.length - 1; i >= 0; i--) {
-      const s = compArr[i] + carry;
-      compArr[i] = s % r;
-      carry = Math.floor(s / r);
-    }
+    for (let i = compArr.length - 1; i >= 0; i--) { const s = compArr[i] + carry; compArr[i] = s % r; carry = Math.floor(s / r); }
     const compChars = compArr.map(d => DIGITS[d]).join('');
     crInt = n === 0 ? '0' : compChars.slice(0, n);
     crFrac = m > 0 ? compChars.slice(n) : '';
   }
   const crStr = crInt + (m > 0 ? '.' + crFrac : '');
-
-  // Verificación N + C_r(N) = r^n
   const verifStr = isZero ? '0' : ('1' + '0'.repeat(n) + (m > 0 ? '.' + '0'.repeat(m) : ''));
 
   let binaryFastHtml = '';
   if (r === 2 && !isZero) {
-    const flat = intStr + (m > 0 ? '.' + fracStr : '');
-    const cFlat = crInt + (m > 0 ? '.' + crFrac : '');
-    const lastOneIdx = flat.lastIndexOf('1');
+    const flat = intStr + (m > 0 ? '.' + fracStr : ''), cFlat = crInt + (m > 0 ? '.' + crFrac : ''), lastOneIdx = flat.lastIndexOf('1');
     let visual = '';
-    for (let i = 0; i < cFlat.length; i++) {
-      if (cFlat[i] === '.') visual += '.';
-      else if (i >= lastOneIdx) visual += `<span style="color:var(--accent);font-weight:700">${cFlat[i]}</span>`;
-      else visual += `<span style="color:var(--primary);font-weight:700">${cFlat[i]}</span>`;
-    }
-    binaryFastHtml = `<div class="step-item"><strong>Método rápido binario:</strong> De derecha a izquierda, copia intactos hasta el primer <code>1</code> (<span style="color:var(--accent)">verde</span>) e invierte los bits a su izquierda (<span style="color:var(--primary)">azul</span>):<br><span class="mono" style="font-size:16px;">${visual}₂</span></div>`;
+    for (let i = 0; i < cFlat.length; i++) visual += cFlat[i] === '.' ? '.' : (i >= lastOneIdx ? `<span style="color:var(--accent);font-weight:700">${cFlat[i]}</span>` : `<span style="color:var(--primary);font-weight:700">${cFlat[i]}</span>`);
+    binaryFastHtml = `<div class="step-item"><strong>Método rápido binario:</strong> Copia de derecha a izquierda hasta el primer <code>1</code> (<span style="color:var(--accent)">verde</span>) e invierte a su izquierda (<span style="color:var(--primary)">azul</span>):<br><span class="mono" style="font-size:16px;">${visual}₂</span></div>`;
   }
-
   out.innerHTML = `
     <div class="grid-3" style="margin-bottom:16px;">
       <div class="stat-box"><div class="stat-label">Parámetros Exactos</div><div class="stat-value">n = ${n}, m = ${m}, (r−1) = ${DIGITS[maxD]}</div></div>
@@ -1406,243 +1355,90 @@ function calcM2() {
     </div>
     <div class="card">
       <div class="card-title"><span>Procedimiento Paso a Paso</span></div>
-      <div class="step-item"><strong>1. C<sub>${r-1}</sub>(N) = (${r}<sup>${n}</sup> − ${r}<sup>−${m}</sup>) − N:</strong> Restar cada dígito de <code>${DIGITS[maxD]}</code>.<br>
-      <span class="mono">${DIGITS[maxD].repeat(Math.max(1,n))}${m>0?'.'+DIGITS[maxD].repeat(m):''} − ${raw} = <strong>${cr1Str}<sub>${r}</sub></strong></span></div>
-      <div class="step-item"><strong>2. C<sub>${r}</sub>(N) = C<sub>${r-1}</sub>(N) + ${r}<sup>−${m}</sup>:</strong> ${isZero ? 'Como N = 0, por definición C<sub>'+r+'</sub>(0) = 0.' : 'Sumar 1 en la posición menos significativa.'}<br>
-      <span class="mono">${cr1Str} + ${m>0?'0.'+'0'.repeat(m-1)+'1':'1'} = <strong>${crStr}<sub>${r}</sub></strong></span></div>
+      <div class="step-item"><strong>1. C<sub>${r-1}</sub>(N) = (${r}<sup>${n}</sup> − ${r}<sup>−${m}</sup>) − N:</strong> <span class="mono">${DIGITS[maxD].repeat(Math.max(1,n))}${m>0?'.'+DIGITS[maxD].repeat(m):''} − ${raw} = <strong>${cr1Str}<sub>${r}</sub></strong></span></div>
+      <div class="step-item"><strong>2. C<sub>${r}</sub>(N) = C<sub>${r-1}</sub>(N) + ${r}<sup>−${m}</sup>:</strong> <span class="mono">${cr1Str} + ${m>0?'0.'+'0'.repeat(m-1)+'1':'1'} = <strong>${crStr}<sub>${r}</sub></strong></span></div>
       ${binaryFastHtml}
-      <div class="step-item"><strong>3. Verificación N + C<sub>${r}</sub>(N) = ${r}<sup>${n}</sup>:</strong><br>
-      <span class="mono">${raw} + ${crStr} = <strong>${verifStr}<sub>${r}</sub></strong> ✓</span></div>
-    </div>
-  `;
+      <div class="step-item"><strong>3. Verificación N + C<sub>${r}</sub>(N) = ${r}<sup>${n}</sup>:</strong> <span class="mono">${raw} + ${crStr} = <strong>${verifStr}<sub>${r}</sub></strong> ✓</span></div>
+    </div>`;
 }
 
 /* ==================== MÓDULO 3: ARITMÉTICA CON SIGNO ==================== */
-function intToBits(val, n) {
-  let s = '';
-  for (let i = n - 1; i >= 0; i--) s += ((val >> i) & 1) ? '1' : '0';
-  return s;
-}
-function group4(s) {
-  return s.replace(/(.{4})(?=.)/g, '$1 ');
-}
-
+function intToBits(val, n) { let s = ''; for (let i = n - 1; i >= 0; i--) s += ((val >> i) & 1) ? '1' : '0'; return s; }
+function group4(s) { return s.replace(/(.{4})(?=.)/g, '$1 '); }
 function encodeSigned(val, n, sys) {
-  if (sys === 'c2') {
-    const min = -(1 << (n - 1)), max = (1 << (n - 1)) - 1;
-    if (val < min || val > max) return { ok: false, min, max };
-    const u = val >= 0 ? val : ((1 << n) + val);
-    return { ok: true, bits: intToBits(u, n), min, max };
-  } else {
-    const max = (1 << (n - 1)) - 1, min = -max;
-    if (val < min || val > max) return { ok: false, min, max };
-    if (sys === 'c1') {
-      const u = val >= 0 ? val : (((1 << n) - 1) + val);
-      return { ok: true, bits: intToBits(u, n), min, max };
-    } else {
-      const signBit = val < 0 ? '1' : '0';
-      const mag = Math.abs(val);
-      return { ok: true, bits: signBit + intToBits(mag, n - 1), min, max };
-    }
-  }
+  if (sys === 'c2') { const min = -(1 << (n - 1)), max = (1 << (n - 1)) - 1; if (val < min || val > max) return { ok: false, min, max }; return { ok: true, bits: intToBits(val >= 0 ? val : ((1 << n) + val), n), min, max }; }
+  const max = (1 << (n - 1)) - 1, min = -max;
+  if (val < min || val > max) return { ok: false, min, max };
+  if (sys === 'c1') return { ok: true, bits: intToBits(val >= 0 ? val : (((1 << n) - 1) + val), n), min, max };
+  return { ok: true, bits: (val < 0 ? '1' : '0') + intToBits(Math.abs(val), n - 1), min, max };
 }
-
 function addBitsWithCarries(aStr, bStr) {
-  const n = aStr.length;
-  const carries = new Array(n + 1).fill(0);
-  const sum = new Array(n).fill(0);
-  for (let i = n - 1; i >= 0; i--) {
-    const s = Number(aStr[i]) + Number(bStr[i]) + carries[i + 1];
-    sum[i] = s & 1;
-    carries[i] = s >> 1;
-  }
-  return {
-    sumStr: sum.join(''),
-    carries, // carries[0] = C_out(MSB), carries[1] = C_in(MSB)
-    cOutMsb: carries[0],
-    cInMsb: carries[1]
-  };
+  const n = aStr.length, carries = new Array(n + 1).fill(0), sum = new Array(n).fill(0);
+  for (let i = n - 1; i >= 0; i--) { const s = Number(aStr[i]) + Number(bStr[i]) + carries[i + 1]; sum[i] = s & 1; carries[i] = s >> 1; }
+  return { sumStr: sum.join(''), carries, cOutMsb: carries[0], cInMsb: carries[1] };
 }
-
-function m3Preset(a, b, op, sys, bits) {
-  document.getElementById('m3A').value = a;
-  document.getElementById('m3B').value = b;
-  document.getElementById('m3Op').value = op;
-  document.getElementById('m3Sys').value = sys;
-  document.getElementById('m3Bits').value = bits;
-  calcM3();
-}
-
+function m3Preset(a, b, op, sys, bits) { setVal('m3A',a); setVal('m3B',b); setVal('m3Op',op); setVal('m3Sys',sys); setVal('m3Bits',bits); calcM3(); }
 function calcM3() {
-  const a = parseInt(document.getElementById('m3A').value) || 0;
-  const b = parseInt(document.getElementById('m3B').value) || 0;
-  const op = document.getElementById('m3Op').value;
-  const sys = document.getElementById('m3Sys').value;
-  const n = parseInt(document.getElementById('m3Bits').value) || 8;
+  const a = parseInt(document.getElementById('m3A').value) || 0, b = parseInt(document.getElementById('m3B').value) || 0;
+  const op = document.getElementById('m3Op').value, sys = document.getElementById('m3Sys').value, n = parseInt(document.getElementById('m3Bits').value) || 8;
   const out = document.getElementById('m3AluOut');
-
-  const encA = encodeSigned(a, n, sys);
-  const encB = encodeSigned(b, n, sys);
-  if (!encA.ok || !encB.ok) {
-    out.innerHTML = `<div class="alert alert-danger">Operando fuera de rango para ${n} bits en ${sys.toUpperCase()} (Rango permitido: [${encA.min}, +${encA.max}]). Incrementa el ancho de bits.</div>`;
-    return;
-  }
-
-  const effBVal = op === '-' ? -b : b;
-  const encEffB = encodeSigned(effBVal, n, sys);
-  if (!encEffB.ok) {
-    out.innerHTML = `<div class="alert alert-danger">El opuesto (${effBVal}) excede el rango [${encA.min}, +${encA.max}].</div>`;
-    return;
-  }
-
+  const encA = encodeSigned(a, n, sys), encB = encodeSigned(b, n, sys);
+  if (!encA.ok || !encB.ok) { out.innerHTML = `<div class="alert alert-danger">Operando fuera de rango [${encA.min}, +${encA.max}] en ${n} bits.</div>`; return; }
+  const effBVal = op === '-' ? -b : b, encEffB = encodeSigned(effBVal, n, sys);
+  if (!encEffB.ok) { out.innerHTML = `<div class="alert alert-danger">El opuesto (${effBVal}) excede [${encA.min}, +${encA.max}].</div>`; return; }
   if (sys === 'sm') {
-    const exact = a + effBVal;
-    const encRes = encodeSigned(exact, n, 'sm');
-    out.innerHTML = `
-      <div class="card">
-        <div class="card-title"><span>Signo-Magnitud (${n} bits)</span></div>
-        <div class="step-item"><strong>A (${a}):</strong> <span class="mono">${group4(encA.bits)}₂</span> (MSB = ${encA.bits[0]})</div>
-        <div class="step-item"><strong>B efectivo (${effBVal}):</strong> <span class="mono">${group4(encEffB.bits)}₂</span> (MSB = ${encEffB.bits[0]})</div>
-        <div class="step-item"><strong>Resultado exacto:</strong> ${exact} ${encRes.ok ? '→ <span class="mono">' + group4(encRes.bits) + '₂</span>' : '<span class="tag tag-red">OVERFLOW (fuera de rango)</span>'}</div>
-      </div>
-    `;
+    const exact = a + effBVal, encRes = encodeSigned(exact, n, 'sm');
+    out.innerHTML = `<div class="card"><div class="step-item"><strong>A (${a}):</strong> <span class="mono">${group4(encA.bits)}₂</span> | <strong>B<sub>ef</sub> (${effBVal}):</strong> <span class="mono">${group4(encEffB.bits)}₂</span></div><div class="step-item"><strong>Resultado:</strong> ${exact} ${encRes.ok ? '→ <span class="mono">' + group4(encRes.bits) + '₂</span>' : '<span class="tag tag-red">OVERFLOW</span>'}</div></div>`;
     return;
   }
-
   const add = addBitsWithCarries(encA.bits, encEffB.bits);
-  let finalBits = add.sumStr;
-  let endAroundHtml = '';
-
+  let finalBits = add.sumStr, endAroundHtml = '';
   if (sys === 'c1' && add.cOutMsb === 1) {
-    const one = '0'.repeat(n - 1) + '1';
-    const eac = addBitsWithCarries(add.sumStr, one);
-    finalBits = eac.sumStr;
-    endAroundHtml = `<div class="step-item"><strong>Acarreo Circular (End-Around Carry):</strong> Como C<sub>out</sub> = 1, se suma al LSB:<br><span class="mono">${group4(add.sumStr)} + 1 = <strong>${group4(finalBits)}₂</strong></span></div>`;
+    finalBits = addBitsWithCarries(add.sumStr, '0'.repeat(n - 1) + '1').sumStr;
+    endAroundHtml = `<div class="step-item"><strong>End-Around Carry:</strong> <span class="mono">${group4(add.sumStr)} + 1 = <strong>${group4(finalBits)}₂</strong></span></div>`;
   }
-
-  const overflow = (add.cInMsb ^ add.cOutMsb) === 1;
-  const msbA = Number(encA.bits[0]);
-  const msbB = Number(encEffB.bits[0]);
-  const msbR = Number(finalBits[0]);
-
-  let decVal = 0;
-  if (sys === 'c2') {
-    decVal = parseInt(finalBits, 2);
-    if (msbR === 1) decVal -= (1 << n);
-  } else {
-    if (msbR === 0) decVal = parseInt(finalBits, 2);
-    else {
-      const inv = finalBits.split('').map(x => x === '1' ? '0' : '1').join('');
-      decVal = -parseInt(inv, 2);
-    }
-  }
-
-  // Recomplemento explicativo si resultado negativo
+  const overflow = (add.cInMsb ^ add.cOutMsb) === 1, msbA = Number(encA.bits[0]), msbB = Number(encEffB.bits[0]), msbR = Number(finalBits[0]);
+  let decVal = sys === 'c2' ? (parseInt(finalBits, 2) - (msbR ? (1 << n) : 0)) : (msbR === 0 ? parseInt(finalBits, 2) : -parseInt(finalBits.split('').map(x => x === '1' ? '0' : '1').join(''), 2));
   let recompHtml = '';
   if (!overflow && msbR === 1) {
     const inv = finalBits.split('').map(x => x === '1' ? '0' : '1').join('');
-    let magStr = inv;
-    if (sys === 'c2') {
-      const plus1 = (parseInt(inv, 2) + 1) & ((1 << n) - 1);
-      magStr = intToBits(plus1, n);
-    }
-    recompHtml = `<div class="step-item"><strong>Interpretación (Resultado Negativo, MSB = 1):</strong> Aplicando ${sys.toUpperCase()} al resultado obtenemos la magnitud <span class="mono">${group4(magStr)}₂ = ${Math.abs(decVal)}₁₀</span> → Valor: <strong>${decVal}₁₀</strong>.</div>`;
+    const magStr = sys === 'c2' ? intToBits((parseInt(inv, 2) + 1) & ((1 << n) - 1), n) : inv;
+    recompHtml = `<div class="step-item"><strong>Resultado Negativo (MSB = 1):</strong> ${sys.toUpperCase()}(${group4(finalBits)}) = <span class="mono">${group4(magStr)}₂ = ${Math.abs(decVal)}</span> → <strong>${decVal}₁₀</strong></div>`;
   }
-
-  // Grid bit a bit
   let gridHtml = '<div class="table-wrap"><table><thead><tr><th>Bit</th>';
   for (let i = n - 1; i >= 0; i--) gridHtml += `<th class="mono" style="text-align:center">${i === n - 1 ? 'MSB' : 'b' + i}</th>`;
-  gridHtml += '</tr></thead><tbody>';
-  gridHtml += '<tr><td><strong>Acarreo</strong></td>' + add.carries.slice(1).map((c, idx) => `<td class="mono" style="text-align:center;color:${idx===0?'var(--warn)':'var(--muted)'}">${c}</td>`).join('') + '</tr>';
+  gridHtml += '</tr></thead><tbody><tr><td><strong>Acarreo</strong></td>' + add.carries.slice(1).map((c, idx) => `<td class="mono" style="text-align:center;color:${idx===0?'var(--warn)':'var(--muted)'}">${c}</td>`).join('') + '</tr>';
   gridHtml += `<tr><td><strong>A (${a})</strong></td>` + encA.bits.split('').map(x => `<td class="mono" style="text-align:center">${x}</td>`).join('') + '</tr>';
   gridHtml += `<tr><td><strong>B<sub>ef</sub> (${effBVal})</strong></td>` + encEffB.bits.split('').map(x => `<td class="mono" style="text-align:center">${x}</td>`).join('') + '</tr>';
-  gridHtml += `<tr><td><strong>Suma</strong></td>` + add.sumStr.split('').map(x => `<td class="mono" style="text-align:center;font-weight:700">${x}</td>`).join('') + '</tr>';
-  gridHtml += '</tbody></table></div>';
-
-  const exactMath = a + effBVal;
+  gridHtml += `<tr><td><strong>Suma</strong></td>` + add.sumStr.split('').map(x => `<td class="mono" style="text-align:center;font-weight:700">${x}</td>`).join('') + '</tr></tbody></table></div>';
   out.innerHTML = `
-    <div class="${overflow ? 'alert alert-danger' : 'alert alert-ok'}">
-      ${overflow
-        ? `<strong>¡OVERFLOW DETECTADO!</strong> C<sub>in</sub>(MSB) = ${add.cInMsb} ≠ C<sub>out</sub>(MSB) = ${add.cOutMsb} → (C<sub>in</sub> ⊕ C<sub>out</sub> = 1). El resultado real (${exactMath}) sale del rango [${encA.min}, +${encA.max}] en ${n} bits.`
-        : `<strong>SIN OVERFLOW (Resultado válido):</strong> C<sub>in</sub>(MSB) = ${add.cInMsb}, C<sub>out</sub>(MSB) = ${add.cOutMsb} → (C<sub>in</sub> ⊕ C<sub>out</sub> = 0). Resultado: <strong class="mono">${group4(finalBits)}₂ = ${decVal}₁₀</strong>. ${add.cOutMsb === 1 && msbA !== msbB ? '(Nota: hay acarreo final C_out=1 al sumar signos opuestos; se descarta y NO es error).' : ''}`
-      }
-    </div>
-    <div class="card">
-      <div class="card-title"><span>Traza Hardware Bit a Bit (${n} bits en ${sys.toUpperCase()})</span></div>
-      ${op === '-' ? `<div class="step-item"><strong>Sustracción como suma:</strong> (${a}) − (${b}) = (${a}) + (${effBVal}), donde ${sys.toUpperCase()}(${b}) = <span class="mono">${group4(encEffB.bits)}₂</span>.</div>` : ''}
-      ${gridHtml}
-      <div class="grid-3" style="margin-top:12px;">
-        <div class="stat-box"><div class="stat-label">C_in(MSB) / C_out(MSB)</div><div class="stat-value">${add.cInMsb} / ${add.cOutMsb}</div></div>
-        <div class="stat-box"><div class="stat-label">Patrón Final (${n} bits)</div><div class="stat-value">${group4(finalBits)}₂</div></div>
-        <div class="stat-box"><div class="stat-label">Valor Interpretado</div><div class="stat-value">${decVal}₁₀ (Real: ${exactMath})</div></div>
-      </div>
-      <div style="margin-top:10px;">${endAroundHtml}${recompHtml}</div>
-    </div>
-  `;
+    <div class="${overflow ? 'alert alert-danger' : 'alert alert-ok'}">${overflow ? `<strong>¡OVERFLOW!</strong> C<sub>in</sub>=${add.cInMsb} ≠ C<sub>out</sub>=${add.cOutMsb}. Real: ${a + effBVal}.` : `<strong>SIN OVERFLOW:</strong> C<sub>in</sub>=${add.cInMsb}, C<sub>out</sub>=${add.cOutMsb} → <strong class="mono">${group4(finalBits)}₂ = ${decVal}₁₀</strong>. ${add.cOutMsb===1 && msbA!==msbB ? '(Acarreo final descartado).' : ''}`}</div>
+    <div class="card"><div class="card-title"><span>Traza Hardware Bit a Bit</span></div>${gridHtml}<div style="margin-top:10px;">${endAroundHtml}${recompHtml}</div></div>`;
 }
 
-function setM3Pattern(p) {
-  document.getElementById('m3PatInput').value = p;
-  renderM3Inspector();
-}
-
+function setM3Pattern(p) { setVal('m3PatInput', p); renderM3Inspector(); }
 function toggleBitAt(idx) {
-  const inp = document.getElementById('m3PatInput');
-  let clean = inp.value.replace(/[^01]/g, '');
-  clean = clean.slice(0, idx) + (clean[idx] === '1' ? '0' : '1') + clean.slice(idx + 1);
-  inp.value = clean;
-  renderM3Inspector();
+  const inp = document.getElementById('m3PatInput'); let clean = inp.value.replace(/[^01]/g, '');
+  inp.value = clean.slice(0, idx) + (clean[idx] === '1' ? '0' : '1') + clean.slice(idx + 1); renderM3Inspector();
 }
-
-function invertM3Pattern() {
-  const inp = document.getElementById('m3PatInput');
-  const clean = inp.value.replace(/[^01]/g, '');
-  inp.value = clean.split('').map(b => b === '1' ? '0' : '1').join('');
-  renderM3Inspector();
-}
-
+function invertM3Pattern() { const inp = document.getElementById('m3PatInput'); inp.value = inp.value.replace(/[^01]/g, '').split('').map(b => b === '1' ? '0' : '1').join(''); renderM3Inspector(); }
 function c2M3Pattern() {
-  const inp = document.getElementById('m3PatInput');
-  const clean = inp.value.replace(/[^01]/g, '');
-  if (!clean) return;
-  const val = (BigInt('0b' + clean) ^ ((1n << BigInt(clean.length)) - 1n)) + 1n;
-  const mask = (1n << BigInt(clean.length)) - 1n;
-  inp.value = (val & mask).toString(2).padStart(clean.length, '0');
-  renderM3Inspector();
+  const inp = document.getElementById('m3PatInput'), clean = inp.value.replace(/[^01]/g, ''); if (!clean) return;
+  const mask = (1n << BigInt(clean.length)) - 1n; inp.value = (((BigInt('0b' + clean) ^ mask) + 1n) & mask).toString(2).padStart(clean.length, '0'); renderM3Inspector();
 }
-
 function renderM3Inspector() {
   const clean = document.getElementById('m3PatInput').value.replace(/[^01]/g, '');
-  const bitsDiv = document.getElementById('m3BitButtons');
-  const out = document.getElementById('m3InspectOut');
-  if (!clean || clean.length > 32) {
-    bitsDiv.innerHTML = '';
-    out.innerHTML = '<div class="alert alert-warn">Ingresa entre 1 y 32 bits (solo 0 y 1).</div>';
-    return;
-  }
-  bitsDiv.innerHTML = clean.split('').map((b, idx) =>
-    `<button class="bit-btn ${b === '1' ? 'bit-1' : ''}" onclick="toggleBitAt(${idx})" title="Bit ${clean.length - 1 - idx}">${b}</button>`
-  ).join('');
-
-  const n = BigInt(clean.length);
-  const unsigned = BigInt('0b' + clean);
-  const msb = clean[0];
-  let sm = unsigned;
-  let c1 = unsigned;
-  let c2 = unsigned;
-
-  if (msb === '1') {
-    const mag = clean.slice(1) ? BigInt('0b' + clean.slice(1)) : 0n;
-    sm = mag === 0n ? '-0' : -mag;
-    const inv = clean.split('').map(x => x === '1' ? '0' : '1').join('');
-    const invVal = BigInt('0b' + inv);
-    c1 = invVal === 0n ? '-0' : -invVal;
+  const bitsDiv = document.getElementById('m3BitButtons'), out = document.getElementById('m3InspectOut');
+  if (!clean || clean.length > 32) { bitsDiv.innerHTML = ''; out.innerHTML = '<div class="alert alert-warn">Ingresa entre 1 y 32 bits.</div>'; return; }
+  bitsDiv.innerHTML = clean.split('').map((b, idx) => `<button class="bit-btn ${b === '1' ? 'bit-1' : ''}" onclick="toggleBitAt(${idx})">${b}</button>`).join('');
+  const n = BigInt(clean.length), unsigned = BigInt('0b' + clean);
+  let sm = unsigned, c1 = unsigned, c2 = unsigned;
+  if (clean[0] === '1') {
+    const mag = clean.slice(1) ? BigInt('0b' + clean.slice(1)) : 0n; sm = mag === 0n ? '-0' : -mag;
+    const invVal = BigInt('0b' + clean.split('').map(x => x === '1' ? '0' : '1').join('')); c1 = invVal === 0n ? '-0' : -invVal;
     c2 = unsigned - (1n << n);
   }
-
-  const maxC2 = (1n << (n - 1n)) - 1n;
-  const minC2 = -(1n << (n - 1n));
-
+  const maxC2 = (1n << (n - 1n)) - 1n, minC2 = -(1n << (n - 1n));
   out.innerHTML = `
     <div class="grid-4">
       <div class="stat-box"><div class="stat-label">Sin Signo</div><div class="stat-value">${unsigned}₁₀</div></div>
@@ -1651,464 +1447,292 @@ function renderM3Inspector() {
       <div class="stat-box"><div class="stat-label">Complemento a 2 (C₂)</div><div class="stat-value" style="color:var(--accent)">${c2}₁₀</div></div>
     </div>
     <div class="grid-3" style="margin-top:12px;">
-      <div class="stat-box"><div class="stat-label">Hexadecimal / Octal</div><div class="stat-value">0x${unsigned.toString(16).toUpperCase()} / ${unsigned.toString(8)}₈</div></div>
-      <div class="stat-box"><div class="stat-label">Rango C₂ en ${n} bits</div><div class="stat-value">[${minC2}, +${maxC2}]</div></div>
-      <div class="stat-box"><div class="stat-label">Rango C₁ / S-M en ${n} bits</div><div class="stat-value">[−${maxC2}, +${maxC2}]</div></div>
-    </div>
-  `;
+      <div class="stat-box"><div class="stat-label">Hex / Octal</div><div class="stat-value">0x${unsigned.toString(16).toUpperCase()} / ${unsigned.toString(8)}₈</div></div>
+      <div class="stat-box"><div class="stat-label">Rango C₂ (${n} bits)</div><div class="stat-value">[${minC2}, +${maxC2}]</div></div>
+      <div class="stat-box"><div class="stat-label">Rango C₁ / S-M</div><div class="stat-value">[−${maxC2}, +${maxC2}]</div></div>
+    </div>`;
 }
 
 /* ==================== MÓDULO 4: CÓDIGOS ==================== */
 const AIKEN_2421 = ['0000','0001','0010','0011','0100','1011','1100','1101','1110','1111'];
-
 function calcM4Codes() {
-  const raw = document.getElementById('m4DecIn').value.trim().replace(/,/g, '.');
-  const out = document.getElementById('m4CodesOut');
-  if (!/^\d+(\.\d+)?$/.test(raw)) {
-    out.innerHTML = '<div class="alert alert-danger">Ingresa solo dígitos decimales (0–9) y opcionalmente un punto.</div>';
-    return;
-  }
-  const bcd = [], ex3 = [], aiken = [], rows = [];
+  const raw = document.getElementById('m4DecIn').value.trim().replace(/,/g, '.'), out = document.getElementById('m4CodesOut');
+  if (!/^\d+(\.\d+)?$/.test(raw)) { out.innerHTML = '<div class="alert alert-danger">Ingresa solo dígitos decimales.</div>'; return; }
+  const bcd=[], ex3=[], aiken=[], rows=[];
   for (const ch of raw) {
     if (ch === '.') { bcd.push('.'); ex3.push('.'); aiken.push('.'); continue; }
-    const d = parseInt(ch);
-    const b = d.toString(2).padStart(4, '0');
-    const e = (d + 3).toString(2).padStart(4, '0');
-    const a = AIKEN_2421[d];
+    const d = parseInt(ch), b = d.toString(2).padStart(4,'0'), e = (d+3).toString(2).padStart(4,'0'), a = AIKEN_2421[d];
     bcd.push(b); ex3.push(e); aiken.push(a);
     rows.push(`<tr><td class="mono"><strong>${d}</strong></td><td class="mono">${b}</td><td class="mono">${e}</td><td class="mono">${a}</td></tr>`);
   }
-  out.innerHTML = `
-    <div class="step-item"><strong>BCD 8421:</strong> <span class="mono">${bcd.join(' ').replace(' . ', '.')}</span></div>
-    <div class="step-item"><strong>Exceso-3:</strong> <span class="mono">${ex3.join(' ').replace(' . ', '.')}</span></div>
-    <div class="step-item"><strong>Aiken 2421:</strong> <span class="mono">${aiken.join(' ').replace(' . ', '.')}</span></div>
-    <div class="table-wrap"><table><thead><tr><th>Dígito</th><th>BCD 8421</th><th>Exceso-3</th><th>Aiken 2421</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>
-  `;
+  out.innerHTML = `<div class="step-item"><strong>BCD 8421:</strong> <span class="mono">${bcd.join(' ').replace(' . ','.')}</span></div>
+    <div class="step-item"><strong>Exceso-3:</strong> <span class="mono">${ex3.join(' ').replace(' . ','.')}</span></div>
+    <div class="step-item"><strong>Aiken 2421:</strong> <span class="mono">${aiken.join(' ').replace(' . ','.')}</span></div>
+    <div class="table-wrap"><table><thead><tr><th>Dígito</th><th>BCD 8421</th><th>Exceso-3</th><th>Aiken 2421</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
 }
-
 function checkBcdFrame() {
-  const bits = document.getElementById('m4BcdCheck').value.replace(/[^01]/g, '');
-  const out = document.getElementById('m4BcdCheckOut');
-  if (!bits || bits.length % 4 !== 0) {
-    out.innerHTML = '<div class="alert alert-warn">La trama debe tener un múltiplo de 4 bits.</div>';
-    return;
-  }
-  const quads = bits.match(/.{4}/g);
-  let validAll = true;
-  const decDigits = [];
-  const tags = quads.map(q => {
-    const v = parseInt(q, 2);
-    if (v <= 9) { decDigits.push(v); return `<span class="tag tag-green" style="margin:2px;">${q} = ${v} ✓</span>`; }
-    validAll = false;
-    return `<span class="tag tag-red" style="margin:2px;">${q} = ${v} (Inválido > 9) ✗</span>`;
-  }).join(' ');
-  out.innerHTML = `
-    <div class="alert ${validAll ? 'alert-ok' : 'alert-danger'}">
-      ${validAll ? `Trama BCD <strong>VÁLIDA</strong> → Decimal: <strong>${decDigits.join('')}₁₀</strong>` : 'Trama BCD <strong>INVÁLIDA</strong>: contiene cuartetos entre 1010 (10) y 1111 (15), los 6 estados prohibidos en BCD 8421.'}
-    </div>
-    <div>${tags}</div>
-  `;
+  const bits = document.getElementById('m4BcdCheck').value.replace(/[^01]/g, ''), out = document.getElementById('m4BcdCheckOut');
+  if (!bits || bits.length % 4 !== 0) { out.innerHTML = '<div class="alert alert-warn">La trama debe tener múltiplo de 4 bits.</div>'; return; }
+  const quads = bits.match(/.{4}/g); let validAll = true; const decDigits = [];
+  const tags = quads.map(q => { const v = parseInt(q,2); if (v<=9) { decDigits.push(v); return `<span class="tag tag-green" style="margin:2px;">${q} = ${v} ✓</span>`; } validAll = false; return `<span class="tag tag-red" style="margin:2px;">${q} = ${v} (Inválido) ✗</span>`; }).join(' ');
+  out.innerHTML = `<div class="alert ${validAll?'alert-ok':'alert-danger'}">${validAll?`Trama BCD <strong>VÁLIDA</strong> → <strong>${decDigits.join('')}₁₀</strong>`:'Trama BCD <strong>INVÁLIDA</strong>: estados prohibidos 1010–1111.'}</div><div>${tags}</div>`;
 }
-
-function m4MathPreset(a, b, mode) {
-  document.getElementById('m4MathA').value = a;
-  document.getElementById('m4MathB').value = b;
-  document.getElementById('m4MathMode').value = mode;
-  calcM4Math();
-}
-
+function m4MathPreset(a, b, mode) { setVal('m4MathA',a); setVal('m4MathB',b); setVal('m4MathMode',mode); calcM4Math(); }
 function calcM4Math() {
-  let aStr = String(Math.max(0, parseInt(document.getElementById('m4MathA').value) || 0));
-  let bStr = String(Math.max(0, parseInt(document.getElementById('m4MathB').value) || 0));
-  const mode = document.getElementById('m4MathMode').value;
-  const out = document.getElementById('m4MathOut');
-  const len = Math.max(aStr.length, bStr.length);
-  aStr = aStr.padStart(len, '0');
-  bStr = bStr.padStart(len, '0');
-
+  let aStr = String(Math.max(0, parseInt(document.getElementById('m4MathA').value)||0)), bStr = String(Math.max(0, parseInt(document.getElementById('m4MathB').value)||0));
+  const mode = document.getElementById('m4MathMode').value, out = document.getElementById('m4MathOut');
+  const len = Math.max(aStr.length, bStr.length); aStr = aStr.padStart(len,'0'); bStr = bStr.padStart(len,'0');
   if (mode === 'bcd') {
-    let carry = 0;
-    const decades = [];
-    for (let i = len - 1; i >= 0; i--) {
-      const da = parseInt(aStr[i]), db = parseInt(bStr[i]);
-      const rawSum = da + db + carry;
-      const needsFix = rawSum > 9;
-      const fixed = needsFix ? rawSum + 6 : rawSum;
-      const dig = fixed & 0xF;
-      const nextCarry = fixed >> 4;
-      decades.unshift({
-        pos: len - i,
-        a: da.toString(2).padStart(4,'0'),
-        b: db.toString(2).padStart(4,'0'),
-        cIn: carry,
-        rawBin: (rawSum & 0xF).toString(2).padStart(4,'0'),
-        rawDec: rawSum,
-        needsFix,
-        finalBin: dig.toString(2).padStart(4,'0'),
-        finalDig: dig,
-        cOut: nextCarry
-      });
-      carry = nextCarry;
+    let carry = 0; const decades = [];
+    for (let i=len-1;i>=0;i--) {
+      const da=parseInt(aStr[i]), db=parseInt(bStr[i]), rawSum=da+db+carry, needsFix=rawSum>9, fixed=needsFix?rawSum+6:rawSum;
+      decades.unshift({ pos:len-i, a:da.toString(2).padStart(4,'0'), b:db.toString(2).padStart(4,'0'), cIn:carry, rawBin:(rawSum&0xF).toString(2).padStart(4,'0'), rawDec:rawSum, needsFix, finalBin:(fixed&0xF).toString(2).padStart(4,'0'), finalDig:fixed&0xF, cOut:fixed>>4 });
+      carry = fixed >> 4;
     }
-    const resStr = (carry ? '0001 ' : '') + decades.map(d => d.finalBin).join(' ');
-    const resDec = parseInt(aStr) + parseInt(bStr);
-    let html = `<div class="alert alert-ok">Resultado BCD: <strong class="mono">${resStr}</strong> = <strong>${resDec}₁₀</strong></div>`;
-    html += '<div class="table-wrap"><table><thead><tr><th>Década</th><th>A (BCD) + B (BCD) + C_in</th><th>Suma Binaria 4-bit</th><th>¿Corrección (+0110)?</th><th>Resultado Década</th><th>C_out</th></tr></thead><tbody>';
-    decades.forEach(d => {
-      html += `<tr><td>Década ${d.pos}</td><td class="mono">${d.a} + ${d.b} + ${d.cIn}</td><td class="mono">${d.rawBin} (${d.rawDec})</td><td>${d.needsFix ? '<span class="tag tag-amber">Sí (>9) → +0110</span>' : '<span class="tag tag-green">No (≤9)</span>'}</td><td class="mono"><strong>${d.finalBin}</strong> (${d.finalDig})</td><td class="mono">${d.cOut}</td></tr>`;
-    });
-    html += '</tbody></table></div>';
-    out.innerHTML = html;
+    const resStr = (carry?'0001 ':'') + decades.map(d=>d.finalBin).join(' ');
+    out.innerHTML = `<div class="alert alert-ok">Resultado BCD: <strong class="mono">${resStr}</strong> = <strong>${parseInt(aStr)+parseInt(bStr)}₁₀</strong></div>` +
+      '<div class="table-wrap"><table><thead><tr><th>Década</th><th>A + B + C_in</th><th>Suma 4-bit</th><th>¿+0110?</th><th>Final</th><th>C_out</th></tr></thead><tbody>' +
+      decades.map(d=>`<tr><td>${d.pos}</td><td class="mono">${d.a}+${d.b}+${d.cIn}</td><td class="mono">${d.rawBin} (${d.rawDec})</td><td>${d.needsFix?'<span class="tag tag-amber">Sí → +0110</span>':'<span class="tag tag-green">No</span>'}</td><td class="mono"><strong>${d.finalBin}</strong> (${d.finalDig})</td><td class="mono">${d.cOut}</td></tr>`).join('') + '</tbody></table></div>';
   } else {
-    // Resta M - N en Exceso-3 mediante C9 (invertir bits de Ex3(N))
-    const mNum = parseInt(aStr), nNum = parseInt(bStr);
-    const mEx3 = aStr.split('').map(d => (parseInt(d) + 3).toString(2).padStart(4, '0'));
-    const nEx3 = bStr.split('').map(d => (parseInt(d) + 3).toString(2).padStart(4, '0'));
-    const nC9Ex3 = nEx3.map(q => q.split('').map(b => b === '1' ? '0' : '1').join(''));
-
-    // Sumar M_Ex3 + C1(N_Ex3) década a década
-    let carry = 0;
-    const rawDecs = new Array(len);
-    const carriesOut = new Array(len);
-    for (let i = len - 1; i >= 0; i--) {
-      const s = parseInt(mEx3[i], 2) + parseInt(nC9Ex3[i], 2) + carry;
-      rawDecs[i] = s & 0xF;
-      carriesOut[i] = s >> 4;
-      carry = carriesOut[i];
-    }
-    const eac = carry;
-    if (eac === 1) {
-      let c2 = 1;
-      for (let i = len - 1; i >= 0; i--) {
-        const s = rawDecs[i] + c2;
-        rawDecs[i] = s & 0xF;
-        if (s >> 4) carriesOut[i] = 1;
-        c2 = s >> 4;
-      }
-    }
-    const corrected = rawDecs.map((v, i) => {
-      const val = carriesOut[i] ? (v + 3) & 0xF : (v - 3 + 16) & 0xF;
-      return val.toString(2).padStart(4, '0');
-    });
-    let finalEx3 = corrected;
-    let negNote = '';
-    if (eac === 0) {
-      finalEx3 = corrected.map(q => q.split('').map(b => b === '1' ? '0' : '1').join(''));
-      negNote = ' (Acarreo final = 0 → resultado negativo, se complementa para ver magnitud)';
-    }
-    const decDigits = finalEx3.map(q => parseInt(q, 2) - 3).join('');
-    out.innerHTML = `
-      <div class="step-item"><strong>1. M (${aStr}) en Exceso-3:</strong> <span class="mono">${mEx3.join(' ')}</span></div>
-      <div class="step-item"><strong>2. N (${bStr}) en Exceso-3:</strong> <span class="mono">${nEx3.join(' ')}</span> → <strong>C₉(N) (invertir bits, autocomplementario):</strong> <span class="mono">${nC9Ex3.join(' ')}</span></div>
-      <div class="step-item"><strong>3. Suma binaria + Acarreo Circular (${eac}):</strong> Carries por década: <span class="mono">[${carriesOut.join(', ')}]</span>. Regla: si C<sub>out</sub>=1 sumar <code>0011 (+3)</code>; si C<sub>out</sub>=0 restar <code>0011 (−3)</code>.</div>
-      <div class="alert alert-ok">Resultado en Exceso-3: <strong class="mono">${finalEx3.join(' ')}</strong> → <strong>${mNum - nNum}₁₀</strong>${negNote} (dígitos: ${decDigits})</div>
-    `;
+    const mNum=parseInt(aStr), nNum=parseInt(bStr);
+    const mEx3=aStr.split('').map(d=>(parseInt(d)+3).toString(2).padStart(4,'0')), nEx3=bStr.split('').map(d=>(parseInt(d)+3).toString(2).padStart(4,'0'));
+    const nC9Ex3=nEx3.map(q=>q.split('').map(b=>b==='1'?'0':'1').join(''));
+    let carry=0; const rawDecs=new Array(len), carriesOut=new Array(len);
+    for (let i=len-1;i>=0;i--) { const s=parseInt(mEx3[i],2)+parseInt(nC9Ex3[i],2)+carry; rawDecs[i]=s&0xF; carriesOut[i]=s>>4; carry=carriesOut[i]; }
+    const eac=carry;
+    if (eac===1) { let c2=1; for (let i=len-1;i>=0;i--) { const s=rawDecs[i]+c2; rawDecs[i]=s&0xF; if(s>>4) carriesOut[i]=1; c2=s>>4; } }
+    let finalEx3 = rawDecs.map((v,i)=>((carriesOut[i]?(v+3):(v-3+16))&0xF).toString(2).padStart(4,'0'));
+    if (eac===0) finalEx3 = finalEx3.map(q=>q.split('').map(b=>b==='1'?'0':'1').join(''));
+    out.innerHTML = `<div class="step-item"><strong>1. M Ex-3:</strong> <span class="mono">${mEx3.join(' ')}</span> | <strong>C₉(N):</strong> <span class="mono">${nC9Ex3.join(' ')}</span></div>
+      <div class="alert alert-ok">Resultado Exceso-3: <strong class="mono">${finalEx3.join(' ')}</strong> → <strong>${mNum-nNum}₁₀</strong></div>`;
   }
 }
-
 function calcM4Gray() {
-  const bits = document.getElementById('m4GrayIn').value.replace(/[^01]/g, '');
-  const dir = document.getElementById('m4GrayDir').value;
-  const out = document.getElementById('m4GrayOut');
-  if (!bits) { out.innerHTML = '<div class="alert alert-warn">Ingresa bits (0 y 1).</div>'; return; }
-
-  const res = [bits[0]];
-  const steps = [`MSB: <strong>${res[0]}</strong> (se copia directo)`];
+  const bits = document.getElementById('m4GrayIn').value.replace(/[^01]/g, ''), dir = document.getElementById('m4GrayDir').value, out = document.getElementById('m4GrayOut');
+  if (!bits) { out.innerHTML = '<div class="alert alert-warn">Ingresa bits.</div>'; return; }
+  const res = [bits[0]], steps = [`MSB: <strong>${res[0]}</strong>`];
   if (dir === 'b2g') {
-    for (let i = 1; i < bits.length; i++) {
-      const g = Number(bits[i - 1]) ^ Number(bits[i]);
-      res.push(String(g));
-      steps.push(`G<sub>${bits.length - 1 - i}</sub> = B<sub>${bits.length - i}</sub> ⊕ B<sub>${bits.length - 1 - i}</sub> = ${bits[i - 1]} ⊕ ${bits[i]} = <strong>${g}</strong>`);
-    }
-    const val = BigInt('0b' + bits);
-    out.innerHTML = `
-      <div class="alert alert-ok">Código Gray: <strong class="mono" style="font-size:16px;">${res.join('')}<sub>Gray</sub></strong></div>
-      <div class="step-item">${steps.join('<br>')}</div>
-    `;
+    for (let i=1;i<bits.length;i++) { const g=Number(bits[i-1])^Number(bits[i]); res.push(String(g)); steps.push(`G<sub>${bits.length-1-i}</sub> = ${bits[i-1]} ⊕ ${bits[i]} = <strong>${g}</strong>`); }
+    out.innerHTML = `<div class="alert alert-ok">Gray: <strong class="mono">${res.join('')}<sub>Gray</sub></strong></div><div class="step-item">${steps.join('<br>')}</div>`;
   } else {
-    for (let i = 1; i < bits.length; i++) {
-      const b = Number(res[i - 1]) ^ Number(bits[i]);
-      res.push(String(b));
-      steps.push(`B<sub>${bits.length - 1 - i}</sub> = B<sub>${bits.length - i}</sub> ⊕ G<sub>${bits.length - 1 - i}</sub> = ${res[i - 1]} ⊕ ${bits[i]} = <strong>${b}</strong>`);
-    }
-    const binStr = res.join('');
-    const val = BigInt('0b' + binStr);
-    out.innerHTML = `
-      <div class="alert alert-ok">Binario Natural: <strong class="mono" style="font-size:16px;">${binStr}₂</strong> = ${val}₁₀ = 0x${val.toString(16).toUpperCase()}</div>
-      <div class="step-item">${steps.join('<br>')}</div>
-    `;
+    for (let i=1;i<bits.length;i++) { const b=Number(res[i-1])^Number(bits[i]); res.push(String(b)); steps.push(`B<sub>${bits.length-1-i}</sub> = ${res[i-1]} ⊕ ${bits[i]} = <strong>${b}</strong>`); }
+    const binStr = res.join(''), val = BigInt('0b'+binStr);
+    out.innerHTML = `<div class="alert alert-ok">Binario: <strong class="mono">${binStr}₂</strong> = ${val}₁₀ = 0x${val.toString(16).toUpperCase()}</div><div class="step-item">${steps.join('<br>')}</div>`;
   }
 }
-
 function calcHamming() {
-  const a = document.getElementById('m4HamA').value.replace(/[^01]/g, '');
-  const b = document.getElementById('m4HamB').value.replace(/[^01]/g, '');
-  const out = document.getElementById('m4HamOut');
-  if (!a || a.length !== b.length) {
-    out.innerHTML = '<div class="alert alert-warn">Ambas palabras deben tener la misma longitud en bits.</div>';
-    return;
-  }
+  const a = document.getElementById('m4HamA').value.replace(/[^01]/g,''), b = document.getElementById('m4HamB').value.replace(/[^01]/g,''), out = document.getElementById('m4HamOut');
+  if (!a || a.length !== b.length) { out.innerHTML = '<div class="alert alert-warn">Ambas palabras deben tener igual longitud.</div>'; return; }
   let dist = 0, xorStr = '';
-  for (let i = 0; i < a.length; i++) {
-    const diff = a[i] !== b[i];
-    if (diff) dist++;
-    xorStr += diff ? '<span style="color:var(--danger);font-weight:700">1</span>' : '0';
-  }
-  out.innerHTML = `
-    <div class="alert alert-info"><strong>Distancia de Hamming d(A, B) = ${dist}</strong> bits distintos</div>
-    <div class="step-item mono">A:   ${a}<br>B:   ${b}<br>XOR: ${xorStr}</div>
-  `;
+  for (let i=0;i<a.length;i++) { const diff = a[i]!==b[i]; if(diff) dist++; xorStr += diff?'<span style="color:var(--danger);font-weight:700">1</span>':'0'; }
+  out.innerHTML = `<div class="alert alert-info"><strong>Distancia de Hamming = ${dist}</strong></div><div class="step-item mono">A: ${a}<br>B: ${b}<br>⊕: ${xorStr}</div>`;
 }
-
 function calcAscii() {
-  const txt = document.getElementById('m4AsciiIn').value;
-  const out = document.getElementById('m4AsciiOut');
+  const txt = document.getElementById('m4AsciiIn').value, out = document.getElementById('m4AsciiOut');
   if (!txt) { out.innerHTML = ''; return; }
-  const rows = [];
-  const hexEven = [], hexOdd = [];
+  const rows = [], hexEven = [], hexOdd = [];
   for (const ch of txt) {
-    const code = ch.charCodeAt(0) & 0x7F;
-    const b7 = code.toString(2).padStart(7, '0');
-    const ones = b7.split('').filter(x => x === '1').length;
-    const pEven = ones % 2 === 0 ? '0' : '1';
-    const pOdd = ones % 2 === 0 ? '1' : '0';
-    const b8Even = pEven + b7;
-    const b8Odd = pOdd + b7;
-    const hE = parseInt(b8Even, 2).toString(16).toUpperCase().padStart(2, '0');
-    const hO = parseInt(b8Odd, 2).toString(16).toUpperCase().padStart(2, '0');
+    const code = ch.charCodeAt(0)&0x7F, b7 = code.toString(2).padStart(7,'0'), ones = b7.split('').filter(x=>x==='1').length;
+    const pE = ones%2===0?'0':'1', pO = ones%2===0?'1':'0';
+    const hE = parseInt(pE+b7,2).toString(16).toUpperCase().padStart(2,'0'), hO = parseInt(pO+b7,2).toString(16).toUpperCase().padStart(2,'0');
     hexEven.push(hE); hexOdd.push(hO);
-    rows.push(`<tr><td class="mono"><strong>'${esc(ch)}'</strong></td><td class="mono">${code}</td><td class="mono">${b7} (${ones} unos)</td><td class="mono"><strong>${pEven}</strong>${b7} (0x${hE})</td><td class="mono"><strong>${pOdd}</strong>${b7} (0x${hO})</td></tr>`);
+    rows.push(`<tr><td class="mono"><strong>'${esc(ch)}'</strong></td><td class="mono">${code}</td><td class="mono">${b7} (${ones})</td><td class="mono"><strong>${pE}</strong>${b7} (0x${hE})</td><td class="mono"><strong>${pO}</strong>${b7} (0x${hO})</td></tr>`);
   }
-  out.innerHTML = `
-    <div class="grid-2" style="margin-bottom:12px;">
-      <div class="stat-box"><div class="stat-label">Trama Hex (Paridad Par)</div><div class="stat-value">${hexEven.join(' ')}</div></div>
-      <div class="stat-box"><div class="stat-label">Trama Hex (Paridad Impar)</div><div class="stat-value">${hexOdd.join(' ')}</div></div>
-    </div>
-    <div class="table-wrap"><table><thead><tr><th>Carácter</th><th>Decimal</th><th>ASCII 7 bits</th><th>8 bits Paridad Par</th><th>8 bits Paridad Impar</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>
-  `;
+  out.innerHTML = `<div class="grid-2" style="margin-bottom:12px;"><div class="stat-box"><div class="stat-label">Hex (Paridad Par)</div><div class="stat-value">${hexEven.join(' ')}</div></div><div class="stat-box"><div class="stat-label">Hex (Paridad Impar)</div><div class="stat-value">${hexOdd.join(' ')}</div></div></div>
+    <div class="table-wrap"><table><thead><tr><th>Carácter</th><th>Dec</th><th>ASCII 7 bits</th><th>8 bits Par</th><th>8 bits Impar</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
 }
 
-/* ==================== MOTOR BOOLEANO (MÓDULOS 5 Y 6) ==================== */
+/* ==================== MOTOR BOOLEANO + QUINE-MCCLUSKEY DETALLADO ==================== */
 function tokenizeBool(input) {
-  let s = input.replace(/\[/g, '(').replace(/\]/g, ')').replace(/·|•/g, '*').replace(/⊕/g, '^').replace(/⊙/g, '~^').replace(/→/g, '->');
-  const tokens = [];
-  let i = 0;
+  let s = input.replace(/\[/g,'(').replace(/\]/g,')').replace(/·|•/g,'*').replace(/⊕/g,'^').replace(/⊙/g,'~^').replace(/→/g,'->');
+  const tokens = []; let i = 0;
   while (i < s.length) {
     const ch = s[i];
     if (/\s/.test(ch)) { i++; continue; }
-    if (s.slice(i, i + 3) === '<->') { tokens.push({ type: 'XNOR' }); i += 3; continue; }
-    if (s.slice(i, i + 2) === '->') { tokens.push({ type: 'IMP' }); i += 2; continue; }
-    if (s.slice(i, i + 2) === '~^') { tokens.push({ type: 'XNOR' }); i += 2; continue; }
-    if (ch === '(') { tokens.push({ type: 'LP' }); i++; continue; }
-    if (ch === ')') { tokens.push({ type: 'RP' }); i++; continue; }
-    if (ch === '\'') { tokens.push({ type: 'POSTNOT' }); i++; continue; }
-    if (ch === '!' || ch === '~') { tokens.push({ type: 'PRENOT' }); i++; continue; }
-    if (ch === '*' || ch === '&') { tokens.push({ type: 'AND' }); i++; continue; }
-    if (ch === '+' || ch === '|') { tokens.push({ type: 'OR' }); i++; continue; }
-    if (ch === '^') { tokens.push({ type: 'XOR' }); i++; continue; }
-    if (ch === '=') { tokens.push({ type: 'XNOR' }); i++; continue; }
-    if (ch === '0' || ch === '1') { tokens.push({ type: 'CONST', val: Number(ch) }); i++; continue; }
+    if (s.slice(i,i+3)==='<->') { tokens.push({type:'XNOR'}); i+=3; continue; }
+    if (s.slice(i,i+2)==='->') { tokens.push({type:'IMP'}); i+=2; continue; }
+    if (s.slice(i,i+2)==='~^') { tokens.push({type:'XNOR'}); i+=2; continue; }
+    if (ch==='(') { tokens.push({type:'LP'}); i++; continue; }
+    if (ch===')') { tokens.push({type:'RP'}); i++; continue; }
+    if (ch==='\'') { tokens.push({type:'POSTNOT'}); i++; continue; }
+    if (ch==='!'||ch==='~') { tokens.push({type:'PRENOT'}); i++; continue; }
+    if (ch==='*'||ch==='&') { tokens.push({type:'AND'}); i++; continue; }
+    if (ch==='+'||ch==='|') { tokens.push({type:'OR'}); i++; continue; }
+    if (ch==='^') { tokens.push({type:'XOR'}); i++; continue; }
+    if (ch==='=') { tokens.push({type:'XNOR'}); i++; continue; }
+    if (ch==='0'||ch==='1') { tokens.push({type:'CONST',val:Number(ch)}); i++; continue; }
     if (/[A-Za-z]/.test(ch)) {
-      let name = ch;
-      let j = i + 1;
-      // Si hay dígitos inmediatamente después (ej. S3, x2) forman un nombre de variable
+      let name = ch, j = i + 1;
       while (j < s.length && /\d/.test(s[j])) { name += s[j]; j++; }
-      tokens.push({ type: 'VAR', name });
-      i = j;
-      continue;
+      tokens.push({type:'VAR',name}); i = j; continue;
     }
     throw new Error(`Carácter no reconocido: "${ch}"`);
   }
-  // Insertar AND implícito entre: (VAR | CONST | RP | POSTNOT) seguido de (VAR | CONST | LP | PRENOT)
-  const out = [];
-  const canEnd = t => t === 'VAR' || t === 'CONST' || t === 'RP' || t === 'POSTNOT';
-  const canStart = t => t === 'VAR' || t === 'CONST' || t === 'LP' || t === 'PRENOT';
-  for (let k = 0; k < tokens.length; k++) {
-    out.push(tokens[k]);
-    if (k + 1 < tokens.length && canEnd(tokens[k].type) && canStart(tokens[k + 1].type)) {
-      out.push({ type: 'AND' });
-    }
-  }
+  const out = [], canEnd = t => t==='VAR'||t==='CONST'||t==='RP'||t==='POSTNOT', canStart = t => t==='VAR'||t==='CONST'||t==='LP'||t==='PRENOT';
+  for (let k=0;k<tokens.length;k++) { out.push(tokens[k]); if (k+1<tokens.length && canEnd(tokens[k].type) && canStart(tokens[k+1].type)) out.push({type:'AND'}); }
   return out;
 }
 
 function parseBool(input) {
-  const toks = tokenizeBool(input);
-  if (!toks.length) throw new Error('Ingresa una expresión booleana.');
-  let pos = 0;
-  const peek = () => toks[pos];
-  const eat = () => toks[pos++];
-
-  function parseImp() {
-    let left = parseOr();
-    while (peek() && (peek().type === 'IMP' || peek().type === 'XNOR')) {
-      const op = eat().type;
-      const right = parseOr();
-      left = { op, left, right };
-    }
-    return left;
-  }
-  function parseOr() {
-    let left = parseXor();
-    while (peek() && peek().type === 'OR') { eat(); left = { op: 'OR', left, right: parseXor() }; }
-    return left;
-  }
-  function parseXor() {
-    let left = parseAnd();
-    while (peek() && peek().type === 'XOR') { eat(); left = { op: 'XOR', left, right: parseAnd() }; }
-    return left;
-  }
-  function parseAnd() {
-    let left = parseUnary();
-    while (peek() && peek().type === 'AND') { eat(); left = { op: 'AND', left, right: parseUnary() }; }
-    return left;
-  }
+  const toks = tokenizeBool(input); if (!toks.length) throw new Error('Ingresa una expresión booleana.');
+  let pos = 0; const peek = () => toks[pos], eat = () => toks[pos++];
+  function parseImp() { let l=parseOr(); while(peek()&&(peek().type==='IMP'||peek().type==='XNOR')){ const op=eat().type; l={op,left:l,right:parseOr()}; } return l; }
+  function parseOr() { let l=parseXor(); while(peek()&&peek().type==='OR'){ eat(); l={op:'OR',left:l,right:parseXor()}; } return l; }
+  function parseXor() { let l=parseAnd(); while(peek()&&peek().type==='XOR'){ eat(); l={op:'XOR',left:l,right:parseAnd()}; } return l; }
+  function parseAnd() { let l=parseUnary(); while(peek()&&peek().type==='AND'){ eat(); l={op:'AND',left:l,right:parseUnary()}; } return l; }
   function parseUnary() {
-    if (peek() && peek().type === 'PRENOT') {
-      eat();
-      return { op: 'NOT', child: parseUnary() };
-    }
-    let node = parseAtom();
-    while (peek() && peek().type === 'POSTNOT') {
-      eat();
-      node = { op: 'NOT', child: node };
-    }
-    return node;
+    if (peek()&&peek().type==='PRENOT') { eat(); return {op:'NOT',child:parseUnary()}; }
+    let n = parseAtom(); while (peek()&&peek().type==='POSTNOT') { eat(); n={op:'NOT',child:n}; } return n;
   }
   function parseAtom() {
-    const t = peek();
-    if (!t) throw new Error('Expresión incompleta.');
-    if (t.type === 'VAR') { eat(); return { op: 'VAR', name: t.name }; }
-    if (t.type === 'CONST') { eat(); return { op: 'CONST', val: t.val }; }
-    if (t.type === 'LP') {
-      eat();
-      const inner = parseImp();
-      if (!peek() || peek().type !== 'RP') throw new Error('Falta paréntesis de cierre ")".');
-      eat();
-      return inner;
-    }
+    const t = peek(); if (!t) throw new Error('Expresión incompleta.');
+    if (t.type==='VAR') { eat(); return {op:'VAR',name:t.name}; }
+    if (t.type==='CONST') { eat(); return {op:'CONST',val:t.val}; }
+    if (t.type==='LP') { eat(); const inner=parseImp(); if(!peek()||peek().type!=='RP') throw new Error('Falta ")"'); eat(); return inner; }
     throw new Error(`Token inesperado: ${t.type}`);
   }
-
-  const ast = parseImp();
-  if (pos < toks.length) throw new Error('Sobra contenido al final de la expresión.');
+  const ast = parseImp(); if (pos<toks.length) throw new Error('Sobra contenido al final.');
   const varsSet = new Set();
-  (function collect(n) {
-    if (!n) return;
-    if (n.op === 'VAR') varsSet.add(n.name);
-    collect(n.child); collect(n.left); collect(n.right);
-  })(ast);
-
-  // Orden natural: S3,S2,S1,S0 descendente si tienen números y empiezan igual, o alfabético
-  const vars = Array.from(varsSet).sort((a, b) => {
-    const ma = a.match(/^([A-Za-z]+)(\d+)$/), mb = b.match(/^([A-Za-z]+)(\d+)$/);
-    if (ma && mb && ma[1] === mb[1]) return Number(mb[2]) - Number(ma[2]);
-    return a.localeCompare(b);
-  });
+  (function col(n){ if(!n)return; if(n.op==='VAR') varsSet.add(n.name); col(n.child); col(n.left); col(n.right); })(ast);
+  const vars = Array.from(varsSet).sort((a,b)=>{ const ma=a.match(/^([A-Za-z]+)(\d+)$/), mb=b.match(/^([A-Za-z]+)(\d+)$/); if(ma&&mb&&ma[1]===mb[1]) return Number(mb[2])-Number(ma[2]); return a.localeCompare(b); });
   return { ast, vars };
 }
 
-function evalAst(node, env) {
-  switch (node.op) {
-    case 'VAR': return env[node.name] ? 1 : 0;
-    case 'CONST': return node.val ? 1 : 0;
-    case 'NOT': return evalAst(node.child, env) ? 0 : 1;
-    case 'AND': return (evalAst(node.left, env) & evalAst(node.right, env));
-    case 'OR': return (evalAst(node.left, env) | evalAst(node.right, env));
-    case 'XOR': return (evalAst(node.left, env) ^ evalAst(node.right, env));
-    case 'XNOR': return (evalAst(node.left, env) ^ evalAst(node.right, env)) ? 0 : 1;
-    case 'IMP': return (!evalAst(node.left, env) || evalAst(node.right, env)) ? 1 : 0;
+function evalAst(n, env) {
+  switch (n.op) {
+    case 'VAR': return env[n.name] ? 1 : 0;
+    case 'CONST': return n.val ? 1 : 0;
+    case 'NOT': return evalAst(n.child, env) ? 0 : 1;
+    case 'AND': return evalAst(n.left, env) & evalAst(n.right, env);
+    case 'OR': return evalAst(n.left, env) | evalAst(n.right, env);
+    case 'XOR': return evalAst(n.left, env) ^ evalAst(n.right, env);
+    case 'XNOR': return (evalAst(n.left, env) ^ evalAst(n.right, env)) ? 0 : 1;
+    case 'IMP': return (!evalAst(n.left, env) || evalAst(n.right, env)) ? 1 : 0;
   }
 }
 
-function astToStr(node, parentOp = null) {
-  if (node.op === 'VAR') return node.name;
-  if (node.op === 'CONST') return String(node.val);
-  if (node.op === 'NOT') {
-    if (node.child.op === 'VAR' || node.child.op === 'CONST') return astToStr(node.child) + "'";
-    return `(${astToStr(node.child)})'`;
-  }
-  const sym = { AND: '·', OR: ' + ', XOR: ' ⊕ ', XNOR: ' ⊙ ', IMP: ' → ' }[node.op];
-  const prec = { IMP: 1, XNOR: 1, OR: 2, XOR: 3, AND: 4 };
-  const s = astToStr(node.left, node.op) + sym + astToStr(node.right, node.op);
-  if (parentOp && prec[node.op] < prec[parentOp]) return `(${s})`;
-  return s;
+function astToStr(n, pOp = null) {
+  if (n.op === 'VAR') return n.name;
+  if (n.op === 'CONST') return String(n.val);
+  if (n.op === 'NOT') return (n.child.op==='VAR'||n.child.op==='CONST') ? astToStr(n.child)+"'" : `(${astToStr(n.child)})'`;
+  const sym = { AND:'·', OR:' + ', XOR:' ⊕ ', XNOR:' ⊙ ', IMP:' → ' }[n.op];
+  const prec = { IMP:1, XNOR:1, OR:2, XOR:3, AND:4 };
+  const s = astToStr(n.left, n.op) + sym + astToStr(n.right, n.op);
+  return (pOp && prec[n.op] < prec[pOp]) ? `(${s})` : s;
 }
 
-function dualAst(node) {
-  if (node.op === 'VAR') return { op: 'VAR', name: node.name };
-  if (node.op === 'CONST') return { op: 'CONST', val: 1 - node.val };
-  if (node.op === 'NOT') return { op: 'NOT', child: dualAst(node.child) };
-  if (node.op === 'AND') return { op: 'OR', left: dualAst(node.left), right: dualAst(node.right) };
-  if (node.op === 'OR') return { op: 'AND', left: dualAst(node.left), right: dualAst(node.right) };
-  if (node.op === 'XOR') return { op: 'XNOR', left: dualAst(node.left), right: dualAst(node.right) };
-  if (node.op === 'XNOR') return { op: 'XOR', left: dualAst(node.left), right: dualAst(node.right) };
-  return { op: 'OR', left: { op: 'NOT', child: dualAst(node.left) }, right: dualAst(node.right) };
+function collectSubNodes(ast) {
+  const list = [], seen = new Set();
+  const rootStr = astToStr(ast);
+  (function post(n) {
+    if (!n || n.op === 'VAR' || n.op === 'CONST') return;
+    if (n.child) post(n.child);
+    if (n.left) post(n.left);
+    if (n.right) post(n.right);
+    const label = astToStr(n);
+    if (label !== rootStr && !seen.has(label)) {
+      seen.add(label);
+      list.push({ label, node: n });
+    }
+  })(ast);
+  return list;
+}
+
+function dualAst(n) {
+  if (n.op==='VAR') return {op:'VAR',name:n.name};
+  if (n.op==='CONST') return {op:'CONST',val:1-n.val};
+  if (n.op==='NOT') return {op:'NOT',child:dualAst(n.child)};
+  if (n.op==='AND') return {op:'OR',left:dualAst(n.left),right:dualAst(n.right)};
+  if (n.op==='OR') return {op:'AND',left:dualAst(n.left),right:dualAst(n.right)};
+  if (n.op==='XOR') return {op:'XNOR',left:dualAst(n.left),right:dualAst(n.right)};
+  if (n.op==='XNOR') return {op:'XOR',left:dualAst(n.left),right:dualAst(n.right)};
+  return {op:'OR',left:{op:'NOT',child:dualAst(n.left)},right:dualAst(n.right)};
 }
 
 function cloneAst(n) {
   if (!n) return null;
-  if (n.op === 'VAR') return { op: 'VAR', name: n.name };
-  if (n.op === 'CONST') return { op: 'CONST', val: n.val };
-  if (n.op === 'NOT') return { op: 'NOT', child: cloneAst(n.child) };
-  return { op: n.op, left: cloneAst(n.left), right: cloneAst(n.right) };
+  if (n.op==='VAR') return {op:'VAR',name:n.name};
+  if (n.op==='CONST') return {op:'CONST',val:n.val};
+  if (n.op==='NOT') return {op:'NOT',child:cloneAst(n.child)};
+  return {op:n.op,left:cloneAst(n.left),right:cloneAst(n.right)};
 }
 
 function deMorganSteps(ast) {
-  // Expand IMP/XNOR/XOR inside NOT if needed, then apply De Morgan step by step
-  let cur = (function expandImp(n) {
-    if (n.op === 'IMP') return { op: 'OR', left: { op: 'NOT', child: expandImp(n.left) }, right: expandImp(n.right) };
-    if (n.op === 'NOT') return { op: 'NOT', child: expandImp(n.child) };
-    if (n.left) return { op: n.op, left: expandImp(n.left), right: expandImp(n.right) };
-    return cloneAst(n);
-  })(ast);
-
+  let cur = (function ex(n){ if(n.op==='IMP') return {op:'OR',left:{op:'NOT',child:ex(n.left)},right:ex(n.right)}; if(n.op==='NOT') return {op:'NOT',child:ex(n.child)}; if(n.left) return {op:n.op,left:ex(n.left),right:ex(n.right)}; return cloneAst(n); })(ast);
   const steps = [{ expr: astToStr(cur), rule: 'Expresión inicial' }];
-
-  for (let iter = 0; iter < 30; iter++) {
-    let changed = null;
-    cur = (function stepOne(n) {
-      if (changed) return n;
+  for (let it = 0; it < 30; it++) {
+    let chg = null;
+    cur = (function s1(n) {
+      if (chg) return n;
       if (n.op === 'NOT') {
         const c = n.child;
-        if (c.op === 'NOT') { changed = 'Involución: (X\')\' = X'; return c.child; }
-        if (c.op === 'CONST') { changed = 'Complemento de constante'; return { op: 'CONST', val: 1 - c.val }; }
-        if (c.op === 'AND') { changed = '1ª Ley De Morgan: (A·B)\' = A\' + B\''; return { op: 'OR', left: { op: 'NOT', child: c.left }, right: { op: 'NOT', child: c.right } }; }
-        if (c.op === 'OR') { changed = '2ª Ley De Morgan: (A+B)\' = A\' · B\''; return { op: 'AND', left: { op: 'NOT', child: c.left }, right: { op: 'NOT', child: c.right } }; }
-        if (c.op === 'XOR') { changed = 'Negación de XOR → XNOR'; return { op: 'XNOR', left: c.left, right: c.right }; }
-        if (c.op === 'XNOR') { changed = 'Negación de XNOR → XOR'; return { op: 'XOR', left: c.left, right: c.right }; }
-        return { op: 'NOT', child: stepOne(c) };
+        if (c.op==='NOT') { chg='Involución: (X\')\' = X'; return c.child; }
+        if (c.op==='CONST') { chg='Complemento constante'; return {op:'CONST',val:1-c.val}; }
+        if (c.op==='AND') { chg='1ª Ley De Morgan: (A·B)\' = A\' + B\''; return {op:'OR',left:{op:'NOT',child:c.left},right:{op:'NOT',child:c.right}}; }
+        if (c.op==='OR') { chg='2ª Ley De Morgan: (A+B)\' = A\' · B\''; return {op:'AND',left:{op:'NOT',child:c.left},right:{op:'NOT',child:c.right}}; }
+        if (c.op==='XOR') { chg='Negación XOR → XNOR'; return {op:'XNOR',left:c.left,right:c.right}; }
+        if (c.op==='XNOR') { chg='Negación XNOR → XOR'; return {op:'XOR',left:c.left,right:c.right}; }
+        return {op:'NOT',child:s1(c)};
       }
-      if (n.left) {
-        const nl = stepOne(n.left);
-        if (changed) return { op: n.op, left: nl, right: n.right };
-        const nr = stepOne(n.right);
-        return { op: n.op, left: nl, right: nr };
-      }
+      if (n.left) { const nl=s1(n.left); if(chg) return {op:n.op,left:nl,right:n.right}; return {op:n.op,left:nl,right:s1(n.right)}; }
       return n;
     })(cur);
-
-    if (!changed) break;
-    steps.push({ expr: astToStr(cur), rule: changed });
+    if (!chg) break;
+    steps.push({ expr: astToStr(cur), rule: chg });
   }
   return { finalAst: cur, steps };
 }
 
-/* Quine-McCluskey + Petrick exact minimization */
-function quineMcCluskey(nVars, minterms) {
-  if (minterms.length === 0) return [];
-  if (minterms.length === (1 << nVars)) return [{ val: 0, mask: (1 << nVars) - 1 }]; // Tautología
+function impPatternStr(imp, nVars) {
+  let s = '';
+  for (let i = 0; i < nVars; i++) {
+    const bp = nVars - 1 - i;
+    s += ((imp.mask >> bp) & 1) ? '–' : (((imp.val >> bp) & 1) ? '1' : '0');
+  }
+  return s;
+}
+
+function impToTerm(imp, vars, isPos) {
+  const n = vars.length;
+  if (imp.mask === (1 << n) - 1) return isPos ? '0' : '1';
+  const lits = [];
+  for (let i = 0; i < n; i++) {
+    const bp = n - 1 - i;
+    if ((imp.mask >> bp) & 1) continue;
+    const bitVal = (imp.val >> bp) & 1;
+    lits.push(vars[i] + ((isPos ? bitVal === 1 : bitVal === 0) ? "'" : ''));
+  }
+  return isPos ? (lits.length > 1 ? `(${lits.join(' + ')})` : lits[0]) : lits.join('');
+}
+
+function quineMcCluskeyDetailed(nVars, realTargets, dontCares = []) {
+  const allInputs = Array.from(new Set([...realTargets, ...dontCares])).sort((a, b) => a - b);
+  const dcSet = new Set(dontCares);
+  const realSet = new Set(realTargets);
+  const pop = x => x.toString(2).split('1').length - 1;
+
+  if (realTargets.length === 0) {
+    return { isConst: true, constVal: 0, columns: [], primes: [], essentialPIs: [], solutions: [[]], hazards: [] };
+  }
+  if (allInputs.length === (1 << nVars)) {
+    const taut = { val: 0, mask: (1 << nVars) - 1, cov: new Set(allInputs), src: allInputs, used: false };
+    return { isConst: true, constVal: 1, columns: [], primes: [taut], essentialPIs: [taut], solutions: [[taut]], hazards: [] };
+  }
 
   let groups = Array.from({ length: nVars + 1 }, () => []);
-  const pop = x => x.toString(2).split('1').length - 1;
-  minterms.forEach(m => groups[pop(m)].push({ val: m, mask: 0, cov: new Set([m]) }));
+  allInputs.forEach(m => {
+    groups[pop(m)].push({ val: m, mask: 0, cov: new Set([m]), src: [m], used: false, isDC: dcSet.has(m) });
+  });
 
-  const primes = [];
-  const seenKey = new Set();
+  const columns = [];
+  const rawPrimes = [];
 
   while (groups.some(g => g.length > 0)) {
+    const colSnapshot = [];
+    groups.forEach((g, w) => { if (g.length) colSnapshot.push({ weight: w, items: g.slice() }); });
+
     const next = Array.from({ length: nVars + 1 }, () => []);
-    const used = new Set();
+    const seenKey = new Set();
 
     for (let i = 0; i < groups.length - 1; i++) {
       for (const a of groups[i]) {
@@ -2116,67 +1740,63 @@ function quineMcCluskey(nVars, minterms) {
           if (a.mask !== b.mask) continue;
           const diff = a.val ^ b.val;
           if (diff !== 0 && (diff & (diff - 1)) === 0) {
-            used.add(a); used.add(b);
-            const newMask = a.mask | diff;
-            const newVal = a.val & ~newMask;
-            const key = `${newVal}:${newMask}`;
+            a.used = true; b.used = true;
+            const nm = a.mask | diff, nv = a.val & ~nm, key = `${nv}:${nm}`;
             if (!seenKey.has(key)) {
               seenKey.add(key);
               const cov = new Set([...a.cov, ...b.cov]);
-              next[pop(newVal)].push({ val: newVal, mask: newMask, cov });
+              const src = Array.from(cov).sort((x, y) => x - y);
+              next[pop(nv)].push({ val: nv, mask: nm, cov, src, used: false });
             }
           }
         }
       }
     }
-    for (const g of groups) {
-      for (const imp of g) {
-        if (!used.has(imp)) primes.push(imp);
-      }
-    }
+    columns.push(colSnapshot);
+    groups.forEach(g => g.forEach(imp => { if (!imp.used) rawPrimes.push(imp); }));
     groups = next;
   }
 
-  // Cobertura: Esenciales + Exacta
-  const uncovered = new Set(minterms);
-  const chosen = [];
+  // Prohibido formar grupos con solo Don't Cares
+  const primes = rawPrimes.filter(p => realTargets.some(m => p.cov.has(m)));
 
-  // Implicantes esenciales
-  let progress = true;
-  while (progress) {
-    progress = false;
-    for (const m of Array.from(uncovered)) {
-      const covPrimes = primes.filter(p => p.cov.has(m));
-      if (covPrimes.length === 1) {
-        const ep = covPrimes[0];
-        if (!chosen.includes(ep)) {
-          chosen.push(ep);
-          ep.cov.forEach(x => uncovered.delete(x));
-          progress = true;
-        }
+  const uncovered = new Set(realTargets);
+  const essentialPIs = [];
+  const essentialReason = new Map();
+
+  for (const m of realTargets) {
+    const cp = primes.filter(p => p.cov.has(m));
+    if (cp.length === 1) {
+      const ep = cp[0];
+      if (!essentialPIs.includes(ep)) {
+        essentialPIs.push(ep);
+        essentialReason.set(ep, m);
       }
+      ep.cov.forEach(x => uncovered.delete(x));
     }
   }
 
-  // Si aún quedan minitérminos sin cubrir, búsqueda exacta mínima
-  if (uncovered.size > 0) {
+  let solutions = [];
+  if (uncovered.size === 0) {
+    solutions = [essentialPIs.slice()];
+  } else {
     const remM = Array.from(uncovered);
-    const remP = primes.filter(p => !chosen.includes(p) && remM.some(m => p.cov.has(m)));
-    let best = null;
-    const litCount = p => nVars - pop(p.mask);
+    const remP = primes.filter(p => !essentialPIs.includes(p) && remM.some(m => p.cov.has(m)));
+    let bestLen = Infinity, bestLits = Infinity;
+    const litC = p => nVars - pop(p.mask);
 
-    function search(idx, covMask, cur) {
-      if (best && cur.length > best.length) return;
+    (function search(idx, covMask, cur) {
+      if (cur.length > bestLen) return;
       if (covMask === (1 << remM.length) - 1) {
-        const curLits = cur.reduce((s, p) => s + litCount(p), 0);
-        const bestLits = best ? best.reduce((s, p) => s + litCount(p), 0) : Infinity;
-        if (!best || cur.length < best.length || (cur.length === best.length && curLits < bestLits)) {
-          best = cur.slice();
+        const lits = cur.reduce((s, p) => s + litC(p), 0);
+        if (cur.length < bestLen || (cur.length === bestLen && lits < bestLits)) {
+          bestLen = cur.length; bestLits = lits; solutions = [essentialPIs.concat(cur)];
+        } else if (cur.length === bestLen && lits === bestLits && solutions.length < 4) {
+          solutions.push(essentialPIs.concat(cur));
         }
         return;
       }
       if (idx >= remP.length) return;
-      // Poda
       const p = remP[idx];
       let pMask = 0;
       remM.forEach((m, mi) => { if (p.cov.has(m)) pMask |= (1 << mi); });
@@ -2186,581 +1806,694 @@ function quineMcCluskey(nVars, minterms) {
         cur.pop();
       }
       search(idx + 1, covMask, cur);
-    }
-    search(0, 0, []);
-    if (best) chosen.push(...best);
+    })(0, 0, []);
   }
-  return chosen;
+
+  // Detectar Riesgos Estáticos (Static Hazards) en la primera solución
+  const chosen = solutions[0] || [];
+  const hazards = [];
+  if (chosen.length > 1) {
+    for (let i = 0; i < realTargets.length; i++) {
+      for (let j = i + 1; j < realTargets.length; j++) {
+        const a = realTargets[i], b = realTargets[j];
+        const diff = a ^ b;
+        if (diff !== 0 && (diff & (diff - 1)) === 0) {
+          const coveredTogether = chosen.some(p => p.cov.has(a) && p.cov.has(b));
+          if (!coveredTogether) {
+            const bridge = primes.find(p => p.cov.has(a) && p.cov.has(b));
+            if (bridge) hazards.push({ a, b, bridge });
+          }
+        }
+      }
+    }
+  }
+
+  return { isConst: false, columns, primes, essentialPIs, essentialReason, solutions, hazards };
 }
 
 function implicantsToSop(imps, vars) {
-  if (imps.length === 0) return '0';
-  const n = vars.length;
-  if (imps.length === 1 && imps[0].mask === (1 << n) - 1) return '1';
-  return imps.map(imp => {
-    const lits = [];
-    for (let i = 0; i < n; i++) {
-      const bitPos = n - 1 - i;
-      if ((imp.mask >> bitPos) & 1) continue;
-      const bitVal = (imp.val >> bitPos) & 1;
-      lits.push(vars[i] + (bitVal === 0 ? "'" : ''));
-    }
-    return lits.join('') || '1';
-  }).join(' + ');
+  if (!imps.length) return '0';
+  return imps.map(imp => impToTerm(imp, vars, false)).join(' + ');
 }
-
 function implicantsToPos(imps, vars) {
-  if (imps.length === 0) return '1';
-  const n = vars.length;
-  if (imps.length === 1 && imps[0].mask === (1 << n) - 1) return '0';
-  return imps.map(imp => {
-    const lits = [];
-    for (let i = 0; i < n; i++) {
-      const bitPos = n - 1 - i;
-      if ((imp.mask >> bitPos) & 1) continue;
-      const bitVal = (imp.val >> bitPos) & 1;
-      // En PoS, un 0 en el maxtérmino queda sin negar, un 1 queda negado
-      lits.push(vars[i] + (bitVal === 1 ? "'" : ''));
-    }
-    return lits.length > 1 ? `(${lits.join(' + ')})` : (lits[0] || '0');
-  }).join(' · ');
+  if (!imps.length) return '1';
+  return imps.map(imp => impToTerm(imp, vars, true)).join(' · ');
 }
 
-/* ==================== MÓDULO 5: LÓGICA Y BOOLE ==================== */
-let m5State = { vars: [], outputs: [], manualMode: false };
+/* ==================== MÓDULO 5: TABLAS DE VERDAD Y BOOLE ==================== */
+let m5State = { vars: [], outputs: [], subCols: [] };
 
-function m5Preset(expr) {
-  document.getElementById('m5ExprF').value = expr;
-  document.getElementById('m5ExprG').value = '';
-  m5State.manualMode = false;
-  calcM5();
-}
-
+function m5Preset(expr) { setVal('m5ExprF', expr); setVal('m5ExprG', ''); calcM5(); }
 function insertSym(id, sym) {
-  const inp = document.getElementById(id);
-  const start = inp.selectionStart ?? inp.value.length;
-  const end = inp.selectionEnd ?? inp.value.length;
-  inp.value = inp.value.slice(0, start) + sym + inp.value.slice(end);
+  const inp = document.getElementById(id), s = inp.selectionStart ?? inp.value.length, e = inp.selectionEnd ?? inp.value.length;
+  inp.value = inp.value.slice(0, s) + sym + inp.value.slice(e);
   inp.focus();
-  if (id === 'm5ExprF') { m5State.manualMode = false; calcM5(); }
+  if (id === 'm5ExprF') calcM5();
 }
 
 function calcM5(keepManual = false) {
-  const errBox = document.getElementById('m5Error');
-  const equivBox = document.getElementById('m5EquivAlert');
-  const rawF = document.getElementById('m5ExprF').value;
-  const rawG = document.getElementById('m5ExprG').value.trim();
+  const errBox = document.getElementById('m5Error'), equivBox = document.getElementById('m5EquivAlert');
+  const rawF = document.getElementById('m5ExprF').value, rawG = document.getElementById('m5ExprG').value.trim();
+  const showSteps = document.getElementById('m5ShowSteps').checked;
 
   try {
     const parsedF = parseBool(rawF);
-    if (parsedF.vars.length > 6) throw new Error('Por rendimiento visual, usa máximo 6 variables distintas.');
+    if (parsedF.vars.length > 6) throw new Error('Usa máximo 6 variables distintas para la tabla.');
     errBox.classList.add('hidden');
+    const n = parsedF.vars.length, rows = 1 << n;
 
-    const n = parsedF.vars.length;
-    const rows = 1 << n;
     if (!keepManual) {
       m5State.vars = parsedF.vars;
+      m5State.subCols = collectSubNodes(parsedF.ast);
       m5State.outputs = [];
+      m5State.subVals = [];
       for (let r = 0; r < rows; r++) {
         const env = {};
         for (let i = 0; i < n; i++) env[parsedF.vars[i]] = (r >> (n - 1 - i)) & 1;
         m5State.outputs.push(evalAst(parsedF.ast, env));
+        m5State.subVals.push(m5State.subCols.map(sc => evalAst(sc.node, env)));
       }
     }
 
-    // Evaluar G si existe
     let gOutputs = null;
     if (rawG) {
       const parsedG = parseBool(rawG);
-      const allVars = Array.from(new Set([...parsedF.vars, ...parsedG.vars])).sort();
-      if (allVars.length <= 6) {
-        gOutputs = [];
-        const diffs = [];
-        for (let r = 0; r < rows; r++) {
-          const env = {};
-          for (let i = 0; i < n; i++) env[parsedF.vars[i]] = (r >> (n - 1 - i)) & 1;
-          const gv = evalAst(parsedG.ast, env);
-          gOutputs.push(gv);
-          if (gv !== m5State.outputs[r]) diffs.push(r.toString(2).padStart(n, '0'));
-        }
-        equivBox.classList.remove('hidden');
-        equivBox.className = diffs.length === 0 ? 'alert alert-ok' : 'alert alert-warn';
-        equivBox.innerHTML = diffs.length === 0
-          ? `<strong>¡EQUIVALENTES!</strong> F ≡ G en las ${rows} combinaciones de la tabla de verdad.`
-          : `<strong>NO son equivalentes.</strong> Difieren en ${diffs.length} fila(s): <span class="mono">${diffs.join(', ')}</span>`;
+      gOutputs = []; const diffs = [];
+      for (let r = 0; r < rows; r++) {
+        const env = {};
+        for (let i = 0; i < n; i++) env[parsedF.vars[i]] = (r >> (n - 1 - i)) & 1;
+        const gv = evalAst(parsedG.ast, env);
+        gOutputs.push(gv);
+        if (gv !== m5State.outputs[r]) diffs.push(r.toString(2).padStart(n, '0'));
       }
-    } else {
-      equivBox.classList.add('hidden');
-    }
+      equivBox.classList.remove('hidden');
+      equivBox.className = diffs.length === 0 ? 'alert alert-ok' : 'alert alert-warn';
+      equivBox.innerHTML = diffs.length === 0
+        ? `<strong>¡EQUIVALENTES!</strong> F ≡ G en las ${rows} filas.`
+        : `<strong>NO son equivalentes.</strong> Difieren en ${diffs.length} fila(s): <span class="mono">${diffs.join(', ')}</span>`;
+    } else equivBox.classList.add('hidden');
 
-    // Minitérminos y Maxitérminos
     const mins = [], maxs = [];
     m5State.outputs.forEach((v, idx) => (v === 1 ? mins : maxs).push(idx));
 
-    const sopImps = quineMcCluskey(n, mins);
-    const posImps = quineMcCluskey(n, maxs);
-    const minSop = implicantsToSop(sopImps, m5State.vars);
-    const minPos = implicantsToPos(posImps, m5State.vars);
+    document.getElementById('m5TableStats').textContent = `${rows} filas • ${mins.length} unos • ${maxs.length} ceros`;
 
-    const totalFuncs = n <= 4 ? (2n ** (1n << BigInt(n))).toLocaleString('en-US') : `2^${rows}`;
+    const qmSop = quineMcCluskeyDetailed(n, mins, []);
+    const qmPos = quineMcCluskeyDetailed(n, maxs, []);
+    const minSop = qmSop.isConst ? String(qmSop.constVal) : implicantsToSop(qmSop.solutions[0] || [], m5State.vars);
+    const minPos = qmPos.isConst ? String(1 - qmPos.constVal) : implicantsToPos(qmPos.solutions[0] || [], m5State.vars);
+
+    const canSopTerms = mins.map(m => {
+      const bin = m.toString(2).padStart(n, '0');
+      return m5State.vars.map((v, i) => v + (bin[i] === '0' ? "'" : '')).join('');
+    }).join(' + ') || '0';
+    const canPosTerms = maxs.map(m => {
+      const bin = m.toString(2).padStart(n, '0');
+      return '(' + m5State.vars.map((v, i) => v + (bin[i] === '1' ? "'" : '')).join(' + ') + ')';
+    }).join(' · ') || '1';
+
     document.getElementById('m5SimpOut').innerHTML = `
-      <div class="step-item"><strong>Suma de Productos Mínima (SoP):</strong><br><span class="mono" style="font-size:15px;color:var(--accent)">F = ${esc(minSop)}</span></div>
-      <div class="step-item"><strong>Producto de Sumas Mínimo (PoS):</strong><br><span class="mono" style="font-size:15px;color:var(--primary)">F = ${esc(minPos)}</span></div>
-      <div class="step-item"><strong>Minitérminos:</strong> <span class="mono">Σm(${mins.join(', ') || '∅'})</span><br><strong>Maxitérminos:</strong> <span class="mono">ΠM(${maxs.join(', ') || '∅'})</span></div>
-      <div style="font-size:12px;color:var(--muted)">Combinaciones con F = 1: <strong>${mins.length}</strong> de ${rows} • Funciones posibles de ${n} variables: <strong>${totalFuncs}</strong></div>
-    `;
+      <div class="step-item"><strong>SOP Canónica:</strong> <span class="mono">F = Σm(${mins.join(', ') || '∅'})</span><br><span class="mono" style="font-size:12px;color:var(--muted)">${esc(canSopTerms)}</span></div>
+      <div class="step-item"><strong>POS Canónica:</strong> <span class="mono">F = ΠM(${maxs.join(', ') || '∅'})</span><br><span class="mono" style="font-size:12px;color:var(--muted)">${esc(canPosTerms)}</span></div>
+      <div class="step-item"><strong>SOP Mínima:</strong> <span class="mono" style="font-size:15px;color:var(--accent)">F = ${esc(minSop)}</span></div>
+      <div class="step-item"><strong>POS Mínimo:</strong> <span class="mono" style="font-size:15px;color:var(--primary)">F = ${esc(minPos)}</span></div>`;
 
-    // Dual, Complemento y De Morgan
     if (!keepManual) {
       const dAst = dualAst(parsedF.ast);
       const dm = deMorganSteps({ op: 'NOT', child: parsedF.ast });
       const dmSelf = deMorganSteps(parsedF.ast);
       document.getElementById('m5AlgebraOut').innerHTML = `
         <div class="step-item"><strong>Dual Fᴰ (+ ↔ ·, 0 ↔ 1):</strong><br><span class="mono">${esc(astToStr(dAst))}</span></div>
-        <div class="step-item"><strong>Complemento F' (De Morgan aplicado a F'):</strong><br><span class="mono">${esc(astToStr(dm.finalAst))}</span></div>
-        <div class="step-item"><strong>Reducción De Morgan sobre la expresión ingresada:</strong><br>
-          ${dmSelf.steps.map(st => `<div style="margin-top:4px;"><span class="mono">${esc(st.expr)}</span> <span style="font-size:12px;color:var(--muted)">(${esc(st.rule)})</span></div>`).join('')}
-        </div>
-      `;
+        <div class="step-item"><strong>Complemento F':</strong><br><span class="mono">${esc(astToStr(dm.finalAst))}</span></div>
+        <div class="step-item"><strong>De Morgan paso a paso sobre F:</strong><br>${dmSelf.steps.map(st => `<div style="margin-top:4px;"><span class="mono">${esc(st.expr)}</span> <span style="font-size:12px;color:var(--muted)">(${esc(st.rule)})</span></div>`).join('')}</div>`;
     }
 
-    // Tabla de verdad
-    let tHtml = '<div class="table-wrap" style="max-height:380px;overflow-y:auto;"><table><thead><tr><th>#</th>';
+    // Tabla de verdad completa con subcolumnas intermedias
+    let tHtml = '<div class="table-wrap" style="max-height:420px;overflow-y:auto;"><table><thead><tr><th>Índice</th>';
     m5State.vars.forEach(v => tHtml += `<th class="mono" style="text-align:center">${esc(v)}</th>`);
-    tHtml += '<th style="text-align:center">F</th>';
+    if (showSteps && !keepManual) {
+      m5State.subCols.forEach(sc => tHtml += `<th class="mono" style="text-align:center;color:var(--primary)">${esc(sc.label)}</th>`);
+    }
+    tHtml += '<th style="text-align:center;color:var(--accent)">Salida F</th><th>Término Canónico</th>';
     if (gOutputs) tHtml += '<th style="text-align:center">G</th>';
     tHtml += '</tr></thead><tbody>';
+
     for (let r = 0; r < rows; r++) {
       const bin = r.toString(2).padStart(n, '0');
       const fv = m5State.outputs[r];
-      tHtml += `<tr><td class="mono" style="color:var(--muted)">m${r}</td>`;
+      const termStr = fv === 1
+        ? `m<sub>${r}</sub> = ${m5State.vars.map((v, i) => v + (bin[i] === '0' ? "'" : '')).join('·')}`
+        : `M<sub>${r}</sub> = ${m5State.vars.map((v, i) => v + (bin[i] === '1' ? "'" : '')).join(' + ')}`;
+      tHtml += `<tr><td class="mono" style="color:var(--muted)">${r}</td>`;
       for (const b of bin) tHtml += `<td class="mono" style="text-align:center">${b}</td>`;
-      tHtml += `<td style="text-align:center"><button class="btn btn-sm mono" style="min-width:34px;${fv?'background:var(--accent-soft);border-color:var(--accent);color:var(--accent)':''}" onclick="toggleTruthRow(${r})">${fv}</button></td>`;
+      if (showSteps && !keepManual) {
+        m5State.subVals[r].forEach(sv => tHtml += `<td class="mono" style="text-align:center;color:var(--muted)">${sv}</td>`);
+      }
+      tHtml += `<td style="text-align:center"><button class="btn btn-sm mono" style="min-width:36px;${fv?'background:var(--accent-soft);border-color:var(--accent);color:var(--accent)':''}" onclick="toggleTruthRow(${r})">${fv}</button></td>`;
+      tHtml += `<td class="mono" style="font-size:12px;">${termStr}</td>`;
       if (gOutputs) {
         const diff = gOutputs[r] !== fv;
         tHtml += `<td class="mono" style="text-align:center;${diff?'color:var(--danger);font-weight:700':''}">${gOutputs[r]}</td>`;
       }
       tHtml += '</tr>';
     }
-    tHtml += '</tbody></table></div>';
-    document.getElementById('m5TruthOut').innerHTML = tHtml;
-
-    // K-Map para 2, 3 o 4 variables
-    renderKmap(n, m5State.vars, m5State.outputs);
-  } catch (e) {
-    errBox.textContent = e.message;
-    errBox.classList.remove('hidden');
-  }
+    document.getElementById('m5TruthOut').innerHTML = tHtml + '</tbody></table></div>';
+  } catch (e) { errBox.textContent = e.message; errBox.classList.remove('hidden'); }
 }
 
 function toggleTruthRow(r) {
   m5State.outputs[r] = m5State.outputs[r] ? 0 : 1;
-  m5State.manualMode = true;
   calcM5(true);
 }
 
-function renderKmap(n, vars, outputs) {
-  const box = document.getElementById('m5KmapOut');
-  if (n < 2 || n > 4) {
-    box.innerHTML = '<div class="alert alert-info">El Mapa de Karnaugh visual soporta funciones de 2, 3 o 4 variables.</div>';
-    return;
-  }
-  const gray2 = ['00', '01', '11', '10'];
-  let rowBits, colBits, rowLabel, colLabel;
-  if (n === 2) {
-    rowLabel = vars[0]; colLabel = vars[1];
-    rowBits = ['0', '1']; colBits = ['0', '1'];
-  } else if (n === 3) {
-    rowLabel = vars[0]; colLabel = vars[1] + vars[2];
-    rowBits = ['0', '1']; colBits = gray2;
-  } else {
-    rowLabel = vars[0] + vars[1]; colLabel = vars[2] + vars[3];
-    rowBits = gray2; colBits = gray2;
-  }
-
-  let html = '<div class="table-wrap"><table><thead><tr><th class="mono">' + esc(rowLabel) + ' \\ ' + esc(colLabel) + '</th>';
-  colBits.forEach(c => html += `<th class="mono" style="text-align:center">${c}</th>`);
-  html += '</tr></thead><tbody>';
-  rowBits.forEach(rb => {
-    html += `<tr><th class="mono" style="text-align:center">${rb}</th>`;
-    colBits.forEach(cb => {
-      const idx = parseInt(rb + cb, 2);
-      const val = outputs[idx];
-      html += `<td class="kmap-cell ${val ? 'val-1' : ''}" onclick="toggleTruthRow(${idx})" title="m${idx}">${val}</td>`;
-    });
-    html += '</tr>';
-  });
-  html += '</tbody></table></div><p style="font-size:12px;color:var(--muted);margin-top:8px;">Haz clic en cualquier celda del mapa para editar m<sub>i</sub> y recalcular la expresión mínima al instante.</p>';
-  box.innerHTML = html;
+function sendToCircuit() { setVal('m6Expr', document.getElementById('m5ExprF').value); switchModule('mod6'); }
+function sendToKmap() {
+  setVal('m7InputType', 'expr');
+  m7ToggleInputType();
+  setVal('m7ExprIn', document.getElementById('m5ExprF').value);
+  m7ApplyInput();
+  switchModule('mod7');
 }
 
-function sendToCircuit() {
-  document.getElementById('m6Expr').value = document.getElementById('m5ExprF').value;
-  switchModule('mod6');
-}
-
-/* ==================== MÓDULO 6: SIMULADOR DE CIRCUITOS SVG ==================== */
+/* ==================== MÓDULO 6: COMPUERTAS Y CIRCUITOS SVG ==================== */
 let m6Inputs = {};
-
-function m6Load(expr, tech) {
-  document.getElementById('m6Expr').value = expr;
-  document.getElementById('m6Tech').value = tech;
-  buildCircuit();
-}
-
-// Convierte AST arbitrario a red DAG de compuertas según tecnología
+function m6Load(expr, tech) { setVal('m6Expr', expr); setVal('m6Tech', tech); buildCircuit(); }
 function synthesizeGates(ast, tech) {
-  const nodes = [];
-  const varNodes = {};
-  let nextId = 1;
-  const addNode = (op, ins, label = '') => {
-    const id = 'g' + (nextId++);
-    nodes.push({ id, op, ins, label });
-    return id;
-  };
-  const getVar = name => {
-    if (!varNodes[name]) varNodes[name] = addNode('VAR', [], name);
-    return varNodes[name];
-  };
+  const nodes = [], varNodes = {}; let nextId = 1;
+  const addNode = (op, ins, label = '') => { const id = 'g' + (nextId++); nodes.push({ id, op, ins, label }); return id; };
+  const getVar = name => varNodes[name] || (varNodes[name] = addNode('VAR', [], name));
   const getConst = val => addNode('CONST', [], String(val));
-
   if (tech === 'std') {
-    const compile = n => {
-      if (n.op === 'VAR') return getVar(n.name);
-      if (n.op === 'CONST') return getConst(n.val);
-      if (n.op === 'NOT') return addNode('NOT', [compile(n.child)]);
-      if (n.op === 'IMP') {
-        const nl = addNode('NOT', [compile(n.left)]);
-        return addNode('OR', [nl, compile(n.right)]);
-      }
-      return addNode(n.op, [compile(n.left), compile(n.right)]);
-    };
-    const outId = compile(ast);
-    return { nodes, outId };
+    const c = n => n.op==='VAR'?getVar(n.name):n.op==='CONST'?getConst(n.val):n.op==='NOT'?addNode('NOT',[c(n.child)]):n.op==='IMP'?addNode('OR',[addNode('NOT',[c(n.left)]),c(n.right)]):addNode(n.op,[c(n.left),c(n.right)]);
+    return { nodes, outId: c(ast) };
   }
-
-  // Tecnología 100% NAND o 100% NOR (2 entradas) con cancelación de doble negación y caché de inversores
-  const G = tech === 'nand' ? 'NAND' : 'NOR';
-  const notCache = {};
-  function makeNot(id) {
-    if (!notCache[id]) notCache[id] = addNode(G, [id, id]);
-    return notCache[id];
-  }
-
-  function compileUniversal(n) {
+  const G = tech === 'nand' ? 'NAND' : 'NOR', notCache = {};
+  const makeNot = id => notCache[id] || (notCache[id] = addNode(G, [id, id]));
+  function cu(n) {
     if (n.op === 'VAR') return getVar(n.name);
     if (n.op === 'CONST') return getConst(n.val);
     if (n.op === 'NOT') {
       const c = n.child;
-      // Patrones óptimos de clase
-      if (tech === 'nand' && c.op === 'AND') return addNode('NAND', [compileUniversal(c.left), compileUniversal(c.right)]);
-      if (tech === 'nor' && c.op === 'OR') return addNode('NOR', [compileUniversal(c.left), compileUniversal(c.right)]);
-      if (tech === 'nor' && c.op === 'XOR') {
-        const a = compileUniversal(c.left), b = compileUniversal(c.right);
-        const g1 = addNode('NOR', [a, b]);
-        const g2 = addNode('NOR', [a, g1]);
-        const g3 = addNode('NOR', [b, g1]);
-        return addNode('NOR', [g2, g3]);
-      }
-      if (c.op === 'NOT') return compileUniversal(c.child);
-      return makeNot(compileUniversal(c));
+      if (tech === 'nand' && c.op === 'AND') return addNode('NAND', [cu(c.left), cu(c.right)]);
+      if (tech === 'nor' && c.op === 'OR') return addNode('NOR', [cu(c.left), cu(c.right)]);
+      if (tech === 'nor' && c.op === 'XOR') { const a = cu(c.left), b = cu(c.right), g1 = addNode('NOR', [a, b]); return addNode('NOR', [addNode('NOR', [a, g1]), addNode('NOR', [b, g1])]); }
+      if (c.op === 'NOT') return cu(c.child);
+      return makeNot(cu(c));
     }
-    if (n.op === 'IMP') return compileUniversal({ op: 'OR', left: { op: 'NOT', child: n.left }, right: n.right });
-
-    if (tech === 'nand' && n.op === 'OR') return buildOrNand(n.left, n.right);
-    if (tech === 'nor' && n.op === 'AND') return buildAndNor(n.left, n.right);
-
-    const a = compileUniversal(n.left);
-    const b = compileUniversal(n.right);
-
+    if (n.op === 'IMP') return cu({ op: 'OR', left: { op: 'NOT', child: n.left }, right: n.right });
+    if (tech === 'nand' && n.op === 'OR') {
+      const gi = nd => nd.op === 'AND' ? addNode('NAND', [cu(nd.left), cu(nd.right)]) : (nd.op === 'NOT' ? cu(nd.child) : makeNot(cu(nd)));
+      return addNode('NAND', [gi(n.left), gi(n.right)]);
+    }
+    if (tech === 'nor' && n.op === 'AND') {
+      const gi = nd => nd.op === 'OR' ? addNode('NOR', [cu(nd.left), cu(nd.right)]) : (nd.op === 'NOT' ? cu(nd.child) : makeNot(cu(nd)));
+      return addNode('NOR', [gi(n.left), gi(n.right)]);
+    }
+    const a = cu(n.left), b = cu(n.right);
     if (n.op === 'XOR') {
-      if (tech === 'nand') {
-        const g1 = addNode('NAND', [a, b]);
-        const g2 = addNode('NAND', [a, g1]);
-        const g3 = addNode('NAND', [b, g1]);
-        return addNode('NAND', [g2, g3]);
-      } else {
-        const g1 = addNode('NOR', [a, b]);
-        const g2 = addNode('NOR', [a, g1]);
-        const g3 = addNode('NOR', [b, g1]);
-        return makeNot(addNode('NOR', [g2, g3]));
-      }
+      if (tech === 'nand') { const g1 = addNode('NAND', [a, b]); return addNode('NAND', [addNode('NAND', [a, g1]), addNode('NAND', [b, g1])]); }
+      const g1 = addNode('NOR', [a, b]); return makeNot(addNode('NOR', [addNode('NOR', [a, g1]), addNode('NOR', [b, g1])]));
     }
     if (n.op === 'XNOR') {
-      if (tech === 'nor') {
-        const g1 = addNode('NOR', [a, b]);
-        const g2 = addNode('NOR', [a, g1]);
-        const g3 = addNode('NOR', [b, g1]);
-        return addNode('NOR', [g2, g3]);
-      } else {
-        const g1 = addNode('NAND', [a, b]);
-        const g2 = addNode('NAND', [a, g1]);
-        const g3 = addNode('NAND', [b, g1]);
-        return makeNot(addNode('NAND', [g2, g3]));
-      }
+      if (tech === 'nor') { const g1 = addNode('NOR', [a, b]); return addNode('NOR', [addNode('NOR', [a, g1]), addNode('NOR', [b, g1])]); }
+      const g1 = addNode('NAND', [a, b]); return makeNot(addNode('NAND', [addNode('NAND', [a, g1]), addNode('NAND', [b, g1])]));
     }
-
     if (tech === 'nand' && n.op === 'AND') return makeNot(addNode('NAND', [a, b]));
     if (tech === 'nor' && n.op === 'OR') return makeNot(addNode('NOR', [a, b]));
     return a;
   }
-
-  function buildOrNand(leftNode, rightNode) {
-    const getInv = nd => {
-      if (nd.op === 'AND') return addNode('NAND', [compileUniversal(nd.left), compileUniversal(nd.right)]);
-      if (nd.op === 'NOT') return compileUniversal(nd.child);
-      return makeNot(compileUniversal(nd));
-    };
-    return addNode('NAND', [getInv(leftNode), getInv(rightNode)]);
-  }
-
-  function buildAndNor(leftNode, rightNode) {
-    const getInv = nd => {
-      if (nd.op === 'OR') return addNode('NOR', [compileUniversal(nd.left), compileUniversal(nd.right)]);
-      if (nd.op === 'NOT') return compileUniversal(nd.child);
-      return makeNot(compileUniversal(nd));
-    };
-    return addNode('NOR', [getInv(leftNode), getInv(rightNode)]);
-  }
-
-  // Limpiar nodos huérfanos por las optimizaciones de lookahead
-  const rawOut = compileUniversal(ast);
-  const used = new Set();
-  const byId = Object.fromEntries(nodes.map(nd => [nd.id, nd]));
-  (function mark(id) {
-    if (used.has(id)) return;
-    used.add(id);
-    byId[id].ins.forEach(mark);
-  })(rawOut);
-  const pruned = nodes.filter(nd => used.has(nd.id));
-  return { nodes: pruned, outId: rawOut };
+  const rawOut = cu(ast), used = new Set(), byId = Object.fromEntries(nodes.map(nd => [nd.id, nd]));
+  (function mk(id) { if (used.has(id)) return; used.add(id); byId[id].ins.forEach(mk); })(rawOut);
+  return { nodes: nodes.filter(nd => used.has(nd.id)), outId: rawOut };
 }
-
-function evalGateOp(op, vals) {
-  if (op === 'NOT') return vals[0] ? 0 : 1;
-  if (op === 'AND') return vals[0] & vals[1];
-  if (op === 'OR') return vals[0] | vals[1];
-  if (op === 'NAND') return (vals[0] & vals[1]) ? 0 : 1;
-  if (op === 'NOR') return (vals[0] | vals[1]) ? 0 : 1;
-  if (op === 'XOR') return vals[0] ^ vals[1];
-  if (op === 'XNOR') return (vals[0] ^ vals[1]) ? 0 : 1;
-  return 0;
+function evalGateOp(op, v) { return op==='NOT'?1-v[0]:op==='AND'?(v[0]&v[1]):op==='OR'?(v[0]|v[1]):op==='NAND'?(1-(v[0]&v[1])):op==='NOR'?(1-(v[0]|v[1])):op==='XOR'?(v[0]^v[1]):(1-(v[0]^v[1])); }
+function toggleM6Input(v) { m6Inputs[v] = m6Inputs[v] ? 0 : 1; buildCircuit(); }
+function drawGateShape(op, x, y, fill, stroke, textCol) {
+  let shape = ''; const hb = (op==='NOT'||op==='NAND'||op==='NOR'||op==='XNOR'), bOp = op==='NAND'?'AND':op==='NOR'?'OR':op==='XNOR'?'XOR':op;
+  if (bOp==='NOT') shape=`<polygon points="${x-24},${y-17} ${x+20},${y} ${x-24},${y+17}" fill="${fill}" stroke="${stroke}" stroke-width="2.2" />`;
+  else if (bOp==='AND') shape=`<path d="M ${x-26} ${y-19} L ${x} ${y-19} A 26 19 0 0 1 ${x} ${y+19} L ${x-26} ${y+19} Z" fill="${fill}" stroke="${stroke}" stroke-width="2.2" />`;
+  else if (bOp==='OR') shape=`<path d="M ${x-26} ${y-19} Q ${x-14} ${y} ${x-26} ${y+19} Q ${x+6} ${y+19} ${x+24} ${y} Q ${x+6} ${y-19} ${x-26} ${y-19} Z" fill="${fill}" stroke="${stroke}" stroke-width="2.2" />`;
+  else if (bOp==='XOR') shape=`<path d="M ${x-31} ${y-19} Q ${x-19} ${y} ${x-31} ${y+19}" fill="none" stroke="${stroke}" stroke-width="2.2" /><path d="M ${x-24} ${y-19} Q ${x-12} ${y} ${x-24} ${y+19} Q ${x+8} ${y+19} ${x+24} ${y} Q ${x+8} ${y-19} ${x-24} ${y-19} Z" fill="${fill}" stroke="${stroke}" stroke-width="2.2" />`;
+  return shape + (hb?`<circle cx="${x+27}" cy="${y}" r="5" fill="${fill}" stroke="${stroke}" stroke-width="2.2" />`:'') + `<text x="${x-(bOp==='NOT'?9:2)}" y="${y+4}" text-anchor="middle" font-size="12" font-weight="700" font-family="monospace" fill="${textCol}">${op}</text>`;
 }
-
-function toggleM6Input(v) {
-  m6Inputs[v] = m6Inputs[v] ? 0 : 1;
-  buildCircuit();
-}
-
 function buildCircuit() {
-  const expr = document.getElementById('m6Expr').value;
-  const tech = document.getElementById('m6Tech').value;
-  const errBox = document.getElementById('m6Error');
-  const inBar = document.getElementById('m6InputsBar');
-  const wrap = document.getElementById('m6SvgWrap');
-
+  const expr = document.getElementById('m6Expr').value, tech = document.getElementById('m6Tech').value;
+  const errBox = document.getElementById('m6Error'), inBar = document.getElementById('m6InputsBar'), wrap = document.getElementById('m6SvgWrap');
   try {
-    const parsed = parseBool(expr);
-    errBox.classList.add('hidden');
-
+    const parsed = parseBool(expr); errBox.classList.add('hidden');
     parsed.vars.forEach(v => { if (!(v in m6Inputs)) m6Inputs[v] = 0; });
-    inBar.innerHTML = parsed.vars.map(v => {
-      const val = m6Inputs[v];
-      return `<button class="btn ${val ? 'btn-primary' : ''}" onclick="toggleM6Input('${esc(v)}')"><span class="mono">${esc(v)} = ${val}</span></button>`;
-    }).join('');
-
-    const { nodes, outId } = synthesizeGates(parsed.ast, tech);
-    const byId = Object.fromEntries(nodes.map(nd => [nd.id, nd]));
-
-    // Calcular niveles topológicos (x) y valores lógicos
-    const level = {};
-    const valMap = {};
+    inBar.innerHTML = parsed.vars.map(v => `<button class="btn ${m6Inputs[v]?'btn-primary':''}" onclick="toggleM6Input('${esc(v)}')"><span class="mono">${esc(v)} = ${m6Inputs[v]}</span></button>`).join('');
+    const { nodes, outId } = synthesizeGates(parsed.ast, tech), byId = Object.fromEntries(nodes.map(nd => [nd.id, nd]));
+    const level = {}, valMap = {};
     nodes.forEach(nd => {
-      if (nd.op === 'VAR') { level[nd.id] = 0; valMap[nd.id] = m6Inputs[nd.label] ? 1 : 0; }
-      else if (nd.op === 'CONST') { level[nd.id] = 0; valMap[nd.id] = Number(nd.label); }
-      else {
-        level[nd.id] = Math.max(...nd.ins.map(i => level[i])) + 1;
-        valMap[nd.id] = evalGateOp(nd.op, nd.ins.map(i => valMap[i]));
-      }
+      if (nd.op==='VAR') { level[nd.id]=0; valMap[nd.id]=m6Inputs[nd.label]?1:0; }
+      else if (nd.op==='CONST') { level[nd.id]=0; valMap[nd.id]=Number(nd.label); }
+      else { level[nd.id]=Math.max(...nd.ins.map(i=>level[i]))+1; valMap[nd.id]=evalGateOp(nd.op,nd.ins.map(i=>valMap[i])); }
     });
-
-    const maxLvl = Math.max(...Object.values(level), 1);
-    const colGroups = Array.from({ length: maxLvl + 1 }, () => []);
+    const maxLvl = Math.max(...Object.values(level), 1), colGroups = Array.from({ length: maxLvl + 1 }, () => []);
     nodes.forEach(nd => colGroups[level[nd.id]].push(nd));
-
-    const colW = 148, rowH = 68, padX = 56, padY = 36;
-    const maxRows = Math.max(...colGroups.map(g => g.length), 1);
-    const svgW = Math.max(560, (maxLvl + 2) * colW + padX);
-    const svgH = Math.max(220, maxRows * rowH + padY * 2);
-
-    const pos = {};
-    colGroups.forEach((grp, lx) => {
-      const totalH = grp.length * rowH;
-      const startY = (svgH - totalH) / 2 + rowH / 2;
-      grp.forEach((nd, idx) => {
-        pos[nd.id] = { x: padX + lx * colW, y: startY + idx * rowH };
-      });
-    });
-
+    const colW = 148, rowH = 68, padX = 56, padY = 36, maxRows = Math.max(...colGroups.map(g => g.length), 1);
+    const svgW = Math.max(560, (maxLvl + 2) * colW + padX), svgH = Math.max(220, maxRows * rowH + padY * 2), pos = {};
+    colGroups.forEach((grp, lx) => { const sy = (svgH - grp.length * rowH) / 2 + rowH / 2; grp.forEach((nd, idx) => pos[nd.id] = { x: padX + lx * colW, y: sy + idx * rowH }); });
     const isLight = document.documentElement.classList.contains('light');
-    const cHigh = '#10b981';
-    const cLow = isLight ? '#94a3b8' : '#475569';
-    const cCard = isLight ? '#f8fafc' : '#1a2542';
-    const cText = isLight ? '#0f172a' : '#eef2ff';
-    const cStroke = isLight ? '#334155' : '#64748b';
-
+    const cHigh = '#10b981', cLow = isLight ? '#94a3b8' : '#475569', cCard = isLight ? '#f8fafc' : '#1a2542', cText = isLight ? '#0f172a' : '#eef2ff', cStroke = isLight ? '#334155' : '#64748b';
     let svg = `<svg width="${svgW}" height="${svgH}" viewBox="0 0 ${svgW} ${svgH}" style="display:block;min-width:${svgW}px;">`;
-
-    // Cables
+    nodes.forEach(nd => { const p2 = pos[nd.id]; nd.ins.forEach((inId, idx) => { const p1=pos[inId], yOff=nd.ins.length===1?0:(idx===0?-10:10), x1=p1.x+(byId[inId].op==='VAR'||byId[inId].op==='CONST'?28:34), y1=p1.y, x2=p2.x-26, y2=p2.y+yOff, mx=(x1+x2)/2, h=valMap[inId]===1; svg+=`<path d="M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}" fill="none" stroke="${h?cHigh:cLow}" stroke-width="${h?2.8:2}" />`; }); });
+    const outPos = pos[outId], outHigh = valMap[outId] === 1, fx = outPos.x + 84;
+    svg += `<line x1="${outPos.x+34}" y1="${outPos.y}" x2="${fx}" y2="${outPos.y}" stroke="${outHigh?cHigh:cLow}" stroke-width="3" /><circle cx="${fx+14}" cy="${outPos.y}" r="16" fill="${outHigh?'rgba(16,185,129,0.22)':cCard}" stroke="${outHigh?cHigh:cStroke}" stroke-width="2.5" /><text x="${fx+14}" y="${outPos.y+5}" text-anchor="middle" font-size="14" font-weight="700" font-family="monospace" fill="${outHigh?cHigh:cText}">F=${valMap[outId]}</text>`;
     nodes.forEach(nd => {
-      const p2 = pos[nd.id];
-      nd.ins.forEach((inId, idx) => {
-        const p1 = pos[inId];
-        const yOff = nd.ins.length === 1 ? 0 : (idx === 0 ? -10 : 10);
-        const x1 = p1.x + (byId[inId].op === 'VAR' || byId[inId].op === 'CONST' ? 28 : 34);
-        const y1 = p1.y;
-        const x2 = p2.x - 26;
-        const y2 = p2.y + yOff;
-        const mx = (x1 + x2) / 2;
-        const high = valMap[inId] === 1;
-        svg += `<path d="M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}" fill="none" stroke="${high ? cHigh : cLow}" stroke-width="${high ? 2.8 : 2}" />`;
-      });
+      const { x, y } = pos[nd.id], v = valMap[nd.id], st = v ? cHigh : cStroke;
+      if (nd.op==='VAR'||nd.op==='CONST') svg += `<rect x="${x-28}" y="${y-16}" width="56" height="32" rx="8" fill="${v?'rgba(16,185,129,0.18)':cCard}" stroke="${st}" stroke-width="2" /><text x="${x}" y="${y+5}" text-anchor="middle" font-size="13" font-weight="700" font-family="monospace" fill="${cText}">${esc(nd.label)}=${v}</text>`;
+      else svg += drawGateShape(nd.op, x, y, cCard, st, cText);
     });
+    wrap.innerHTML = svg + '</svg>';
+    document.getElementById('m6Stats').textContent = `Total compuertas: ${nodes.filter(nd => nd.op !== 'VAR' && nd.op !== 'CONST').length} (${tech.toUpperCase()})`;
+  } catch (e) { errBox.textContent = e.message; errBox.classList.remove('hidden'); }
+}
+const GATE_INFO = {
+  AND:{eq:'F = A · B',rule:'Salida 1 solo si todas son 1.',use:'Enable y máscaras.'},
+  OR:{eq:'F = A + B',rule:'Salida 1 si al menos una es 1.',use:'Banderas IRQ.'},
+  NOT:{eq:'F = A\'',rule:'Invierte la entrada.',use:'Literales complementados.'},
+  NAND:{eq:'F = (A · B)\'',rule:'Salida 0 solo si todas son 1.',use:'Universal CMOS.'},
+  NOR:{eq:'F = (A + B)\'',rule:'Salida 1 solo si todas son 0.',use:'Zero Flag y Latches.'},
+  XOR:{eq:'F = A ⊕ B',rule:'Salida 1 si son distintas.',use:'Sumadores, Gray y paridad.'},
+  XNOR:{eq:'F = (A ⊕ B)\'',rule:'Salida 1 si son iguales.',use:'Comparadores e IA XNOR-Net.'}
+};
+let curGate = 'AND', gateA = 0, gateB = 1;
+function selectGate(g) { curGate = g; renderGateDemo(); }
+function toggleGateIn(w) { if (w==='A') gateA=1-gateA; else gateB=1-gateB; renderGateDemo(); }
+function renderGateDemo() {
+  const box = document.getElementById('m6GateDemo'), info = GATE_INFO[curGate], isU = curGate === 'NOT', res = evalGateOp(curGate, isU ? [gateA] : [gateA, gateB]);
+  const isLight = document.documentElement.classList.contains('light'), cHigh='#10b981', cLow=isLight?'#94a3b8':'#475569', cCard=isLight?'#f8fafc':'#1a2542', cText=isLight?'#0f172a':'#eef2ff';
+  let svg = `<svg width="280" height="120" viewBox="0 0 280 120"><line x1="20" y1="${isU?60:44}" x2="108" y2="${isU?60:44}" stroke="${gateA?cHigh:cLow}" stroke-width="3"/><text x="12" y="${isU?64:48}" font-size="13" font-family="monospace" font-weight="700" fill="${cText}">A=${gateA}</text>`;
+  if (!isU) svg += `<line x1="20" y1="76" x2="108" y2="76" stroke="${gateB?cHigh:cLow}" stroke-width="3"/><text x="12" y="80" font-size="13" font-family="monospace" font-weight="700" fill="${cText}">B=${gateB}</text>`;
+  svg += `<line x1="162" y1="60" x2="225" y2="60" stroke="${res?cHigh:cLow}" stroke-width="3"/>${drawGateShape(curGate,134,60,cCard,res?cHigh:cLow,cText)}<circle cx="240" cy="60" r="16" fill="${res?'rgba(16,185,129,0.2)':cCard}" stroke="${res?cHigh:cLow}" stroke-width="2.5"/><text x="240" y="65" text-anchor="middle" font-size="14" font-family="monospace" font-weight="700" fill="${res?cHigh:cText}">F=${res}</text></svg>`;
+  const combos = isU ? [[0],[1]] : [[0,0],[0,1],[1,0],[1,1]];
+  box.innerHTML = `<div class="grid-2"><div><div class="pill-row" style="margin-bottom:10px;"><button class="btn ${gateA?'btn-primary':''}" onclick="toggleGateIn('A')">A = ${gateA}</button>${isU?'':`<button class="btn ${gateB?'btn-primary':''}" onclick="toggleGateIn('B')">B = ${gateB}</button>`}</div>${svg}<div class="step-item" style="margin-top:8px;"><strong>${info.eq}</strong> — ${info.rule} (${info.use})</div></div><div class="table-wrap"><table><thead><tr><th>A</th>${isU?'':'<th>B</th>'}<th>F</th></tr></thead><tbody>${combos.map(c=>`<tr><td class="mono">${c[0]}</td>${isU?'':`<td class="mono">${c[1]}</td>`}<td class="mono">${evalGateOp(curGate,c)}</td></tr>`).join('')}</tbody></table></div></div>`;
+}
+function renderAssocDemo() {
+  let rows = '';
+  for (let i=0;i<8;i++) {
+    const A=(i>>2)&1, B=(i>>1)&1, C=i&1, casc=!((!(A||B))||C)?1:0, nor3=!(A||B||C)?1:0;
+    rows += `<tr style="${casc!==nor3?'background:var(--danger-soft);':''}"><td class="mono">${A}</td><td class="mono">${B}</td><td class="mono">${C}</td><td class="mono">${casc}</td><td class="mono">${nor3}</td><td>${casc!==nor3?'<span class="tag tag-red">Difieren ≠</span>':'<span class="tag tag-green">Igual</span>'}</td></tr>`;
+  }
+  document.getElementById('m6AssocDemo').innerHTML = `<div class="table-wrap"><table><thead><tr><th>A</th><th>B</th><th>C</th><th>((A+B)'+C)'</th><th>(A+B+C)'</th><th>Comparación</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
 
-    // Cable final hacia salida F
-    const outPos = pos[outId];
-    const outHigh = valMap[outId] === 1;
-    const fx = outPos.x + 84;
-    svg += `<line x1="${outPos.x + 34}" y1="${outPos.y}" x2="${fx}" y2="${outPos.y}" stroke="${outHigh ? cHigh : cLow}" stroke-width="3" />`;
-    svg += `<circle cx="${fx + 14}" cy="${outPos.y}" r="16" fill="${outHigh ? 'rgba(16,185,129,0.22)' : cCard}" stroke="${outHigh ? cHigh : cStroke}" stroke-width="2.5" />`;
-    svg += `<text x="${fx + 14}" y="${outPos.y + 5}" text-anchor="middle" font-size="14" font-weight="700" font-family="monospace" fill="${outHigh ? cHigh : cText}">F=${valMap[outId]}</text>`;
+/* ==================== MÓDULO 7: MAPAS DE KARNAUGH Y QUINE-MCCLUSKEY ==================== */
+const LOOP_COLORS = ['#10b981', '#3b82f6', '#f59e0b', '#ec4899', '#a855f7', '#06b6d4', '#84cc16', '#f97316'];
+const GRAY2 = ['00', '01', '11', '10'];
+let m7Cells = new Array(16).fill(0); // 0, 1, or 'X'
+let m7HighlightIdx = -1;
 
-    // Nodos
-    nodes.forEach(nd => {
-      const { x, y } = pos[nd.id];
-      const v = valMap[nd.id];
-      const stroke = v ? cHigh : cStroke;
-      if (nd.op === 'VAR' || nd.op === 'CONST') {
-        svg += `<rect x="${x - 28}" y="${y - 16}" width="56" height="32" rx="8" fill="${v ? 'rgba(16,185,129,0.18)' : cCard}" stroke="${stroke}" stroke-width="2" />`;
-        svg += `<text x="${x}" y="${y + 5}" text-anchor="middle" font-size="13" font-weight="700" font-family="monospace" fill="${cText}">${esc(nd.label)}=${v}</text>`;
-      } else {
-        svg += drawGateShape(nd.op, x, y, cCard, stroke, cText, v);
+function m7PresetSop(nVars, onesStr, dcStr) {
+  const defNames = ['A','B','C','D','E'].slice(0, nVars).join(',');
+  setVal('m7VarsCount', nVars);
+  setVal('m7VarNames', defNames);
+  setVal('m7InputType', 'sop');
+  m7ToggleInputType();
+  setVal('m7MainList', onesStr);
+  setVal('m7DcList', dcStr);
+  m7ApplyInput();
+}
+
+function m7PresetExpr(expr) {
+  setVal('m7InputType', 'expr');
+  m7ToggleInputType();
+  setVal('m7ExprIn', expr);
+  m7ApplyInput();
+}
+
+function m7RebuildDefaults() {
+  const n = parseInt(document.getElementById('m7VarsCount').value) || 4;
+  setVal('m7VarNames', ['A','B','C','D','E'].slice(0, n).join(','));
+  m7Cells = new Array(1 << n).fill(0);
+  m7HighlightIdx = -1;
+  m7SyncListsFromCells();
+  m7Solve();
+}
+
+function m7ToggleInputType() {
+  const t = document.getElementById('m7InputType').value;
+  document.getElementById('m7RowMinterms').classList.toggle('hidden', t === 'expr');
+  document.getElementById('m7RowExpr').classList.toggle('hidden', t !== 'expr');
+  document.getElementById('m7MainListLabel').textContent = t === 'pos'
+    ? 'Maxitérminos ΠM (índices donde F = 0, separados por coma)'
+    : 'Minitérminos Σm (índices donde F = 1, separados por coma)';
+}
+
+function m7GetVarNames() {
+  const n = parseInt(document.getElementById('m7VarsCount').value) || 4;
+  const raw = document.getElementById('m7VarNames').value.split(',').map(s => s.trim()).filter(Boolean);
+  const def = ['A','B','C','D','E'];
+  const out = [];
+  for (let i = 0; i < n; i++) out.push(raw[i] || def[i]);
+  return out;
+}
+
+function m7ParseIdxList(str, maxIdx) {
+  if (!str.trim()) return [];
+  return str.split(/[\s,;]+/).filter(Boolean).map(tok => {
+    const v = parseInt(tok, 10);
+    if (isNaN(v) || v < 0 || v > maxIdx) throw new Error(`Índice "${tok}" fuera de rango [0, ${maxIdx}].`);
+    return v;
+  });
+}
+
+function m7ApplyInput() {
+  const errBox = document.getElementById('m7Error');
+  const type = document.getElementById('m7InputType').value;
+  try {
+    errBox.classList.add('hidden');
+    if (type === 'expr') {
+      const parsed = parseBool(document.getElementById('m7ExprIn').value);
+      const n = parsed.vars.length;
+      if (n < 2 || n > 5) throw new Error('El Mapa K soporta expresiones de 2 a 5 variables.');
+      setVal('m7VarsCount', n);
+      setVal('m7VarNames', parsed.vars.join(','));
+      const total = 1 << n;
+      m7Cells = new Array(total).fill(0);
+      for (let r = 0; r < total; r++) {
+        const env = {};
+        for (let i = 0; i < n; i++) env[parsed.vars[i]] = (r >> (n - 1 - i)) & 1;
+        m7Cells[r] = evalAst(parsed.ast, env);
       }
-    });
-
-    svg += '</svg>';
-    wrap.innerHTML = svg;
-
-    const gateCount = nodes.filter(nd => nd.op !== 'VAR' && nd.op !== 'CONST').length;
-    document.getElementById('m6Stats').textContent = `Total compuertas: ${gateCount} (${tech.toUpperCase()})`;
+    } else {
+      const n = parseInt(document.getElementById('m7VarsCount').value) || 4;
+      const total = 1 << n;
+      const mainList = m7ParseIdxList(document.getElementById('m7MainList').value, total - 1);
+      const dcList = m7ParseIdxList(document.getElementById('m7DcList').value, total - 1);
+      m7Cells = new Array(total).fill(type === 'pos' ? 1 : 0);
+      mainList.forEach(idx => m7Cells[idx] = (type === 'pos' ? 0 : 1));
+      dcList.forEach(idx => m7Cells[idx] = 'X');
+    }
+    m7HighlightIdx = -1;
+    m7Solve();
   } catch (e) {
     errBox.textContent = e.message;
     errBox.classList.remove('hidden');
   }
 }
 
-function drawGateShape(op, x, y, fill, stroke, textCol, val) {
-  // Dibuja un bloque/símbolo limpio centrado en (x, y) con ancho [-26, +26] (+ burbuja hasta +34)
-  let shape = '';
-  const hasBubble = (op === 'NOT' || op === 'NAND' || op === 'NOR' || op === 'XNOR');
-  const baseOp = op === 'NAND' ? 'AND' : (op === 'NOR' ? 'OR' : (op === 'XNOR' ? 'XOR' : op));
-
-  if (baseOp === 'NOT') {
-    shape = `<polygon points="${x-24},${y-17} ${x+20},${y} ${x-24},${y+17}" fill="${fill}" stroke="${stroke}" stroke-width="2.2" />`;
-  } else if (baseOp === 'AND') {
-    shape = `<path d="M ${x-26} ${y-19} L ${x} ${y-19} A 26 19 0 0 1 ${x} ${y+19} L ${x-26} ${y+19} Z" fill="${fill}" stroke="${stroke}" stroke-width="2.2" />`;
-  } else if (baseOp === 'OR') {
-    shape = `<path d="M ${x-26} ${y-19} Q ${x-14} ${y} ${x-26} ${y+19} Q ${x+6} ${y+19} ${x+24} ${y} Q ${x+6} ${y-19} ${x-26} ${y-19} Z" fill="${fill}" stroke="${stroke}" stroke-width="2.2" />`;
-  } else if (baseOp === 'XOR') {
-    shape = `<path d="M ${x-31} ${y-19} Q ${x-19} ${y} ${x-31} ${y+19}" fill="none" stroke="${stroke}" stroke-width="2.2" />` +
-            `<path d="M ${x-24} ${y-19} Q ${x-12} ${y} ${x-24} ${y+19} Q ${x+8} ${y+19} ${x+24} ${y} Q ${x+8} ${y-19} ${x-24} ${y-19} Z" fill="${fill}" stroke="${stroke}" stroke-width="2.2" />`;
-  }
-  const bubble = hasBubble ? `<circle cx="${x+27}" cy="${y}" r="5" fill="${fill}" stroke="${stroke}" stroke-width="2.2" />` : '';
-  const lbl = `<text x="${x - (baseOp==='NOT'?9:2)}" y="${y + 4}" text-anchor="middle" font-size="12" font-weight="700" font-family="monospace" fill="${textCol}">${op}</text>`;
-  return shape + bubble + lbl;
+function m7ClearAll(val) {
+  const n = parseInt(document.getElementById('m7VarsCount').value) || 4;
+  m7Cells = new Array(1 << n).fill(val);
+  m7HighlightIdx = -1;
+  m7SyncListsFromCells();
+  m7Solve();
 }
 
-/* Banco de 7 compuertas */
-const GATE_INFO = {
-  AND: { eq: 'F = A · B', rule: 'Salida 1 solo si todas las entradas son 1.', use: 'Habilitación (Enable) y enmascaramiento de bits.' },
-  OR: { eq: 'F = A + B', rule: 'Salida 1 si al menos una entrada es 1.', use: 'Combinación de banderas de interrupción (IRQ).' },
-  NOT: { eq: 'F = A\'', rule: 'Invierte el nivel lógico de entrada.', use: 'Generación de literales complementados.' },
-  NAND: { eq: 'F = (A · B)\'', rule: 'Salida 0 solo si todas las entradas son 1.', use: 'Compuerta universal base en tecnología CMOS.' },
-  NOR: { eq: 'F = (A + B)\'', rule: 'Salida 1 solo si todas las entradas son 0.', use: 'Detección de cero (Zero Flag) y Latches SR.' },
-  XOR: { eq: 'F = A ⊕ B', rule: 'Salida 1 cuando las entradas son distintas.', use: 'Sumadores binarios, código Gray y paridad.' },
-  XNOR: { eq: 'F = (A ⊕ B)\'', rule: 'Salida 1 cuando las entradas son iguales.', use: 'Comparadores de igualdad e inferencia XNOR-Net.' }
-};
-let curGate = 'AND', gateA = 0, gateB = 1;
-
-function selectGate(g) { curGate = g; renderGateDemo(); }
-function toggleGateIn(which) {
-  if (which === 'A') gateA = gateA ? 0 : 1;
-  else gateB = gateB ? 0 : 1;
-  renderGateDemo();
+function m7CycleCell(idx) {
+  const cur = m7Cells[idx];
+  m7Cells[idx] = cur === 0 ? 1 : (cur === 1 ? 'X' : 0);
+  m7HighlightIdx = -1;
+  m7SyncListsFromCells();
+  m7Solve();
 }
 
-function renderGateDemo() {
-  const box = document.getElementById('m6GateDemo');
-  const info = GATE_INFO[curGate];
-  const isUnary = curGate === 'NOT';
-  const res = evalGateOp(curGate, isUnary ? [gateA] : [gateA, gateB]);
+function m7SyncListsFromCells() {
+  const type = document.getElementById('m7InputType').value;
+  if (type === 'expr') return;
+  const mains = [], dcs = [];
+  m7Cells.forEach((v, idx) => {
+    if (v === 'X') dcs.push(idx);
+    else if ((type === 'pos' && v === 0) || (type === 'sop' && v === 1)) mains.push(idx);
+  });
+  setVal('m7MainList', mains.join(','));
+  setVal('m7DcList', dcs.join(','));
+}
 
-  const isLight = document.documentElement.classList.contains('light');
-  const cHigh = '#10b981', cLow = isLight ? '#94a3b8' : '#475569';
-  const cCard = isLight ? '#f8fafc' : '#1a2542', cText = isLight ? '#0f172a' : '#eef2ff';
+function m7SetHighlight(idx) {
+  m7HighlightIdx = (m7HighlightIdx === idx) ? -1 : idx;
+  m7Solve();
+}
 
-  let svg = `<svg width="280" height="120" viewBox="0 0 280 120" style="display:block;">`;
-  svg += `<line x1="20" y1="${isUnary?60:44}" x2="108" y2="${isUnary?60:44}" stroke="${gateA?cHigh:cLow}" stroke-width="3"/>`;
-  svg += `<text x="12" y="${isUnary?64:48}" font-size="13" font-family="monospace" font-weight="700" fill="${cText}">A=${gateA}</text>`;
-  if (!isUnary) {
-    svg += `<line x1="20" y1="76" x2="108" y2="76" stroke="${gateB?cHigh:cLow}" stroke-width="3"/>`;
-    svg += `<text x="12" y="80" font-size="13" font-family="monospace" font-weight="700" fill="${cText}">B=${gateB}</text>`;
+function explainImplicant(imp, vars, isPos) {
+  const n = vars.length;
+  const fixed = [], eliminated = [];
+  for (let i = 0; i < n; i++) {
+    const bp = n - 1 - i;
+    if ((imp.mask >> bp) & 1) eliminated.push(vars[i]);
+    else fixed.push({ name: vars[i], val: (imp.val >> bp) & 1 });
   }
-  svg += `<line x1="162" y1="60" x2="225" y2="60" stroke="${res?cHigh:cLow}" stroke-width="3"/>`;
-  svg += drawGateShape(curGate, 134, 60, cCard, res ? cHigh : cLow, cText, res);
-  svg += `<circle cx="240" cy="60" r="16" fill="${res?'rgba(16,185,129,0.2)':cCard}" stroke="${res?cHigh:cLow}" stroke-width="2.5"/>`;
-  svg += `<text x="240" y="65" text-anchor="middle" font-size="14" font-family="monospace" font-weight="700" fill="${res?cHigh:cText}">F=${res}</text></svg>`;
+  const term = impToTerm(imp, vars, isPos);
+  const fixedTxt = fixed.map(f => `${f.name}=${f.val}`).join(', ') || 'ninguna';
+  const elimTxt = eliminated.length ? eliminated.join(', ') : 'ninguna (grupo de 1 celda)';
+  return { term, fixedTxt, elimTxt, size: imp.src ? imp.src.length : (1 << eliminated.length) };
+}
 
-  const combos = isUnary ? [[0],[1]] : [[0,0],[0,1],[1,0],[1,1]];
-  let tRows = combos.map(c => {
-    const out = evalGateOp(curGate, c);
-    const active = isUnary ? c[0] === gateA : (c[0] === gateA && c[1] === gateB);
-    return `<tr style="${active?'background:var(--primary-soft);font-weight:700;':''}"><td class="mono">${c[0]}</td>${isUnary?'':`<td class="mono">${c[1]}</td>`}<td class="mono">${out}</td></tr>`;
-  }).join('');
+function findContiguousRanges(indices, maxLen) {
+  if (indices.length === maxLen) return [{ start: 0, end: maxLen - 1, wrapLeft: false, wrapRight: false }];
+  if (indices.length === 1) return [{ start: indices[0], end: indices[0], wrapLeft: false, wrapRight: false }];
+  if (indices.length === 2 && indices[0] === 0 && indices[1] === maxLen - 1) {
+    return [
+      { start: 0, end: 0, wrapLeft: true, wrapRight: false },
+      { start: maxLen - 1, end: maxLen - 1, wrapLeft: false, wrapRight: true }
+    ];
+  }
+  return [{ start: indices[0], end: indices[indices.length - 1], wrapLeft: false, wrapRight: false }];
+}
 
-  box.innerHTML = `
+function render2DKmapGrid(nSub, subVars, rowBitShift, colBitShift, layerOffset, layerTitle, activeImps, nTotalVars) {
+  const rowBits = (nSub === 4) ? GRAY2 : ['0', '1'];
+  const colBits = (nSub === 2) ? ['0', '1'] : GRAY2;
+  const rowLabel = (nSub === 4) ? subVars[0] + subVars[1] : subVars[0];
+  const colLabel = (nSub === 2) ? subVars[1] : (nSub === 3 ? subVars[1] + subVars[2] : subVars[2] + subVars[3]);
+
+  const R = rowBits.length, C = colBits.length;
+  const cellW = 74, cellH = 58, headW = 68, headH = 38;
+  const totalW = headW + C * cellW + 16;
+  const totalH = headH + R * cellH + 16;
+
+  // Construir tabla base posicionada exactamente bajo SVG overlay
+  let html = `<div style="margin-bottom:10px;">`;
+  if (layerTitle) html += `<div style="font-size:13px;font-weight:700;margin-bottom:6px;color:var(--primary)">${layerTitle}</div>`;
+  html += `<div style="position:relative;width:${totalW}px;height:${totalH}px;">`;
+
+  // Cabezal esquina
+  html += `<div class="mono" style="position:absolute;left:0;top:0;width:${headW}px;height:${headH}px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;background:var(--card-2);border:1px solid var(--border);border-radius:8px 0 0 0;">${esc(rowLabel)} \\ ${esc(colLabel)}</div>`;
+  colBits.forEach((cb, c) => {
+    html += `<div class="mono" style="position:absolute;left:${headW + c * cellW}px;top:0;width:${cellW}px;height:${headH}px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:var(--card-2);border:1px solid var(--border);${c===C-1?'border-radius:0 8px 0 0;':''}">${cb}</div>`;
+  });
+  rowBits.forEach((rb, r) => {
+    html += `<div class="mono" style="position:absolute;left:0;top:${headH + r * cellH}px;width:${headW}px;height:${cellH}px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:var(--card-2);border:1px solid var(--border);${r===R-1?'border-radius:0 0 0 8px;':''}">${rb}</div>`;
+    colBits.forEach((cb, c) => {
+      const localIdx = parseInt(rb + cb, 2);
+      const mIdx = layerOffset + localIdx;
+      const val = m7Cells[mIdx];
+      const bg = val === 1 ? 'var(--accent-soft)' : (val === 'X' ? 'var(--warn-soft)' : 'var(--card)');
+      const col = val === 1 ? 'var(--accent)' : (val === 'X' ? 'var(--warn)' : 'var(--muted)');
+      html += `<button onclick="m7CycleCell(${mIdx})" style="position:absolute;left:${headW + c * cellW}px;top:${headH + r * cellH}px;width:${cellW}px;height:${cellH}px;background:${bg};border:1px solid var(--border);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px;color:var(--fg);">
+        <span class="mono" style="font-size:18px;font-weight:800;color:${col};line-height:1.1;">${val}</span>
+        <span class="mono" style="font-size:12px;color:var(--muted);">m<sub>${mIdx}</sub></span>
+      </button>`;
+    });
+  });
+
+  // SVG overlay para los lazos de colores
+  let svg = `<svg width="${totalW}" height="${totalH}" viewBox="0 0 ${totalW} ${totalH}" style="position:absolute;left:0;top:0;pointer-events:none;">`;
+  activeImps.forEach((imp, gIdx) => {
+    if (m7HighlightIdx !== -1 && m7HighlightIdx !== gIdx) return;
+    // Verificar si este implicante aplica a esta capa (para 5 vars, bit MSB es A)
+    if (nTotalVars === 5) {
+      const aMasked = (imp.mask >> 4) & 1;
+      const aVal = (imp.val >> 4) & 1;
+      const isLayer1 = layerOffset === 16 ? 1 : 0;
+      if (!aMasked && aVal !== isLayer1) return;
+    }
+
+    // Encontrar filas y columnas cubiertas en esta capa 2D
+    const rowSet = new Set(), colSet = new Set();
+    for (let r = 0; r < R; r++) {
+      for (let c = 0; c < C; c++) {
+        const mIdx = layerOffset + parseInt(rowBits[r] + colBits[c], 2);
+        if ((mIdx & ~imp.mask) === imp.val) {
+          rowSet.add(r); colSet.add(c);
+        }
+      }
+    }
+    if (!rowSet.size || !colSet.size) return;
+
+    const rRanges = findContiguousRanges(Array.from(rowSet).sort((a,b)=>a-b), R);
+    const cRanges = findContiguousRanges(Array.from(colSet).sort((a,b)=>a-b), C);
+    const color = LOOP_COLORS[gIdx % LOOP_COLORS.length];
+    const inset = 5 + (gIdx % 4) * 3.5;
+
+    rRanges.forEach(rr => {
+      cRanges.forEach(cr => {
+        const x1 = headW + cr.start * cellW + (cr.wrapLeft ? 0 : inset);
+        const x2 = headW + (cr.end + 1) * cellW - (cr.wrapRight ? 0 : inset);
+        const y1 = headH + rr.start * cellH + (rr.wrapLeft ? 0 : inset);
+        const y2 = headH + (rr.end + 1) * cellH - (rr.wrapRight ? 0 : inset);
+        const w = Math.max(12, x2 - x1), h = Math.max(12, y2 - y1);
+        svg += `<rect x="${x1}" y="${y1}" width="${w}" height="${h}" rx="12" fill="${color}1c" stroke="${color}" stroke-width="2.6" ${(cr.wrapLeft||cr.wrapRight||rr.wrapLeft||rr.wrapRight)?'stroke-dasharray="6,3"':''} />`;
+      });
+    });
+  });
+  svg += '</svg>';
+
+  html += svg + '</div></div>';
+  return html;
+}
+
+function m7Solve() {
+  const n = parseInt(document.getElementById('m7VarsCount').value) || 4;
+  const vars = m7GetVarNames();
+  const goal = document.getElementById('m7Goal').value; // 'sop' o 'pos'
+  const isPos = (goal === 'pos');
+
+  const ones = [], zeros = [], dcs = [];
+  m7Cells.forEach((v, i) => {
+    if (v === 1) ones.push(i);
+    else if (v === 0) zeros.push(i);
+    else dcs.push(i);
+  });
+
+  const targets = isPos ? zeros : ones;
+  const qm = quineMcCluskeyDetailed(n, targets, dcs);
+  const chosen = qm.solutions[0] || [];
+
+  // También calcular sin Don't Care para comparar ahorro
+  let dcSavingsHtml = '';
+  if (dcs.length > 0 && !qm.isConst) {
+    const qmNoDc = quineMcCluskeyDetailed(n, targets, []);
+    const cNoDc = qmNoDc.solutions[0] || [];
+    const litsWith = chosen.reduce((s, p) => s + (n - p.mask.toString(2).split('1').length + 1), 0);
+    const litsNo = cNoDc.reduce((s, p) => s + (n - p.mask.toString(2).split('1').length + 1), 0);
+    const exprNo = isPos ? implicantsToPos(cNoDc, vars) : implicantsToSop(cNoDc, vars);
+    dcSavingsHtml = `<div class="alert alert-info"><strong>Ahorro gracias a Don't Care (X):</strong> Sin usar <code>X</code> sería <span class="mono">${esc(exprNo)}</span> (${cNoDc.length} términos, ${litsNo} literales). Con <code>X</code> se reduce a <strong>${chosen.length} términos, ${litsWith} literales</strong> (ahorro de ${Math.max(0, litsNo - litsWith)} literal(es)).</div>`;
+  }
+
+  // Render Mapa K (2-4 vars o 2 capas para 5 vars)
+  const board = document.getElementById('m7KmapBoard');
+  if (n === 5) {
+    const subV = vars.slice(1);
+    board.innerHTML = `<div style="display:flex;flex-wrap:wrap;gap:18px;">
+      ${render2DKmapGrid(4, subV, 2, 0, 0, `Capa ${vars[0]} = 0 (m₀ – m₁₅)`, chosen, 5)}
+      ${render2DKmapGrid(4, subV, 2, 0, 16, `Capa ${vars[0]} = 1 (m₁₆ – m₃₁)`, chosen, 5)}
+    </div>`;
+  } else {
+    board.innerHTML = render2DKmapGrid(n, vars, 0, 0, 0, '', chosen, n);
+  }
+
+  // Badge y Solución
+  document.getElementById('m7GoalBadge').textContent = isPos ? 'POS (Agrupando 0s)' : 'SOP (Agrupando 1s)';
+  const solOut = document.getElementById('m7SolutionOut');
+
+  let finalExpr = '';
+  if (qm.isConst) {
+    finalExpr = isPos ? String(1 - qm.constVal) : String(qm.constVal);
+    solOut.innerHTML = `<div class="alert alert-ok"><strong class="mono" style="font-size:17px;">F = ${finalExpr}</strong> (función constante).</div>`;
+  } else {
+    finalExpr = isPos ? implicantsToPos(chosen, vars) : implicantsToSop(chosen, vars);
+    let altHtml = '';
+    if (qm.solutions.length > 1) {
+      altHtml = `<div class="alert alert-info"><strong>Función cíclica / múltiples soluciones mínimas equivalentes (${qm.solutions.length}):</strong><br>` +
+        qm.solutions.map((sol, idx) => `<span class="mono">Solución ${idx + 1}: F = ${esc(isPos ? implicantsToPos(sol, vars) : implicantsToSop(sol, vars))}</span>`).join('<br>') + '</div>';
+    }
+
+    const cardsHtml = chosen.map((imp, idx) => {
+      const color = LOOP_COLORS[idx % LOOP_COLORS.length];
+      const info = explainImplicant(imp, vars, isPos);
+      const isEss = qm.essentialPIs.includes(imp);
+      const essM = qm.essentialReason.get(imp);
+      const active = m7HighlightIdx === idx;
+      const cellTags = (imp.src || []).map(m => {
+        const isX = m7Cells[m] === 'X';
+        return `${isPos && !isX ? 'M' : 'm'}<sub>${m}</sub>${isX ? '(X)' : ''}`;
+      }).join(', ');
+      return `<div class="group-card ${active ? 'active-group' : ''}" onclick="m7SetHighlight(${idx})" style="border-left:5px solid ${color};">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <strong class="mono" style="font-size:15px;color:${color}">Grupo ${idx + 1}: ${esc(info.term)}</strong>
+          ${isEss ? `<span class="tag tag-green">EPI Esencial (único en ${isPos?'M':'m'}${essM})</span>` : `<span class="tag tag-purple">Implicante Primo</span>`}
+        </div>
+        <div style="font-size:12px;margin-top:4px;">
+          <strong>Celdas (${info.size}):</strong> <span class="mono">{${cellTags}}</span><br>
+          <strong>Se mantienen fijas:</strong> <span class="mono">${esc(info.fixedTxt)}</span> • <strong>Se eliminan:</strong> <span class="mono">${esc(info.elimTxt)}</span>
+        </div>
+      </div>`;
+    }).join('');
+
+    solOut.innerHTML = `
+      <div class="alert alert-ok"><div style="font-size:12px;color:var(--muted);font-weight:600;">Ecuación Mínima ${isPos ? 'POS' : 'SOP'} (${chosen.length} grupo(s)):</div><strong class="mono" style="font-size:18px;">F = ${esc(finalExpr)}</strong></div>
+      ${altHtml}${dcSavingsHtml}
+      <div style="font-size:12px;color:var(--muted);margin-bottom:6px;">Haz clic en un grupo para aislar su lazo en el mapa:</div>
+      ${cardsHtml}
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-sm btn-primary" onclick="m7SendToCircuit('${esc(finalExpr)}','${isPos?'nor':'nand'}')">Implementar en ${isPos?'NOR':'NAND'} (M6) →</button>
+      </div>`;
+  }
+
+  // Análisis extra: formas canónicas + detección de Riesgo Estático
+  let hazHtml = '';
+  if (!isPos && qm.hazards && qm.hazards.length > 0) {
+    hazHtml = `<div class="alert alert-warn" style="margin-top:10px;"><strong>⚠ Riesgo Estático (Static-1 Hazard) Detectado:</strong><br>` +
+      qm.hazards.map(h => `Transición adyacente sin puente entre <span class="mono">m<sub>${h.a}</sub> ↔ m<sub>${h.b}</sub></span> → Agrega el término de consenso <strong class="mono">+ ${esc(implicantsToSop([h.bridge], vars))}</strong> para eliminar el glitch.`).join('<br>') + `</div>`;
+  } else if (!isPos && chosen.length > 1) {
+    hazHtml = `<div class="alert alert-ok" style="margin-top:10px;"><strong>Libre de Riesgo Estático-1:</strong> Todos los pares adyacentes de unos comparten al menos un lazo.</div>`;
+  }
+
+  document.getElementById('m7ExtraAnalysis').innerHTML = `
+    <div class="card-title"><span>Resumen Canónico y Análisis de Hardware</span></div>
     <div class="grid-2">
-      <div>
-        <div class="pill-row" style="margin-bottom:10px;">
-          <button class="btn ${gateA?'btn-primary':''}" onclick="toggleGateIn('A')">Entrada A = ${gateA}</button>
-          ${isUnary ? '' : `<button class="btn ${gateB?'btn-primary':''}" onclick="toggleGateIn('B')">Entrada B = ${gateB}</button>`}
-        </div>
-        ${svg}
-        <div class="step-item" style="margin-top:8px;">
-          <strong>Ecuación:</strong> <span class="mono">${info.eq}</span><br>
-          <strong>Regla:</strong> ${info.rule}<br>
-          <strong>Uso en Arquitectura:</strong> ${info.use}
-        </div>
-      </div>
-      <div class="table-wrap">
-        <table><thead><tr><th>A</th>${isUnary?'':'<th>B</th>'}<th>Salida F</th></tr></thead><tbody>${tRows}</tbody></table>
-      </div>
+      <div class="stat-box"><div class="stat-label">Minitérminos (SOP)</div><div class="stat-value" style="font-size:14px;">Σm(${ones.join(', ') || '∅'})${dcs.length ? ` + d(${dcs.join(', ')})` : ''}</div></div>
+      <div class="stat-box"><div class="stat-label">Maxitérminos (POS)</div><div class="stat-value" style="font-size:14px;">ΠM(${zeros.join(', ') || '∅'})${dcs.length ? ` · D(${dcs.join(', ')})` : ''}</div></div>
     </div>
+    ${hazHtml}
   `;
+
+  // Render Subtab 2: Método Tabular Completo Quine-McCluskey
+  renderQmTabular(n, vars, targets, dcs, qm, isPos);
 }
 
-function renderAssocDemo() {
-  let rows = '';
-  for (let i = 0; i < 8; i++) {
-    const A = (i >> 2) & 1, B = (i >> 1) & 1, C = i & 1;
-    const casc = !((!(A || B)) || C) ? 1 : 0; // ((A+B)'+C)' = (A+B)·C'
-    const nor3 = !(A || B || C) ? 1 : 0;
-    const diff = casc !== nor3;
-    rows += `<tr style="${diff?'background:var(--danger-soft);':''}"><td class="mono">${A}</td><td class="mono">${B}</td><td class="mono">${C}</td><td class="mono">${casc}</td><td class="mono">${nor3}</td><td>${diff?'<span class="tag tag-red">Difieren ≠</span>':'<span class="tag tag-green">Igual</span>'}</td></tr>`;
+function m7SendToCircuit(expr, tech) {
+  setVal('m6Expr', expr);
+  setVal('m6Tech', tech);
+  switchModule('mod6');
+}
+
+function renderQmTabular(n, vars, targets, dcs, qm, isPos) {
+  const out = document.getElementById('m7QmOut');
+  if (qm.isConst) {
+    out.innerHTML = `<div class="alert alert-info">La función es una constante (${isPos ? 1 - qm.constVal : qm.constVal}); no requiere tabulación Quine-McCluskey.</div>`;
+    return;
   }
-  document.getElementById('m6AssocDemo').innerHTML = `
-    <div class="table-wrap"><table><thead><tr><th>A</th><th>B</th><th>C</th><th>((A+B)'+C)' (Cascada)</th><th>(A+B+C)' (NOR 3 entradas)</th><th>Comparación</th></tr></thead><tbody>${rows}</tbody></table></div>
-  `;
+
+  // Paso 1 y Paso 2: Columnas de emparejamiento
+  let colsHtml = '<div style="display:flex;gap:14px;overflow-x:auto;padding-bottom:8px;">';
+  qm.columns.forEach((col, cIdx) => {
+    colsHtml += `<div style="min-width:250px;flex:1;"><div class="tag tag-blue" style="margin-bottom:6px;">${cIdx === 0 ? 'Paso 1: Agrupación por Peso' : `Paso 2.${cIdx}: Emparejamiento`}</div><div class="table-wrap"><table><thead><tr><th>Peso</th><th>Celdas</th><th>Binario</th><th>Estado</th></tr></thead><tbody>`;
+    col.forEach(grp => {
+      grp.items.forEach(it => {
+        const pat = impPatternStr(it, n);
+        const srcStr = it.src.join(',') + (it.isDC ? ' (X)' : '');
+        const badge = it.used ? '<span class="tag tag-green">✓ Comb.</span>' : (targets.some(m => it.cov.has(m)) ? '<span class="tag tag-amber">★ PI</span>' : '<span class="tag tag-purple">Solo X</span>');
+        colsHtml += `<tr><td class="mono">${grp.weight}</td><td class="mono">${srcStr}</td><td class="mono"><strong>${pat}</strong></td><td>${badge}</td></tr>`;
+      });
+    });
+    colsHtml += '</tbody></table></div></div>';
+  });
+  colsHtml += '</div>';
+
+  // Paso 3: Tabla de Cobertura (excluyendo las X!)
+  let covHtml = `<div style="margin-top:14px;"><div class="tag tag-green" style="margin-bottom:8px;">Paso 3: Tabla de Cobertura (solo ${isPos ? 'maxitérminos' : 'minitérminos'} reales; las X se excluyen)</div>`;
+  covHtml += '<div class="table-wrap"><table><thead><tr><th>Implicante Primo (PI)</th><th>Término</th>';
+  targets.forEach(m => covHtml += `<th class="mono" style="text-align:center">${isPos ? 'M' : 'm'}${m}</th>`);
+  covHtml += '<th>Tipo</th></tr></thead><tbody>';
+
+  qm.primes.forEach(p => {
+    const isEss = qm.essentialPIs.includes(p);
+    const term = impToTerm(p, vars, isPos);
+    covHtml += `<tr style="${isEss ? 'background:var(--accent-soft);' : ''}"><td class="mono">${impPatternStr(p, n)} (${p.src.join(',')})</td><td class="mono"><strong>${esc(term)}</strong></td>`;
+    targets.forEach(m => {
+      covHtml += `<td class="mono" style="text-align:center;font-weight:700;">${p.cov.has(m) ? '✕' : ''}</td>`;
+    });
+    covHtml += `<td>${isEss ? '<span class="tag tag-green">EPI Esencial</span>' : '<span class="tag tag-blue">PI</span>'}</td></tr>`;
+  });
+  covHtml += '</tbody></table></div></div>';
+
+  const solStr = isPos ? implicantsToPos(qm.solutions[0] || [], vars) : implicantsToSop(qm.solutions[0] || [], vars);
+  out.innerHTML = colsHtml + covHtml + `<div class="alert alert-ok" style="margin-top:12px;">Expresión mínima obtenida por Quine-McCluskey: <strong class="mono" style="font-size:16px;">F = ${esc(solStr)}</strong></div>`;
 }
 
 /* ==================== INICIALIZACIÓN ==================== */
@@ -2778,6 +2511,7 @@ calcM4Gray();
 calcHamming();
 calcAscii();
 calcM5();
+m7ApplyInput();
 </script>
 </body>
 </html>

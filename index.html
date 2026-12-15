@@ -4,359 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Simulador Interactivo — Organización Computacional (0964) USAC</title>
-  <style>
-    :root {
-      --bg: #0b1020;
-      --bg-elevated: #11182d;
-      --card: #151e36;
-      --card-2: #1a2542;
-      --border: #273459;
-      --fg: #eef2ff;
-      --muted: #94a3b8;
-      --primary: #3b82f6;
-      --primary-hover: #2563eb;
-      --primary-soft: rgba(59, 130, 246, 0.14);
-      --accent: #10b981;
-      --accent-soft: rgba(16, 185, 129, 0.14);
-      --warn: #f59e0b;
-      --warn-soft: rgba(245, 158, 11, 0.14);
-      --danger: #ef4444;
-      --danger-soft: rgba(239, 68, 68, 0.14);
-      --purple: #a855f7;
-      --purple-soft: rgba(168, 85, 247, 0.14);
-      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-
-    html.light {
-      --bg: #f1f5f9;
-      --bg-elevated: #ffffff;
-      --card: #ffffff;
-      --card-2: #f8fafc;
-      --border: #cbd5e1;
-      --fg: #0f172a;
-      --muted: #475569;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --primary-soft: rgba(37, 99, 235, 0.10);
-      --accent: #059669;
-      --accent-soft: rgba(5, 150, 105, 0.10);
-      --warn: #d97706;
-      --warn-soft: rgba(217, 119, 6, 0.10);
-      --danger: #dc2626;
-      --danger-soft: rgba(220, 38, 38, 0.10);
-      --purple: #7e22ce;
-      --purple-soft: rgba(126, 34, 206, 0.10);
-    }
-
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: var(--sans);
-      background: var(--bg);
-      color: var(--fg);
-      font-size: 14px;
-      line-height: 1.5;
-    }
-    .mono { font-family: var(--mono); }
-
-    .app-shell {
-      display: grid;
-      grid-template-columns: 280px 1fr;
-      min-height: 100vh;
-    }
-    @media (max-width: 960px) {
-      .app-shell { grid-template-columns: 1fr; }
-      .sidebar { position: static !important; height: auto !important; border-right: none !important; border-bottom: 1px solid var(--border); }
-    }
-
-    .sidebar {
-      background: var(--bg-elevated);
-      border-right: 1px solid var(--border);
-      padding: 16px 14px;
-      position: sticky;
-      top: 0;
-      height: 100vh;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .brand {
-      padding: 12px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--primary-soft), var(--purple-soft));
-      border: 1px solid var(--border);
-    }
-    .brand-title { font-weight: 700; font-size: 15px; letter-spacing: -0.01em; }
-    .brand-sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
-
-    .nav-group-label {
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--muted);
-      padding: 4px 10px 2px;
-    }
-
-    .nav-btn {
-      width: 100%;
-      text-align: left;
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--fg);
-      padding: 9px 11px;
-      border-radius: 10px;
-      cursor: pointer;
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      transition: all 0.15s ease;
-      font-size: 13px;
-    }
-    .nav-btn:hover { background: var(--card-2); border-color: var(--border); }
-    .nav-btn.active {
-      background: var(--primary-soft);
-      border-color: var(--primary);
-      font-weight: 600;
-    }
-    .nav-badge {
-      font-size: 12px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 6px;
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      color: var(--primary);
-      flex-shrink: 0;
-    }
-    .nav-btn.active .nav-badge {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
-    .main-area {
-      padding: 22px 26px 48px;
-      max-width: 1260px;
-      width: 100%;
-      margin: 0 auto;
-    }
-    @media (max-width: 640px) {
-      .main-area { padding: 14px; }
-    }
-
-    .topbar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 18px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-    }
-    .module-title { font-size: 21px; font-weight: 700; margin: 0; }
-    .module-desc { font-size: 13px; color: var(--muted); margin: 3px 0 0; }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 16px;
-    }
-    .card-title {
-      font-size: 15px;
-      font-weight: 700;
-      margin: 0 0 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-    @media (max-width: 900px) {
-      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
-    }
-
-    label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
-    input[type="text"], input[type="number"], select, textarea {
-      width: 100%;
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      color: var(--fg);
-      border-radius: 9px;
-      padding: 9px 12px;
-      font-size: 14px;
-      outline: none;
-      transition: border-color 0.15s;
-    }
-    input:focus, select:focus, textarea:focus { border-color: var(--primary); }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 8px 14px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--card-2);
-      color: var(--fg);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-    .btn:hover { border-color: var(--primary); background: var(--primary-soft); }
-    .btn-primary {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
-    .btn-primary:hover { background: var(--primary-hover); }
-    .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 7px; }
-
-    .pill-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-
-    .stat-box {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-    }
-    .stat-label { font-size: 12px; color: var(--muted); font-weight: 600; }
-    .stat-value { font-size: 16px; font-weight: 700; font-family: var(--mono); margin-top: 4px; word-break: break-all; }
-
-    .alert {
-      padding: 11px 14px;
-      border-radius: 10px;
-      font-size: 13px;
-      border: 1px solid;
-      margin-bottom: 12px;
-    }
-    .alert-info { background: var(--primary-soft); border-color: var(--primary); }
-    .alert-ok { background: var(--accent-soft); border-color: var(--accent); }
-    .alert-warn { background: var(--warn-soft); border-color: var(--warn); }
-    .alert-danger { background: var(--danger-soft); border-color: var(--danger); }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
-    th, td {
-      padding: 8px 10px;
-      border: 1px solid var(--border);
-      text-align: left;
-    }
-    th {
-      background: var(--card-2);
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
-    }
-    .table-wrap { overflow-x: auto; border-radius: 10px; }
-
-    .tag {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: 600;
-      font-family: var(--mono);
-    }
-    .tag-blue { background: var(--primary-soft); color: var(--primary); }
-    .tag-green { background: var(--accent-soft); color: var(--accent); }
-    .tag-amber { background: var(--warn-soft); color: var(--warn); }
-    .tag-red { background: var(--danger-soft); color: var(--danger); }
-    .tag-purple { background: var(--purple-soft); color: var(--purple); }
-
-    .bit-btn {
-      min-width: 34px;
-      height: 38px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--card-2);
-      color: var(--fg);
-      font-family: var(--mono);
-      font-weight: 700;
-      font-size: 15px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.12s;
-    }
-    .bit-btn.bit-1 {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .subtabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-    .subtab-btn {
-      padding: 8px 14px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--fg);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .subtab-btn.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
-
-    .hidden { display: none !important; }
-
-    .step-item {
-      padding: 10px 12px;
-      border-left: 3px solid var(--primary);
-      background: var(--card-2);
-      border-radius: 0 8px 8px 0;
-      margin-bottom: 8px;
-    }
-
-    .kmap-cell {
-      width: 56px;
-      height: 44px;
-      text-align: center;
-      font-family: var(--mono);
-      font-weight: 700;
-      font-size: 15px;
-      cursor: pointer;
-      transition: background 0.12s;
-    }
-    .kmap-cell.val-1 { background: var(--accent-soft); color: var(--accent); }
-    .kmap-cell:hover { outline: 2px solid var(--primary); }
-
-    .group-card {
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--card-2);
-      cursor: pointer;
-      transition: all 0.15s;
-      margin-bottom: 8px;
-    }
-    .group-card:hover, .group-card.active-group {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 2px var(--primary-soft);
-    }
-
-    svg text { user-select: none; }
-  </style>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 <div class="app-shell">
@@ -364,303 +12,176 @@
   <aside class="sidebar">
     <div class="brand">
       <div class="brand-title">Org. Computacional (0964)</div>
-      <div class="brand-sub">USAC • Ing. Carlos Lozano • Días 1–4</div>
+      <div class="brand-sub">USAC • Ing. Carlos Lozano • Días 1–9</div>
     </div>
 
-    <div class="nav-group-label">Día 1 • Sistemas Numéricos</div>
+    <div class="nav-group-label">Unidad 1 • Días 1–4</div>
     <button class="nav-btn active" data-mod="mod1" onclick="switchModule('mod1')">
       <span class="nav-badge">M1</span>
-      <div>
-        <div>Bases y Conversiones</div>
-        <div style="font-size:12px;color:var(--muted)">Polinomio, divisiones, agrupación y ecuaciones</div>
-      </div>
+      <div><div>Bases y Conversiones</div><div style="font-size:12px;color:var(--muted)">Polinomio, divisiones, agrupación</div></div>
     </button>
-
-    <div class="nav-group-label">Día 2 • Complementos y Códigos</div>
     <button class="nav-btn" data-mod="mod2" onclick="switchModule('mod2')">
       <span class="nav-badge">M2</span>
-      <div>
-        <div>Complementos r y (r − 1)</div>
-        <div style="font-size:12px;color:var(--muted)">C1, C2, C7, C8, C9, C10, C15, C16 y más</div>
-      </div>
+      <div><div>Complementos r y (r − 1)</div><div style="font-size:12px;color:var(--muted)">C1, C2, C7, C8, C9, C10, C16</div></div>
     </button>
     <button class="nav-btn" data-mod="mod3" onclick="switchModule('mod3')">
       <span class="nav-badge">M3</span>
-      <div>
-        <div>Aritmética con Signo y ALU</div>
-        <div style="font-size:12px;color:var(--muted)">C2, C1, Signo-Magnitud y Overflow</div>
-      </div>
+      <div><div>Aritmética con Signo y ALU</div><div style="font-size:12px;color:var(--muted)">C2, C1, Signo-Mag y Overflow</div></div>
     </button>
     <button class="nav-btn" data-mod="mod4" onclick="switchModule('mod4')">
       <span class="nav-badge">M4</span>
-      <div>
-        <div>Códigos BCD, Gray y ASCII</div>
-        <div style="font-size:12px;color:var(--muted)">BCD +6, Exceso-3, Aiken, Hamming y Paridad</div>
-      </div>
+      <div><div>Códigos BCD, Gray y ASCII</div><div style="font-size:12px;color:var(--muted)">BCD +6, Exceso-3, Gray, Paridad</div></div>
     </button>
-
-    <div class="nav-group-label">Día 3 • Lógica y Boole</div>
     <button class="nav-btn" data-mod="mod5" onclick="switchModule('mod5')">
       <span class="nav-badge">M5</span>
-      <div>
-        <div>Tablas de Verdad y Boole</div>
-        <div style="font-size:12px;color:var(--muted)">Tabla paso a paso, SOP/POS, Dual y De Morgan</div>
-      </div>
+      <div><div>Tablas de Verdad y Boole</div><div style="font-size:12px;color:var(--muted)">Tabla paso a paso, SOP/POS, De Morgan</div></div>
     </button>
     <button class="nav-btn" data-mod="mod6" onclick="switchModule('mod6')">
       <span class="nav-badge">M6</span>
-      <div>
-        <div>Compuertas y Circuitos SVG</div>
-        <div style="font-size:12px;color:var(--muted)">Simulador en vivo y síntesis 100% NAND / NOR</div>
-      </div>
+      <div><div>Compuertas y Circuitos SVG</div><div style="font-size:12px;color:var(--muted)">Estándar, 100% NAND y 100% NOR</div></div>
     </button>
-
-    <div class="nav-group-label">Día 4 • Simplificación Gráfica</div>
     <button class="nav-btn" data-mod="mod7" onclick="switchModule('mod7')">
       <span class="nav-badge">M7</span>
-      <div>
-        <div>Mapas de Karnaugh y Q-M</div>
-        <div style="font-size:12px;color:var(--muted)">Lazos 2–5 vars, Don't Care, EPIs y Riesgos</div>
-      </div>
+      <div><div>Mapas de Karnaugh y Q-M</div><div style="font-size:12px;color:var(--muted)">Lazos 2–5 vars, X, EPIs, Riesgos</div></div>
     </button>
 
-    <div style="margin-top:auto;padding-top:12px;border-top:1px solid var(--border);display:flex;gap:8px;">
+    <div class="nav-group-label">Unidad 1 • Días 5–7 (MSI)</div>
+    <button class="nav-btn" data-mod="mod8" onclick="switchModule('mod8')">
+      <span class="nav-badge">M8</span>
+      <div><div>Sumadores, CLA, ALU y MUX</div><div style="font-size:12px;color:var(--muted)">HA/FA, M-Resta, MUX síntesis, DEMUX</div></div>
+    </button>
+    <button class="nav-btn" data-mod="mod9" onclick="switchModule('mod9')">
+      <span class="nav-badge">M9</span>
+      <div><div>Decodificadores y 74LS85</div><div style="font-size:12px;color:var(--muted)">74138, 7-Seg, Prioridad, Comparador</div></div>
+    </button>
+
+    <div class="nav-group-label">Unidad 2 • Día 9 (Secuencial)</div>
+    <button class="nav-btn" data-mod="mod10" onclick="switchModule('mod10')">
+      <span class="nav-badge">M10</span>
+      <div><div>Feedback, Latches SR y D</div><div style="font-size:12px;color:var(--muted)">NOR/NAND, Gated, Cronograma, Debouncer</div></div>
+    </button>
+
+    <div style="margin-top:auto;padding-top:10px;border-top:1px solid var(--border);display:flex;gap:8px;">
       <button class="btn" style="width:100%" onclick="toggleTheme()" id="themeBtn">☀️ Cambiar a Claro</button>
     </div>
   </aside>
 
-  <!-- MAIN CONTENT -->
+  <!-- MAIN -->
   <main class="main-area">
     <div class="topbar">
       <div>
         <h1 class="module-title" id="headerTitle">Módulo 1: Bases Numéricas y Conversiones</h1>
         <p class="module-desc" id="headerDesc">Convierte cualquier número entero o fraccionario entre bases 2 a 36 con todo el procedimiento paso a paso.</p>
       </div>
-      <div class="pill-row">
-        <span class="tag tag-blue">Escuela de Vacaciones Dic 2026</span>
-      </div>
+      <div class="pill-row"><span class="tag tag-blue">Escuela de Vacaciones Dic 2026</span></div>
     </div>
 
-    <!-- ==================== MODULO 1 ==================== -->
+    <!-- MÓDULO 1 -->
     <section id="mod1" class="mod-section">
       <div class="subtabs">
         <button class="subtab-btn active" onclick="switchSubtab('mod1','m1-conv',this)">1. Conversor Universal Paso a Paso</button>
         <button class="subtab-btn" onclick="switchSubtab('mod1','m1-eq',this)">2. Ecuaciones de Base y Comparador</button>
         <button class="subtab-btn" onclick="switchSubtab('mod1','m1-bus',this)">3. Calculadora de Bus / Palabra</button>
       </div>
-
       <div id="m1-conv" class="m1-sub">
         <div class="card">
           <div class="card-title">
             <span>Conversor Posicional (Enteros y Fracciones)</span>
             <div class="pill-row">
-              <span style="font-size:12px;color:var(--muted)">Ejemplos rápidos:</span>
               <button class="btn btn-sm" onclick="m1Preset('11010110.101101',2,10)">11010110.101101₂ → 10</button>
               <button class="btn btn-sm" onclick="m1Preset('683.8125',10,2)">683.8125₁₀ → 2</button>
               <button class="btn btn-sm" onclick="m1Preset('1947.43',10,8)">1947.43₁₀ → 8</button>
               <button class="btn btn-sm" onclick="m1Preset('CAFE.9A',16,8)">CAFE.9A₁₆ → 8</button>
               <button class="btn btn-sm" onclick="m1Preset('B7A.96',12,10)">B7A.96₁₂ → 10</button>
-              <button class="btn btn-sm" onclick="m1Preset('927.38',10,5)">927.38₁₀ → 5</button>
             </div>
           </div>
-
           <div class="grid-4">
-            <div style="grid-column: span 2;">
-              <label>Número a convertir (usa "." para decimales)</label>
-              <input type="text" id="m1Input" class="mono" value="45" oninput="calcM1()" placeholder="Ej: 101101.101 o 3FA9.C8E" />
+            <div style="grid-column: span 2;"><label>Número a convertir</label><input type="text" id="m1Input" class="mono" value="45" oninput="calcM1()" /></div>
+            <div><label>Base origen (2–36)</label><input type="number" id="m1BaseIn" min="2" max="36" value="10" oninput="calcM1()" />
+              <div class="pill-row" style="margin-top:6px;"><button class="btn btn-sm" onclick="setVal('m1BaseIn',2);calcM1()">2</button><button class="btn btn-sm" onclick="setVal('m1BaseIn',8);calcM1()">8</button><button class="btn btn-sm" onclick="setVal('m1BaseIn',10);calcM1()">10</button><button class="btn btn-sm" onclick="setVal('m1BaseIn',16);calcM1()">16</button></div>
             </div>
-            <div>
-              <label>Base origen (2–36)</label>
-              <input type="number" id="m1BaseIn" min="2" max="36" value="10" oninput="calcM1()" />
-              <div class="pill-row" style="margin-top:6px;">
-                <button class="btn btn-sm" onclick="setVal('m1BaseIn',2);calcM1()">2</button>
-                <button class="btn btn-sm" onclick="setVal('m1BaseIn',5);calcM1()">5</button>
-                <button class="btn btn-sm" onclick="setVal('m1BaseIn',8);calcM1()">8</button>
-                <button class="btn btn-sm" onclick="setVal('m1BaseIn',10);calcM1()">10</button>
-                <button class="btn btn-sm" onclick="setVal('m1BaseIn',12);calcM1()">12</button>
-                <button class="btn btn-sm" onclick="setVal('m1BaseIn',16);calcM1()">16</button>
-              </div>
-            </div>
-            <div>
-              <label>Base destino (2–36) y precisión</label>
-              <div style="display:flex;gap:6px;">
-                <input type="number" id="m1BaseOut" min="2" max="36" value="2" oninput="calcM1()" title="Base destino" />
-                <input type="number" id="m1Prec" min="1" max="16" value="6" oninput="calcM1()" title="Dígitos fraccionarios" style="width:76px;" />
-              </div>
-              <div class="pill-row" style="margin-top:6px;">
-                <button class="btn btn-sm" onclick="setVal('m1BaseOut',2);calcM1()">2</button>
-                <button class="btn btn-sm" onclick="setVal('m1BaseOut',8);calcM1()">8</button>
-                <button class="btn btn-sm" onclick="setVal('m1BaseOut',10);calcM1()">10</button>
-                <button class="btn btn-sm" onclick="setVal('m1BaseOut',12);calcM1()">12</button>
-                <button class="btn btn-sm" onclick="setVal('m1BaseOut',16);calcM1()">16</button>
-              </div>
+            <div><label>Base destino y precisión</label>
+              <div style="display:flex;gap:6px;"><input type="number" id="m1BaseOut" min="2" max="36" value="2" oninput="calcM1()" /><input type="number" id="m1Prec" min="1" max="16" value="6" oninput="calcM1()" style="width:76px;" /></div>
+              <div class="pill-row" style="margin-top:6px;"><button class="btn btn-sm" onclick="setVal('m1BaseOut',2);calcM1()">2</button><button class="btn btn-sm" onclick="setVal('m1BaseOut',8);calcM1()">8</button><button class="btn btn-sm" onclick="setVal('m1BaseOut',10);calcM1()">10</button><button class="btn btn-sm" onclick="setVal('m1BaseOut',16);calcM1()">16</button></div>
             </div>
           </div>
         </div>
-
         <div id="m1Error" class="alert alert-danger hidden"></div>
-
         <div class="grid-4" style="margin-bottom:16px;">
           <div class="stat-box"><div class="stat-label">Resultado Base Destino</div><div class="stat-value" id="m1ResTarget">—</div></div>
           <div class="stat-box"><div class="stat-label">Binario (Base 2)</div><div class="stat-value" id="m1ResBin">—</div></div>
           <div class="stat-box"><div class="stat-label">Octal (Base 8)</div><div class="stat-value" id="m1ResOct">—</div></div>
           <div class="stat-box"><div class="stat-label">Hexadecimal (Base 16)</div><div class="stat-value" id="m1ResHex">—</div></div>
         </div>
-
         <div class="grid-2">
-          <div class="card">
-            <div class="card-title"><span>Paso 1: Expansión Polinomial (Base <span id="m1PolyBase">10</span> → Base 10)</span></div>
-            <div id="m1PolyOut"></div>
-          </div>
-          <div class="card">
-            <div class="card-title"><span>Paso 2: Divisiones Sucesivas y Multiplicación (Base 10 → Base <span id="m1DivBase">2</span>)</span></div>
-            <div id="m1DivOut"></div>
-          </div>
+          <div class="card"><div class="card-title"><span>Paso 1: Expansión Polinomial (Base <span id="m1PolyBase">10</span> → 10)</span></div><div id="m1PolyOut"></div></div>
+          <div class="card"><div class="card-title"><span>Paso 2: Divisiones Sucesivas (10 → Base <span id="m1DivBase">2</span>)</span></div><div id="m1DivOut"></div></div>
         </div>
-
-        <div class="card">
-          <div class="card-title"><span>Paso 3: Agrupamiento Directo de Bits (Binario ↔ Octal 3 bits / Hexadecimal 4 bits)</span></div>
-          <div id="m1GroupOut"></div>
-        </div>
+        <div class="card"><div class="card-title"><span>Paso 3: Agrupamiento Directo (3 bits / 4 bits)</span></div><div id="m1GroupOut"></div></div>
       </div>
-
       <div id="m1-eq" class="m1-sub hidden">
         <div class="grid-2">
           <div class="card">
-            <div class="card-title">
-              <span>Resolver Base Desconocida: (N)ᵣ = (M)<sub>b</sub></span>
-              <button class="btn btn-sm" onclick="document.getElementById('m1EqLeft').value='234';document.getElementById('m1EqRight').value='94';document.getElementById('m1EqRightBase').value='10';solveBaseEq()">Ej. (234)ᵣ = (94)₁₀</button>
-            </div>
-            <p style="font-size:13px;color:var(--muted);margin-top:0;">Encuentra la base entera <code>r &gt; max(dígitos)</code> que satisface la ecuación polinomial.</p>
-            <div class="grid-3">
-              <div><label>Número en base r</label><input type="text" id="m1EqLeft" class="mono" value="234" oninput="solveBaseEq()"></div>
-              <div><label>Número conocido</label><input type="text" id="m1EqRight" class="mono" value="94" oninput="solveBaseEq()"></div>
-              <div><label>Base conocida</label><input type="number" id="m1EqRightBase" min="2" max="36" value="10" oninput="solveBaseEq()"></div>
-            </div>
+            <div class="card-title"><span>Resolver Base Desconocida: (N)ᵣ = (M)<sub>b</sub></span><button class="btn btn-sm" onclick="setVal('m1EqLeft','234');setVal('m1EqRight','94');setVal('m1EqRightBase','10');solveBaseEq()">Ej. (234)ᵣ=(94)₁₀</button></div>
+            <div class="grid-3"><div><label>Número base r</label><input type="text" id="m1EqLeft" class="mono" value="234" oninput="solveBaseEq()"></div><div><label>Número conocido</label><input type="text" id="m1EqRight" class="mono" value="94" oninput="solveBaseEq()"></div><div><label>Base</label><input type="number" id="m1EqRightBase" value="10" oninput="solveBaseEq()"></div></div>
             <div id="m1EqOut" style="margin-top:14px;"></div>
           </div>
-
           <div class="card">
-            <div class="card-title">
-              <span>Ordenador Multi-Base (Menor a Mayor)</span>
-              <button class="btn btn-sm" onclick="document.getElementById('m1SortInput').value='2F.8_16, 57.4_8, 101111.11_2, 47.625_10';sortMultiBase()">Ej. Tarea 1 (4.3)</button>
-            </div>
-            <label>Escribe valores separados por coma usando formato <code>numero_base</code></label>
+            <div class="card-title"><span>Ordenador Multi-Base</span><button class="btn btn-sm" onclick="setVal('m1SortInput','2F.8_16, 57.4_8, 101111.11_2, 47.625_10');sortMultiBase()">Ej. Tarea 4.3</button></div>
             <input type="text" id="m1SortInput" class="mono" value="2F.8_16, 57.4_8, 101111.11_2, 47.625_10" oninput="sortMultiBase()">
             <div id="m1SortOut" style="margin-top:14px;"></div>
           </div>
         </div>
       </div>
-
       <div id="m1-bus" class="m1-sub hidden">
         <div class="card">
-          <div class="card-title">
-            <span>Calculadora de Bus de Direcciones y Palabra de n Bits</span>
-            <div class="pill-row">
-              <button class="btn btn-sm" onclick="setVal('m1BusBits',8);calcBus()">8 bits</button>
-              <button class="btn btn-sm" onclick="setVal('m1BusBits',16);calcBus()">16 bits</button>
-              <button class="btn btn-sm" onclick="setVal('m1BusBits',24);calcBus()">24 bits (Tarea 4.4)</button>
-              <button class="btn btn-sm" onclick="setVal('m1BusBits',32);calcBus()">32 bits</button>
-            </div>
-          </div>
-          <div style="max-width:260px;">
-            <label>Ancho del bus (n bits, 1–64)</label>
-            <input type="number" id="m1BusBits" min="1" max="64" value="24" oninput="calcBus()">
-          </div>
+          <div class="card-title"><span>Bus de Direcciones y Palabra de n Bits</span><div class="pill-row"><button class="btn btn-sm" onclick="setVal('m1BusBits',16);calcBus()">16 bits</button><button class="btn btn-sm" onclick="setVal('m1BusBits',24);calcBus()">24 bits</button><button class="btn btn-sm" onclick="setVal('m1BusBits',32);calcBus()">32 bits</button></div></div>
+          <div style="max-width:260px;"><label>Bits (1–64)</label><input type="number" id="m1BusBits" min="1" max="64" value="24" oninput="calcBus()"></div>
           <div id="m1BusOut" style="margin-top:14px;"></div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== MODULO 2 ==================== -->
+    <!-- MÓDULO 2 -->
     <section id="mod2" class="mod-section hidden">
       <div class="card">
-        <div class="card-title">
-          <span>Calculadora de Complementos en Base r y Base (r − 1)</span>
-          <div class="pill-row">
-            <span style="font-size:12px;color:var(--muted)">Ejemplos:</span>
-            <button class="btn btn-sm" onclick="m2Preset('00489.070',10)">00489.070₁₀</button>
-            <button class="btn btn-sm" onclick="m2Preset('00101100.010100',2)">00101100.010100₂</button>
-            <button class="btn btn-sm" onclick="m2Preset('7045.320',8)">7045.320₈</button>
-            <button class="btn btn-sm" onclick="m2Preset('0F9A.C0',16)">0F9A.C0₁₆</button>
-            <button class="btn btn-sm" onclick="m2Preset('4032.14',5)">4032.14₅</button>
-          </div>
-        </div>
-        <div class="alert alert-info">
-          <strong>Tip de examen:</strong> Los ceros a la izquierda sí forman parte de <code>n</code> y los ceros fraccionarios a la derecha de <code>m</code>. Escríbelos tal cual aparecen en el problema.
+        <div class="card-title"><span>Complementos Base r y (r − 1)</span>
+          <div class="pill-row"><button class="btn btn-sm" onclick="m2Preset('00489.070',10)">00489.070₁₀</button><button class="btn btn-sm" onclick="m2Preset('00101100.010100',2)">00101100.010100₂</button><button class="btn btn-sm" onclick="m2Preset('7045.320',8)">7045.320₈</button><button class="btn btn-sm" onclick="m2Preset('0F9A.C0',16)">0F9A.C0₁₆</button></div>
         </div>
         <div class="grid-3">
-          <div style="grid-column: span 2;">
-            <label>Número N (conservando ceros exactos a izquierda/derecha)</label>
-            <input type="text" id="m2Input" class="mono" value="00489.070" oninput="calcM2()">
-          </div>
-          <div>
-            <label>Base r (2–16)</label>
-            <input type="number" id="m2Base" min="2" max="16" value="10" oninput="calcM2()">
-            <div class="pill-row" style="margin-top:6px;">
-              <button class="btn btn-sm" onclick="setVal('m2Base',2);calcM2()">2</button>
-              <button class="btn btn-sm" onclick="setVal('m2Base',5);calcM2()">5</button>
-              <button class="btn btn-sm" onclick="setVal('m2Base',8);calcM2()">8</button>
-              <button class="btn btn-sm" onclick="setVal('m2Base',10);calcM2()">10</button>
-              <button class="btn btn-sm" onclick="setVal('m2Base',16);calcM2()">16</button>
-            </div>
-          </div>
+          <div style="grid-column: span 2;"><label>Número N (conserva ceros iniciales/finales)</label><input type="text" id="m2Input" class="mono" value="00489.070" oninput="calcM2()"></div>
+          <div><label>Base r (2–16)</label><input type="number" id="m2Base" min="2" max="16" value="10" oninput="calcM2()"></div>
         </div>
       </div>
       <div id="m2Out"></div>
     </section>
 
-    <!-- ==================== MODULO 3 ==================== -->
+    <!-- MÓDULO 3 -->
     <section id="mod3" class="mod-section hidden">
       <div class="subtabs">
         <button class="subtab-btn active" onclick="switchSubtab('mod3','m3-alu',this)">1. Suma y Resta con Signo (ALU n-bits)</button>
-        <button class="subtab-btn" onclick="switchSubtab('mod3','m3-bits',this)">2. Inspector Interactivo de Patrón de Bits</button>
+        <button class="subtab-btn" onclick="switchSubtab('mod3','m3-bits',this)">2. Inspector de Patrón de Bits</button>
       </div>
-
       <div id="m3-alu" class="m3-sub">
         <div class="card">
-          <div class="card-title">
-            <span>Laboratorio de Aritmética con Signo y Detección de Overflow</span>
-            <div class="pill-row">
-              <button class="btn btn-sm" onclick="m3Preset(84,52,'-','c2',8)">(+84)−(+52) C₂</button>
-              <button class="btn btn-sm" onclick="m3Preset(52,84,'-','c2',8)">(+52)−(+84) C₂</button>
-              <button class="btn btn-sm" onclick="m3Preset(-76,-65,'+','c2',8)">(−76)+(−65) Overflow</button>
-              <button class="btn btn-sm" onclick="m3Preset(93,41,'-','c1',8)">(+93)−(+41) C₁</button>
-              <button class="btn btn-sm" onclick="m3Preset(-120,-15,'+','c2',8)">IA INT8: −120+(−15)</button>
-            </div>
+          <div class="card-title"><span>Aritmética con Signo y Overflow</span>
+            <div class="pill-row"><button class="btn btn-sm" onclick="m3Preset(84,52,'-','c2',8)">(+84)−(+52) C₂</button><button class="btn btn-sm" onclick="m3Preset(-76,-65,'+','c2',8)">(−76)+(−65) Overflow</button><button class="btn btn-sm" onclick="m3Preset(93,41,'-','c1',8)">(+93)−(+41) C₁</button></div>
           </div>
           <div class="grid-4">
-            <div><label>Operando A (decimal)</label><input type="number" id="m3A" value="84" oninput="calcM3()"></div>
-            <div><label>Operación</label><select id="m3Op" onchange="calcM3()"><option value="+">Suma (A + B)</option><option value="-" selected>Resta (A − B)</option></select></div>
-            <div><label>Operando B (decimal)</label><input type="number" id="m3B" value="52" oninput="calcM3()"></div>
-            <div>
-              <label>Sistema &amp; Ancho (n bits)</label>
-              <div style="display:flex;gap:6px;">
-                <select id="m3Sys" onchange="calcM3()"><option value="c2" selected>Complemento a 2 (C₂)</option><option value="c1">Complemento a 1 (C₁)</option><option value="sm">Signo-Magnitud</option></select>
-                <select id="m3Bits" onchange="calcM3()" style="width:92px;"><option value="4">4 bits</option><option value="8" selected>8 bits</option><option value="12">12 bits</option><option value="16">16 bits</option></select>
-              </div>
-            </div>
+            <div><label>A (decimal)</label><input type="number" id="m3A" value="84" oninput="calcM3()"></div>
+            <div><label>Operación</label><select id="m3Op" onchange="calcM3()"><option value="+">Suma (A+B)</option><option value="-" selected>Resta (A−B)</option></select></div>
+            <div><label>B (decimal)</label><input type="number" id="m3B" value="52" oninput="calcM3()"></div>
+            <div><label>Sistema &amp; Bits</label><div style="display:flex;gap:6px;"><select id="m3Sys" onchange="calcM3()"><option value="c2" selected>C₂</option><option value="c1">C₁</option><option value="sm">Signo-Mag</option></select><select id="m3Bits" onchange="calcM3()" style="width:92px;"><option value="4">4b</option><option value="8" selected>8b</option><option value="12">12b</option><option value="16">16b</option></select></div></div>
           </div>
         </div>
         <div id="m3AluOut"></div>
       </div>
-
       <div id="m3-bits" class="m3-sub hidden">
         <div class="card">
-          <div class="card-title">
-            <span>Inspector de Patrón de Bits (Haz clic en los bits o escribe una cadena)</span>
-            <div class="pill-row">
-              <button class="btn btn-sm" onclick="setM3Pattern('10011011')">1001 1011 (Tarea 2.4)</button>
-              <button class="btn btn-sm" onclick="setM3Pattern('100000000000')">−2048 en 12 bits</button>
-              <button class="btn btn-sm" onclick="setM3Pattern('1011010111001010')">16 bits (Tarea 1)</button>
-            </div>
-          </div>
+          <div class="card-title"><span>Inspector Interactivo de Bits</span><button class="btn btn-sm" onclick="setM3Pattern('10011011')">1001 1011</button></div>
           <div class="grid-2" style="margin-bottom:12px;">
-            <div><label>Patrón binario (4 a 32 bits)</label><input type="text" id="m3PatInput" class="mono" value="10011011" oninput="renderM3Inspector()"></div>
-            <div style="display:flex;align-items:flex-end;gap:8px;">
-              <button class="btn btn-sm" onclick="invertM3Pattern()">Invertir bits (C₁)</button>
-              <button class="btn btn-sm" onclick="c2M3Pattern()">Aplicar C₂</button>
-            </div>
+            <div><input type="text" id="m3PatInput" class="mono" value="10011011" oninput="renderM3Inspector()"></div>
+            <div class="pill-row"><button class="btn btn-sm" onclick="invertM3Pattern()">Invertir (C₁)</button><button class="btn btn-sm" onclick="c2M3Pattern()">Aplicar C₂</button></div>
           </div>
           <div id="m3BitButtons" class="pill-row" style="margin-bottom:14px;"></div>
           <div id="m3InspectOut"></div>
@@ -668,96 +189,39 @@
       </div>
     </section>
 
-    <!-- ==================== MODULO 4 ==================== -->
+    <!-- MÓDULO 4 -->
     <section id="mod4" class="mod-section hidden">
       <div class="subtabs">
-        <button class="subtab-btn active" onclick="switchSubtab('mod4','m4-bcd',this)">1. BCD 8421, Exceso-3 y Aiken 2421</button>
-        <button class="subtab-btn" onclick="switchSubtab('mod4','m4-bcdmath',this)">2. Suma BCD (+6) y Resta Exceso-3</button>
-        <button class="subtab-btn" onclick="switchSubtab('mod4','m4-gray',this)">3. Código Gray y Distancia de Hamming</button>
-        <button class="subtab-btn" onclick="switchSubtab('mod4','m4-ascii',this)">4. ASCII + Bit de Paridad</button>
+        <button class="subtab-btn active" onclick="switchSubtab('mod4','m4-bcd',this)">1. BCD / Exceso-3 / 2421</button>
+        <button class="subtab-btn" onclick="switchSubtab('mod4','m4-bcdmath',this)">2. Suma BCD (+6) y Exceso-3</button>
+        <button class="subtab-btn" onclick="switchSubtab('mod4','m4-gray',this)">3. Código Gray y Hamming</button>
+        <button class="subtab-btn" onclick="switchSubtab('mod4','m4-ascii',this)">4. ASCII + Paridad</button>
       </div>
-
       <div id="m4-bcd" class="m4-sub">
         <div class="grid-2">
-          <div class="card">
-            <div class="card-title"><span>Codificador Decimal → BCD / Exceso-3 / 2421</span><button class="btn btn-sm" onclick="setVal('m4DecIn','947.58');calcM4Codes()">Ej. 947.58</button></div>
-            <label>Número decimal (entero o con punto)</label>
-            <input type="text" id="m4DecIn" class="mono" value="947.58" oninput="calcM4Codes()">
-            <div id="m4CodesOut" style="margin-top:12px;"></div>
-          </div>
-          <div class="card">
-            <div class="card-title"><span>Validador de Trama BCD 8421</span><button class="btn btn-sm" onclick="setVal('m4BcdCheck','1001 1010 0101 1100');checkBcdFrame()">Ej. Tarea 3.4</button></div>
-            <label>Trama binaria en bloques de 4 bits</label>
-            <input type="text" id="m4BcdCheck" class="mono" value="1001 1010 0101 1100" oninput="checkBcdFrame()">
-            <div id="m4BcdCheckOut" style="margin-top:12px;"></div>
-          </div>
+          <div class="card"><div class="card-title"><span>Codificador Decimal</span><button class="btn btn-sm" onclick="setVal('m4DecIn','947.58');calcM4Codes()">947.58</button></div><input type="text" id="m4DecIn" class="mono" value="947.58" oninput="calcM4Codes()"><div id="m4CodesOut" style="margin-top:12px;"></div></div>
+          <div class="card"><div class="card-title"><span>Validador Trama BCD</span><button class="btn btn-sm" onclick="setVal('m4BcdCheck','1001 1010 0101 1100');checkBcdFrame()">Ej. Tarea 3.4</button></div><input type="text" id="m4BcdCheck" class="mono" value="1001 1010 0101 1100" oninput="checkBcdFrame()"><div id="m4BcdCheckOut" style="margin-top:12px;"></div></div>
         </div>
       </div>
-
       <div id="m4-bcdmath" class="m4-sub hidden">
         <div class="card">
-          <div class="card-title">
-            <span>Calculadora de Aritmética Decimal Codificada</span>
-            <div class="pill-row">
-              <button class="btn btn-sm" onclick="m4MathPreset(8,5,'bcd')">8 + 5 (BCD)</button>
-              <button class="btn btn-sm" onclick="m4MathPreset(786,459,'bcd')">786 + 459 (BCD)</button>
-              <button class="btn btn-sm" onclick="m4MathPreset(999,1,'bcd')">999 + 001 (BCD)</button>
-              <button class="btn btn-sm" onclick="m4MathPreset(634,287,'ex3')">634 − 287 (Exceso-3)</button>
-            </div>
-          </div>
-          <div class="grid-3">
-            <div><label>Operando M (entero ≥ 0)</label><input type="number" id="m4MathA" min="0" value="786" oninput="calcM4Math()"></div>
-            <div><label>Operando N (entero ≥ 0)</label><input type="number" id="m4MathB" min="0" value="459" oninput="calcM4Math()"></div>
-            <div><label>Modo de Operación</label><select id="m4MathMode" onchange="calcM4Math()"><option value="bcd" selected>Suma en BCD 8421 (Corrección +6)</option><option value="ex3">Resta M − N en Exceso-3 (C₉ autocomplementario)</option></select></div>
-          </div>
+          <div class="card-title"><span>Aritmética Decimal</span><div class="pill-row"><button class="btn btn-sm" onclick="m4MathPreset(786,459,'bcd')">786+459 BCD</button><button class="btn btn-sm" onclick="m4MathPreset(634,287,'ex3')">634−287 Ex3</button></div></div>
+          <div class="grid-3"><div><label>M</label><input type="number" id="m4MathA" min="0" value="786" oninput="calcM4Math()"></div><div><label>N</label><input type="number" id="m4MathB" min="0" value="459" oninput="calcM4Math()"></div><div><label>Modo</label><select id="m4MathMode" onchange="calcM4Math()"><option value="bcd" selected>Suma BCD (+6)</option><option value="ex3">Resta Exceso-3</option></select></div></div>
           <div id="m4MathOut" style="margin-top:14px;"></div>
         </div>
       </div>
-
       <div id="m4-gray" class="m4-sub hidden">
         <div class="grid-2">
-          <div class="card">
-            <div class="card-title">
-              <span>Conversor Binario ↔ Código Gray Paso a Paso</span>
-              <div class="pill-row">
-                <button class="btn btn-sm" onclick="setVal('m4GrayIn','10110110');setVal('m4GrayDir','b2g');calcM4Gray()">10110110₂ → Gray</button>
-                <button class="btn btn-sm" onclick="setVal('m4GrayIn','11010011');setVal('m4GrayDir','g2b');calcM4Gray()">11010011_Gray → Bin</button>
-              </div>
-            </div>
-            <div class="grid-2">
-              <div><label>Cadena de bits</label><input type="text" id="m4GrayIn" class="mono" value="10110110" oninput="calcM4Gray()"></div>
-              <div><label>Dirección</label><select id="m4GrayDir" onchange="calcM4Gray()"><option value="b2g">Binario Natural → Código Gray</option><option value="g2b">Código Gray → Binario Natural</option></select></div>
-            </div>
-            <div id="m4GrayOut" style="margin-top:12px;"></div>
-          </div>
-          <div class="card">
-            <div class="card-title"><span>Distancia de Hamming entre dos Tramas</span><button class="btn btn-sm" onclick="setVal('m4HamA','10110100');setVal('m4HamB','11100111');calcHamming()">Ej. Tarea 4.4</button></div>
-            <div class="grid-2">
-              <div><label>Palabra A</label><input type="text" id="m4HamA" class="mono" value="10110100" oninput="calcHamming()"></div>
-              <div><label>Palabra B</label><input type="text" id="m4HamB" class="mono" value="11100111" oninput="calcHamming()"></div>
-            </div>
-            <div id="m4HamOut" style="margin-top:12px;"></div>
-          </div>
+          <div class="card"><div class="card-title"><span>Binario ↔ Gray</span></div><div class="grid-2"><input type="text" id="m4GrayIn" class="mono" value="10110110" oninput="calcM4Gray()"><select id="m4GrayDir" onchange="calcM4Gray()"><option value="b2g">Bin → Gray</option><option value="g2b">Gray → Bin</option></select></div><div id="m4GrayOut" style="margin-top:12px;"></div></div>
+          <div class="card"><div class="card-title"><span>Distancia de Hamming</span></div><div class="grid-2"><input type="text" id="m4HamA" class="mono" value="10110100" oninput="calcHamming()"><input type="text" id="m4HamB" class="mono" value="11100111" oninput="calcHamming()"></div><div id="m4HamOut" style="margin-top:12px;"></div></div>
         </div>
       </div>
-
       <div id="m4-ascii" class="m4-sub hidden">
-        <div class="card">
-          <div class="card-title">
-            <span>Codificador ASCII (7 bits) + Bit MSB de Paridad</span>
-            <div class="pill-row">
-              <button class="btn btn-sm" onclick="setVal('m4AsciiIn','IA26');calcAscii()">"IA26" (Tarea 4.3)</button>
-              <button class="btn btn-sm" onclick="setVal('m4AsciiIn','USAC 0964');calcAscii()">"USAC 0964"</button>
-            </div>
-          </div>
-          <label>Texto de entrada (cualquier cadena ASCII imprimible)</label>
-          <input type="text" id="m4AsciiIn" class="mono" value="IA26" oninput="calcAscii()">
-          <div id="m4AsciiOut" style="margin-top:14px;"></div>
-        </div>
+        <div class="card"><div class="card-title"><span>ASCII + Paridad</span></div><input type="text" id="m4AsciiIn" class="mono" value="IA26" oninput="calcAscii()"><div id="m4AsciiOut" style="margin-top:14px;"></div></div>
       </div>
     </section>
 
-    <!-- ==================== MODULO 5: TABLAS DE VERDAD Y BOOLE ==================== -->
+    <!-- MÓDULO 5 -->
     <section id="mod5" class="mod-section hidden">
       <div class="card">
         <div class="card-title">
@@ -765,1753 +229,475 @@
           <div class="pill-row">
             <button class="btn btn-sm" onclick="m5Preset('(A ^ B) * (C + D\') + A\' * C * D')">Tarea 3 (1.1)</button>
             <button class="btn btn-sm" onclick="m5Preset('((X\' + Y) ^ (Y * Z\'))\'')">Tarea 3 (1.5)</button>
-            <button class="btn btn-sm" onclick="m5Preset('A\'BC + AB\'C + ABC\' + ABC')">Mayoría (Clase)</button>
+            <button class="btn btn-sm" onclick="m5Preset('A\'BC + AB\'C + ABC\' + ABC')">Mayoría</button>
             <button class="btn btn-sm" onclick="m5Preset('[(A\' + B*C)\' * (D + E\'*F)\' + (A*D\')\' ]\'')">De Morgan 3.3</button>
-            <button class="btn btn-sm" onclick="m5Preset('A\'B + BC\' + AC')">Tarea 4 (1.1)</button>
           </div>
         </div>
-
-        <div style="margin-bottom:8px;">
-          <label>Ingresa cualquier operación booleana F (soporta variables como A,B,C,D o S3,S2,S1,S0; operadores ', !, ~, ·, *, +, ⊕, ^, ⊙, →)</label>
-          <input type="text" id="m5ExprF" class="mono" value="(A ^ B) * (C + D') + A' * C * D" oninput="calcM5()">
-        </div>
-
+        <div style="margin-bottom:8px;"><label>Operación Booleana F</label><input type="text" id="m5ExprF" class="mono" value="(A ^ B) * (C + D') + A' * C * D" oninput="calcM5()"></div>
         <div class="pill-row" style="margin-bottom:12px;">
-          <span style="font-size:12px;color:var(--muted)">Insertar símbolo:</span>
-          <button class="btn btn-sm mono" onclick="insertSym('m5ExprF','\'')">' (NOT)</button>
-          <button class="btn btn-sm mono" onclick="insertSym('m5ExprF',' · ')">· (AND)</button>
-          <button class="btn btn-sm mono" onclick="insertSym('m5ExprF',' + ')">+ (OR)</button>
-          <button class="btn btn-sm mono" onclick="insertSym('m5ExprF',' ⊕ ')">⊕ (XOR)</button>
-          <button class="btn btn-sm mono" onclick="insertSym('m5ExprF',' ⊙ ')">⊙ (XNOR)</button>
-          <button class="btn btn-sm mono" onclick="insertSym('m5ExprF',' -> ')">→ (Implica)</button>
-          <button class="btn btn-sm mono" onclick="insertSym('m5ExprF','()')">( )</button>
-          <button class="btn btn-sm btn-primary" onclick="sendToKmap()">Resolver en Mapa K (M7) →</button>
-          <button class="btn btn-sm" onclick="sendToCircuit()">Dibujar Circuito (M6) →</button>
+          <button class="btn btn-sm mono" onclick="insertSym('m5ExprF','\'')">'</button>
+          <button class="btn btn-sm mono" onclick="insertSym('m5ExprF',' · ')">·</button>
+          <button class="btn btn-sm mono" onclick="insertSym('m5ExprF',' + ')">+</button>
+          <button class="btn btn-sm mono" onclick="insertSym('m5ExprF',' ⊕ ')">⊕</button>
+          <button class="btn btn-sm mono" onclick="insertSym('m5ExprF',' -> ')">→</button>
+          <button class="btn btn-sm btn-primary" onclick="sendToKmap()">Mapa K (M7) →</button>
+          <button class="btn btn-sm" onclick="sendToCircuit()">Circuito (M6) →</button>
         </div>
-
         <div class="grid-2">
-          <div>
-            <label>Comparar equivalencia con segunda expresión G (opcional)</label>
-            <input type="text" id="m5ExprG" class="mono" placeholder="Ej: AB + BC + AC  (o A -> C)" oninput="calcM5()">
-          </div>
-          <div style="display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap;">
-            <button class="btn btn-sm" onclick="setVal('m5ExprF','(A -> B) * (B -> C)');setVal('m5ExprG','A -> C');calcM5()">Probar Tarea 1.3</button>
-            <button class="btn btn-sm" onclick="setVal('m5ExprF','(A + B)(B + C)(C + A)');setVal('m5ExprG','AB + BC + CA');calcM5()">Auto-dual 3.5</button>
-            <label style="display:inline-flex;align-items:center;gap:6px;margin:0;cursor:pointer;color:var(--fg);">
-              <input type="checkbox" id="m5ShowSteps" checked onchange="calcM5()" style="width:auto;"> Mostrar columnas intermedias
-            </label>
-          </div>
+          <div><label>Comparar con G (opcional)</label><input type="text" id="m5ExprG" class="mono" placeholder="Ej: AB + BC + AC" oninput="calcM5()"></div>
+          <div style="display:flex;align-items:flex-end;gap:8px;"><label style="display:inline-flex;align-items:center;gap:6px;margin:0;cursor:pointer;color:var(--fg);"><input type="checkbox" id="m5ShowSteps" checked onchange="calcM5()" style="width:auto;"> Mostrar columnas intermedias</label></div>
         </div>
       </div>
-
       <div id="m5Error" class="alert alert-danger hidden"></div>
       <div id="m5EquivAlert" class="hidden"></div>
-
-      <!-- TABLA DE VERDAD PROTAGONISTA -->
-      <div class="card">
-        <div class="card-title">
-          <span>Tabla de Verdad Completa (Evaluación por Sub-operaciones + Minitérminos / Maxitérminos)</span>
-          <span id="m5TableStats" class="tag tag-green"></span>
-        </div>
-        <div id="m5TruthOut"></div>
-      </div>
-
+      <div class="card"><div class="card-title"><span>Tabla de Verdad Completa</span><span id="m5TableStats" class="tag tag-green"></span></div><div id="m5TruthOut"></div></div>
       <div class="grid-2">
-        <div class="card">
-          <div class="card-title"><span>Formas Canónicas (SOP / POS) y Forma Mínima</span></div>
-          <div id="m5SimpOut"></div>
-        </div>
-        <div class="card">
-          <div class="card-title"><span>Dual (Fᴰ), Complemento (F') y Leyes de De Morgan Paso a Paso</span></div>
-          <div id="m5AlgebraOut"></div>
-        </div>
+        <div class="card"><div class="card-title"><span>Formas Canónicas y Mínimas</span></div><div id="m5SimpOut"></div></div>
+        <div class="card"><div class="card-title"><span>Dual, Complemento y De Morgan</span></div><div id="m5AlgebraOut"></div></div>
       </div>
     </section>
 
-    <!-- ==================== MODULO 6: COMPUERTAS Y CIRCUITOS ==================== -->
+    <!-- MÓDULO 6 -->
     <section id="mod6" class="mod-section hidden">
       <div class="subtabs">
-        <button class="subtab-btn active" onclick="switchSubtab('mod6','m6-synth',this)">1. Sintetizador de Circuitos SVG (Estándar / Solo NAND / Solo NOR)</button>
-        <button class="subtab-btn" onclick="switchSubtab('mod6','m6-gates',this)">2. Banco de las 7 Compuertas y Universalidad</button>
-        <button class="subtab-btn" onclick="switchSubtab('mod6','m6-laws',this)">3. Postulados de Boole y Trampas de Examen</button>
+        <button class="subtab-btn active" onclick="switchSubtab('mod6','m6-synth',this)">1. Sintetizador SVG</button>
+        <button class="subtab-btn" onclick="switchSubtab('mod6','m6-gates',this)">2. Banco de 7 Compuertas</button>
+        <button class="subtab-btn" onclick="switchSubtab('mod6','m6-laws',this)">3. Postulados de Boole</button>
       </div>
-
       <div id="m6-synth" class="m6-sub">
         <div class="card">
-          <div class="card-title">
-            <span>Circuito Lógico Interactivo en Vivo</span>
-            <div class="pill-row">
-              <button class="btn btn-sm" onclick="m6Load('A ^ B','nand')">XOR en 4 NANDs (2.1)</button>
-              <button class="btn btn-sm" onclick="m6Load('(A ^ B)\'','nor')">XNOR en 4 NORs (2.2)</button>
-              <button class="btn btn-sm" onclick="m6Load('(A+B)(C\'+D) + A\'B\'','nand')">Tarea 2.3 (NAND)</button>
-              <button class="btn btn-sm" onclick="m6Load('AB + BC + AC','nand')">Mayoría NAND-NAND</button>
-              <button class="btn btn-sm" onclick="m6Load('(A ^ B ^ C)\'','nand')">Paridad Par 3 bits (2.5)</button>
-            </div>
-          </div>
+          <div class="card-title"><span>Circuito Lógico Interactivo</span><div class="pill-row"><button class="btn btn-sm" onclick="m6Load('A ^ B','nand')">XOR 4 NANDs</button><button class="btn btn-sm" onclick="m6Load('(A ^ B)\'','nor')">XNOR 4 NORs</button><button class="btn btn-sm" onclick="m6Load('AB + BC + AC','nand')">Mayoría NAND</button></div></div>
           <div class="grid-3">
-            <div style="grid-column: span 2;">
-              <label>Expresión a sintetizar</label>
-              <input type="text" id="m6Expr" class="mono" value="A ^ B" oninput="buildCircuit()">
-            </div>
-            <div>
-              <label>Tecnología de Síntesis</label>
-              <select id="m6Tech" onchange="buildCircuit()">
-                <option value="std">Compuertas Estándar (AND, OR, NOT, XOR)</option>
-                <option value="nand" selected>100% Compuertas NAND (2 entradas)</option>
-                <option value="nor">100% Compuertas NOR (2 entradas)</option>
-              </select>
-            </div>
+            <div style="grid-column: span 2;"><input type="text" id="m6Expr" class="mono" value="A ^ B" oninput="buildCircuit()"></div>
+            <div><select id="m6Tech" onchange="buildCircuit()"><option value="std">Estándar</option><option value="nand" selected>100% NAND</option><option value="nor">100% NOR</option></select></div>
           </div>
-          <div style="margin-top:12px;">
-            <label>Interruptores de Entrada (clic para alternar 0 / 1)</label>
-            <div id="m6InputsBar" class="pill-row"></div>
-          </div>
+          <div style="margin-top:12px;"><div id="m6InputsBar" class="pill-row"></div></div>
         </div>
-
         <div id="m6Error" class="alert alert-danger hidden"></div>
-
-        <div class="card">
-          <div class="card-title">
-            <span>Diagrama Esquemático Interactivo</span>
-            <span id="m6Stats" class="tag tag-blue"></span>
-          </div>
-          <div id="m6SvgWrap" style="overflow-x:auto;padding:8px 0;"></div>
-        </div>
+        <div class="card"><div class="card-title"><span>Diagrama SVG</span><span id="m6Stats" class="tag tag-blue"></span></div><div id="m6SvgWrap" style="overflow-x:auto;"></div></div>
       </div>
-
       <div id="m6-gates" class="m6-sub hidden">
-        <div class="card">
-          <div class="card-title">
-            <span>Explorador de las 7 Compuertas Lógicas Estándar</span>
-            <div class="pill-row">
-              <button class="btn btn-sm" onclick="selectGate('AND')">AND</button>
-              <button class="btn btn-sm" onclick="selectGate('OR')">OR</button>
-              <button class="btn btn-sm" onclick="selectGate('NOT')">NOT</button>
-              <button class="btn btn-sm" onclick="selectGate('NAND')">NAND</button>
-              <button class="btn btn-sm" onclick="selectGate('NOR')">NOR</button>
-              <button class="btn btn-sm" onclick="selectGate('XOR')">XOR</button>
-              <button class="btn btn-sm" onclick="selectGate('XNOR')">XNOR</button>
-            </div>
-          </div>
-          <div id="m6GateDemo"></div>
-        </div>
-
-        <div class="card">
-          <div class="card-title"><span>Alerta de Diseño: Demostración Interactiva de No-Asociatividad de NAND / NOR</span></div>
-          <p style="font-size:13px;color:var(--muted);margin-top:0;">En clase se advierte que <code>((A + B)' + C)' ≠ (A + B + C)'</code>.</p>
-          <div id="m6AssocDemo"></div>
-        </div>
+        <div class="card"><div class="card-title"><span>7 Compuertas</span><div class="pill-row"><button class="btn btn-sm" onclick="selectGate('AND')">AND</button><button class="btn btn-sm" onclick="selectGate('OR')">OR</button><button class="btn btn-sm" onclick="selectGate('NOT')">NOT</button><button class="btn btn-sm" onclick="selectGate('NAND')">NAND</button><button class="btn btn-sm" onclick="selectGate('NOR')">NOR</button><button class="btn btn-sm" onclick="selectGate('XOR')">XOR</button><button class="btn btn-sm" onclick="selectGate('XNOR')">XNOR</button></div></div><div id="m6GateDemo"></div></div>
+        <div class="card"><div class="card-title"><span>No-Asociatividad NAND/NOR</span></div><div id="m6AssocDemo"></div></div>
       </div>
-
       <div id="m6-laws" class="m6-sub hidden">
-        <div class="card">
-          <div class="card-title"><span>Postulados y Teoremas del Álgebra de Boole + Dualidad</span></div>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Ley / Teorema</th><th>Forma Suma (OR)</th><th>Forma Producto (AND)</th><th>Efecto en Hardware</th></tr></thead>
-              <tbody>
-                <tr><td>Identidad</td><td class="mono">A + 0 = A</td><td class="mono">A · 1 = A</td><td>Elimina constantes neutras en entradas.</td></tr>
-                <tr><td>Dominación (Nulo)</td><td class="mono">A + 1 = 1</td><td class="mono">A · 0 = 0</td><td>Fija salida constante (VCC o GND).</td></tr>
-                <tr><td>Idempotencia</td><td class="mono">A + A = A</td><td class="mono">A · A = A</td><td>Suprime conexiones redundantes.</td></tr>
-                <tr><td>Complemento</td><td class="mono">A + A' = 1</td><td class="mono">A · A' = 0</td><td>Cancela variables opuestas.</td></tr>
-                <tr><td>Involución</td><td class="mono">(A')' = A</td><td class="mono">—</td><td>Elimina doble inversión en serie.</td></tr>
-                <tr><td>Conmutativa</td><td class="mono">A + B = B + A</td><td class="mono">A · B = B · A</td><td>Permite reordenar pines de entrada.</td></tr>
-                <tr><td>Asociativa</td><td class="mono">(A + B) + C = A + (B + C)</td><td class="mono">(A · B) · C = A · (B · C)</td><td>Reagrupa árboles de compuertas.</td></tr>
-                <tr><td>Distributiva</td><td class="mono">A + (B · C) = (A + B)(A + C)</td><td class="mono">A · (B + C) = A·B + A·C</td><td>Factoriza literales comunes.</td></tr>
-                <tr><td>Absorción</td><td class="mono">A + A·B = A</td><td class="mono">A · (A + B) = A</td><td>Elimina términos redundantes completos.</td></tr>
-                <tr><td>Absorción Gen.</td><td class="mono">A + A'·B = A + B</td><td class="mono">A · (A' + B) = A·B</td><td>Reduce literales complementados.</td></tr>
-                <tr><td>Consenso</td><td class="mono">AB + A'C + BC = AB + A'C</td><td class="mono">(A+B)(A'+C)(B+C) = (A+B)(A'+C)</td><td>Elimina glitches / riesgos estáticos.</td></tr>
-                <tr><td>De Morgan</td><td class="mono">(A + B)' = A' · B'</td><td class="mono">(A · B)' = A' + B'</td><td>Rompe barra y cambia + ↔ ·</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
+        <div class="card"><div class="table-wrap"><table><thead><tr><th>Ley</th><th>Suma (OR)</th><th>Producto (AND)</th></tr></thead><tbody>
+          <tr><td>Identidad</td><td class="mono">A + 0 = A</td><td class="mono">A · 1 = A</td></tr>
+          <tr><td>Absorción</td><td class="mono">A + A·B = A</td><td class="mono">A · (A + B) = A</td></tr>
+          <tr><td>Consenso</td><td class="mono">AB + A'C + BC = AB + A'C</td><td class="mono">(A+B)(A'+C)(B+C)=(A+B)(A'+C)</td></tr>
+          <tr><td>De Morgan</td><td class="mono">(A + B)' = A' · B'</td><td class="mono">(A · B)' = A' + B'</td></tr>
+        </tbody></table></div></div>
       </div>
     </section>
 
-    <!-- ==================== MODULO 7: KARNAUGH Y QUINE-MCCLUSKEY (DÍA 4) ==================== -->
+    <!-- MÓDULO 7: KARNAUGH Y QUINE-MCCLUSKEY -->
     <section id="mod7" class="mod-section hidden">
       <div class="subtabs">
-        <button class="subtab-btn active" onclick="switchSubtab('mod7','m7-kmap',this)">1. Mapa de Karnaugh Visual (2–5 Variables, Lazos y Don't Care)</button>
-        <button class="subtab-btn" onclick="switchSubtab('mod7','m7-qm',this)">2. Método Tabular Completo de Quine-McCluskey</button>
-        <button class="subtab-btn" onclick="switchSubtab('mod7','m7-guide',this)">3. Guía Rápida: SOP vs POS y Reglas de Agrupación</button>
+        <button class="subtab-btn active" onclick="switchSubtab('mod7','m7-kmap',this)">1. Mapa de Karnaugh Visual (2–5 Vars)</button>
+        <button class="subtab-btn" onclick="switchSubtab('mod7','m7-qm',this)">2. Método Tabular Quine-McCluskey</button>
       </div>
-
-      <!-- Entrada compartida de Módulo 7 -->
       <div class="card">
         <div class="card-title">
-          <span>Configurar Problema (Minitérminos Σm, Maxitérminos ΠM, Expresión o Clic en Celdas)</span>
+          <span>Configurar Problema</span>
           <div class="pill-row">
-            <span style="font-size:12px;color:var(--muted)">Ejemplos Día 4:</span>
             <button class="btn btn-sm" onclick="m7PresetSop(4,'0,1,2,5,8,9,10','')">Clase 4 var (4 esquinas)</button>
             <button class="btn btn-sm" onclick="m7PresetSop(4,'1,3,7,11,15','0,2,5')">Don't Care (Clase)</button>
-            <button class="btn btn-sm" onclick="m7PresetSop(4,'0,1,3,7,8,12,14,15','')">Cíclica (Tarea 2.4)</button>
             <button class="btn btn-sm" onclick="m7PresetSop(5,'0,2,4,6,9,11,13,15,17,21,25,27,29,31','')">5 Vars (Tarea 3.4)</button>
-            <button class="btn btn-sm" onclick="m7PresetSop(4,'0,1,2,5,6,7,8,9,10,14','')">Q-M (Tarea 4.1)</button>
             <button class="btn btn-sm" onclick="m7PresetExpr('A\'B + AC')">Hazard (Tarea 4.3)</button>
           </div>
         </div>
-
         <div class="grid-4" style="margin-bottom:10px;">
-          <div>
-            <label>Número de Variables</label>
-            <select id="m7VarsCount" onchange="m7RebuildDefaults()">
-              <option value="2">2 variables (A, B)</option>
-              <option value="3">3 variables (A, B, C)</option>
-              <option value="4" selected>4 variables (A, B, C, D)</option>
-              <option value="5">5 variables (A, B, C, D, E)</option>
-            </select>
-          </div>
-          <div>
-            <label>Nombres de Variables (separados por coma)</label>
-            <input type="text" id="m7VarNames" class="mono" value="A,B,C,D" oninput="m7ApplyInput()">
-          </div>
-          <div>
-            <label>Tipo de Entrada</label>
-            <select id="m7InputType" onchange="m7ToggleInputType()">
-              <option value="sop" selected>Minitérminos Σm + Don't Care d</option>
-              <option value="pos">Maxitérminos ΠM + Don't Care d</option>
-              <option value="expr">Expresión Booleana</option>
-            </select>
-          </div>
-          <div>
-            <label>Objetivo de Agrupación</label>
-            <select id="m7Goal" onchange="m7Solve()">
-              <option value="sop" selected>SOP Mínima (Agrupar 1s)</option>
-              <option value="pos">POS Mínima (Agrupar 0s)</option>
-            </select>
-          </div>
+          <div><label>Variables</label><select id="m7VarsCount" onchange="m7RebuildDefaults()"><option value="2">2 vars</option><option value="3">3 vars</option><option value="4" selected>4 vars</option><option value="5">5 vars</option></select></div>
+          <div><label>Nombres</label><input type="text" id="m7VarNames" class="mono" value="A,B,C,D" oninput="m7ApplyInput()"></div>
+          <div><label>Entrada</label><select id="m7InputType" onchange="m7ToggleInputType()"><option value="sop" selected>Σm + d</option><option value="pos">ΠM + d</option><option value="expr">Expresión</option></select></div>
+          <div><label>Agrupación</label><select id="m7Goal" onchange="m7Solve()"><option value="sop" selected>SOP (Unos)</option><option value="pos">POS (Ceros)</option></select></div>
         </div>
-
         <div id="m7RowMinterms" class="grid-2">
-          <div>
-            <label id="m7MainListLabel">Minitérminos Σm (índices separados por coma)</label>
-            <input type="text" id="m7MainList" class="mono" value="0,1,2,5,8,9,10" oninput="m7ApplyInput()">
-          </div>
-          <div>
-            <label>Condiciones Don't Care d(...) (opcional, se marcan como X)</label>
-            <input type="text" id="m7DcList" class="mono" value="" placeholder="Ej: 0,2,5" oninput="m7ApplyInput()">
-          </div>
+          <div><label id="m7MainListLabel">Minitérminos Σm</label><input type="text" id="m7MainList" class="mono" value="0,1,2,5,8,9,10" oninput="m7ApplyInput()"></div>
+          <div><label>Don't Care d(...)</label><input type="text" id="m7DcList" class="mono" value="" oninput="m7ApplyInput()"></div>
         </div>
-
-        <div id="m7RowExpr" class="hidden">
-          <label>Expresión Booleana (se convierte automáticamente al Mapa K)</label>
-          <input type="text" id="m7ExprIn" class="mono" value="A'B + AC" oninput="m7ApplyInput()">
-        </div>
+        <div id="m7RowExpr" class="hidden"><label>Expresión Booleana</label><input type="text" id="m7ExprIn" class="mono" value="A'B + AC" oninput="m7ApplyInput()"></div>
       </div>
-
       <div id="m7Error" class="alert alert-danger hidden"></div>
-
-      <!-- SUBTAB 1: MAPA K VISUAL -->
       <div id="m7-kmap" class="m7-sub">
         <div class="grid-2">
-          <div class="card">
-            <div class="card-title">
-              <span>Mapa de Karnaugh Interactivo (ejes en Código Gray)</span>
-              <div class="pill-row">
-                <button class="btn btn-sm" onclick="m7ClearAll(0)">Limpiar a 0</button>
-                <button class="btn btn-sm" onclick="m7ClearAll(1)">Llenar con 1</button>
-              </div>
-            </div>
-            <p style="font-size:12px;color:var(--muted);margin-top:0;">Haz clic en cualquier celda para ciclar <code>0 → 1 → X (Don't Care)</code>. Pasa el mouse o haz clic en un grupo de la derecha para aislarlo.</p>
-            <div id="m7KmapBoard" style="overflow-x:auto;"></div>
-          </div>
-
-          <div class="card">
-            <div class="card-title">
-              <span>Solución Mínima y Explicación de Cada Lazo</span>
-              <span id="m7GoalBadge" class="tag tag-green"></span>
-            </div>
-            <div id="m7SolutionOut"></div>
-          </div>
+          <div class="card"><div class="card-title"><span>Mapa K (clic 0 → 1 → X)</span><div class="pill-row"><button class="btn btn-sm" onclick="m7ClearAll(0)">Todo 0</button><button class="btn btn-sm" onclick="m7ClearAll(1)">Todo 1</button></div></div><div id="m7KmapBoard" style="overflow-x:auto;"></div></div>
+          <div class="card"><div class="card-title"><span>Solución y Lazos</span><span id="m7GoalBadge" class="tag tag-green"></span></div><div id="m7SolutionOut"></div></div>
         </div>
-
         <div id="m7ExtraAnalysis" class="card"></div>
       </div>
+      <div id="m7-qm" class="m7-sub hidden"><div class="card"><div id="m7QmOut"></div></div></div>
+    </section>
 
-      <!-- SUBTAB 2: QUINE-MCCLUSKEY TABULAR -->
-      <div id="m7-qm" class="m7-sub hidden">
+    <!-- ==================== MÓDULO 8: MSI ARITMÉTICOS, CLA, ALU Y MUX (DÍAS 5-6) ==================== -->
+    <section id="mod8" class="mod-section hidden">
+      <div class="subtabs">
+        <button class="subtab-btn active" onclick="switchSubtab('mod8','m8-adders',this)">1. Sumadores (HA/FA), Sumador-Restador C₂ y CLA</button>
+        <button class="subtab-btn" onclick="switchSubtab('mod8','m8-mux',this)">2. MUX, Síntesis sin Compuertas, DEMUX y Slice ALU</button>
+      </div>
+
+      <div id="m8-adders" class="m8-sub">
         <div class="card">
-          <div class="card-title"><span>Método Tabular Completo de Quine-McCluskey (Paso 1, Paso 2 y Tabla de Cobertura)</span></div>
-          <div id="m7QmOut"></div>
+          <div class="card-title"><span>Medio Sumador (HA) y Sumador Completo (FA = 2 HA + OR)</span></div>
+          <div id="m8HaFaOut"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>Sumador-Restador Paralelo de 4 Bits (74LS283 + XOR con Modo M)</span>
+            <div class="pill-row">
+              <button class="btn btn-sm" onclick="m8AddSubPreset(5,2,1)">(+5)−(+2) Clase</button>
+              <button class="btn btn-sm" onclick="m8AddSubPreset(-6,5,1)">(−6)−(+5) Tarea 6 #1</button>
+              <button class="btn btn-sm" onclick="m8AddSubPreset(6,3,0)">(+6)+(+3) Overflow</button>
+            </div>
+          </div>
+          <div class="grid-3" style="margin-bottom:12px;">
+            <div><label>Operando A (−8 a +7)</label><input type="number" id="m8AsA" min="-8" max="7" value="5" oninput="calcM8AddSub()"></div>
+            <div><label>Operando B (−8 a +7)</label><input type="number" id="m8AsB" min="-8" max="7" value="2" oninput="calcM8AddSub()"></div>
+            <div><label>Señal de Modo M</label><select id="m8AsM" onchange="calcM8AddSub()"><option value="0">M = 0 (SUMA: A + B)</option><option value="1" selected>M = 1 (RESTA: A + B' + 1)</option></select></div>
+          </div>
+          <div id="m8AsOut"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>Carry Look-Ahead (CLA: G_i = A_i·B_i, P_i = A_i⊕B_i) vs. Ripple-Carry</span></div>
+          <div class="grid-4" style="margin-bottom:12px;">
+            <div><label>Ancho (bits)</label><select id="m8ClaBits" onchange="calcM8Cla()"><option value="4">4 bits</option><option value="16" selected>16 bits (Tarea 6)</option><option value="32">32 bits</option><option value="64">64 bits</option></select></div>
+            <div><label>t_pd compuerta (ns)</label><input type="number" id="m8ClaTpd" value="2" step="0.5" oninput="calcM8Cla()"></div>
+            <div><label>A (4 bits)</label><input type="text" id="m8ClaA" class="mono" value="0101" oninput="calcM8Cla()"></div>
+            <div><label>B (4 bits) y C₀</label><div style="display:flex;gap:6px;"><input type="text" id="m8ClaB" class="mono" value="0011" oninput="calcM8Cla()"><select id="m8ClaC0" onchange="calcM8Cla()" style="width:72px;"><option value="0">0</option><option value="1">1</option></select></div></div>
+          </div>
+          <div id="m8ClaOut"></div>
         </div>
       </div>
 
-      <!-- SUBTAB 3: GUÍA RÁPIDA SOP / POS / KARNAUGH -->
-      <div id="m7-guide" class="m7-sub hidden">
+      <div id="m8-mux" class="m8-sub hidden">
         <div class="grid-2">
           <div class="card">
-            <div class="card-title"><span>SOP vs. POS en Tablas de Verdad</span></div>
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th>Característica</th><th>SOP (Suma de Productos)</th><th>POS (Producto de Sumas)</th></tr></thead>
-                <tbody>
-                  <tr><td>Filas / Celdas usadas</td><td>Salida = <strong>1</strong> (Minitérminos m<sub>i</sub>)</td><td>Salida = <strong>0</strong> (Maxitérminos M<sub>i</sub>)</td></tr>
-                  <tr><td>Operación interna</td><td>Multiplicación (AND)</td><td>Suma (OR)</td></tr>
-                  <tr><td>Operación que une</td><td>Suma (OR)</td><td>Multiplicación (AND)</td></tr>
-                  <tr><td>Variable en 0</td><td class="mono">Negada (A')</td><td class="mono">Normal (A)</td></tr>
-                  <tr><td>Variable en 1</td><td class="mono">Normal (A)</td><td class="mono">Negada (A')</td></tr>
-                </tbody>
-              </table>
+            <div class="card-title"><span>Multiplexor Interactivo (4:1 / 8:1)</span></div>
+            <div class="grid-4" style="margin-bottom:10px;">
+              <div><label>Tamaño</label><select id="m8MuxSize" onchange="renderM8Mux()"><option value="4" selected>MUX 4:1</option><option value="8">MUX 8:1</option></select></div>
+              <div><label>Enable E</label><select id="m8MuxEn" onchange="renderM8Mux()"><option value="1" selected>E = 1</option><option value="0">E = 0</option></select></div>
+              <div id="m8MuxS2Wrap" class="hidden"><label>S₂</label><select id="m8MuxS2" onchange="renderM8Mux()"><option value="0">0</option><option value="1">1</option></select></div>
+              <div><label>S₁ / S₀</label><div style="display:flex;gap:4px;"><select id="m8MuxS1" onchange="renderM8Mux()"><option value="0">0</option><option value="1">1</option></select><select id="m8MuxS0" onchange="renderM8Mux()"><option value="0">0</option><option value="1">1</option></select></div></div>
             </div>
-            <div class="alert alert-info" style="margin-top:12px;">
-              <strong>¿Cuál conviene?</strong> Elige la forma que tenga menos filas o forme grupos más grandes (por ejemplo, si una tabla tiene seis 1s y solo dos 0s, POS suele ser más corta).
+            <label>Entradas I_k (clic para alternar 0/1)</label>
+            <div id="m8MuxInsBar" class="pill-row" style="margin-bottom:12px;"></div>
+            <div id="m8MuxOut"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><span>Demultiplexor (DEMUX 1:4) &amp; Slice ALU 4 bits</span></div>
+            <div class="grid-3" style="margin-bottom:10px;">
+              <div><label>D_in</label><select id="m8DemuxDin" onchange="calcM8Demux()"><option value="1" selected>1</option><option value="0">0</option><option value="D">D</option></select></div>
+              <div><label>S₁</label><select id="m8DemuxS1" onchange="calcM8Demux()"><option value="0">0</option><option value="1">1</option></select></div>
+              <div><label>S₀</label><select id="m8DemuxS0" onchange="calcM8Demux()"><option value="0">0</option><option value="1">1</option></select></div>
             </div>
+            <div id="m8DemuxOut" style="margin-bottom:14px;"></div>
+            <hr style="border:none;border-top:1px solid var(--border);margin:12px 0;">
+            <div class="grid-3" style="margin-bottom:10px;">
+              <div><label>ALU A (4b)</label><input type="text" id="m8AluA" class="mono" value="0110" oninput="calcM8Alu()"></div>
+              <div><label>ALU B (4b)</label><input type="text" id="m8AluB" class="mono" value="0011" oninput="calcM8Alu()"></div>
+              <div><label>Selector S₁S₀</label><select id="m8AluSel" onchange="calcM8Alu()"><option value="00">00: Suma A+B</option><option value="01">01: Resta A−B</option><option value="10">10: AND (A·B)</option><option value="11">11: XOR (A⊕B)</option></select></div>
+            </div>
+            <div id="m8AluOut"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>Síntesis de Funciones con MUX (Sin Compuertas Extra — Regla de Oro Día 6)</span>
+            <div class="pill-row">
+              <button class="btn btn-sm" onclick="setVal('m8MuxSynthN',3);setVal('m8MuxSynthType','sop');setVal('m8MuxSynthList','1,2,6,7');calcM8MuxSynth()">Clase: Σm(1,2,6,7)</button>
+              <button class="btn btn-sm" onclick="setVal('m8MuxSynthN',4);setVal('m8MuxSynthType','pos');setVal('m8MuxSynthList','0,2,5,7,10,12,14');calcM8MuxSynth()">Tarea 6 #3: ΠM(0,2,5,7,10,12,14)</button>
+            </div>
+          </div>
+          <div class="grid-3" style="margin-bottom:12px;">
+            <div><label>Variables</label><select id="m8MuxSynthN" onchange="calcM8MuxSynth()"><option value="3" selected>3 vars (MUX 4:1)</option><option value="4">4 vars (MUX 8:1)</option></select></div>
+            <div><label>Tipo</label><select id="m8MuxSynthType" onchange="calcM8MuxSynth()"><option value="sop" selected>Minitérminos Σm</option><option value="pos">Maxitérminos ΠM</option></select></div>
+            <div><label>Índices</label><input type="text" id="m8MuxSynthList" class="mono" value="1,2,6,7" oninput="calcM8MuxSynth()"></div>
+          </div>
+          <div id="m8MuxSynthOut"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MÓDULO 9: DECODIFICADORES, 7-SEG, PRIORIDAD, COMPARADORES (DÍA 7) ==================== -->
+    <section id="mod9" class="mod-section hidden">
+      <div class="subtabs">
+        <button class="subtab-btn active" onclick="switchSubtab('mod9','m9-dec',this)">1. Decodificador 3:8 (74LS138) y Display 7 Segmentos (74LS47/48)</button>
+        <button class="subtab-btn" onclick="switchSubtab('mod9','m9-comp',this)">2. Codificador con Prioridad y Comparador 74LS85 (8 bits)</button>
+      </div>
+
+      <div id="m9-dec" class="m9-sub">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title"><span>Decodificador 3:8 (Tipo 74LS138)</span></div>
+            <div class="grid-4" style="margin-bottom:12px;">
+              <div><label>Enable</label><select id="m9DecEn" onchange="calcM9Decoder()"><option value="1" selected>1 (Activo)</option><option value="0">0 (Apagado)</option></select></div>
+              <div><label>Polaridad</label><select id="m9DecPol" onchange="calcM9Decoder()"><option value="low" selected>Activo Bajo (74138)</option><option value="high">Activo Alto</option></select></div>
+              <div><label>A₂ A₁</label><div style="display:flex;gap:4px;"><select id="m9DecA2" onchange="calcM9Decoder()"><option value="0">0</option><option value="1">1</option></select><select id="m9DecA1" onchange="calcM9Decoder()"><option value="0">0</option><option value="1">1</option></select></div></div>
+              <div><label>A₀ (LSB)</label><select id="m9DecA0" onchange="calcM9Decoder()"><option value="0">0</option><option value="1">1</option></select></div>
+            </div>
+            <div id="m9DecOut"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>Display BCD a 7 Segmentos (74LS47 / 74LS48)</span>
+              <div class="pill-row">
+                <button class="btn btn-sm" onclick="setM9SegDigit(0)">0</button><button class="btn btn-sm" onclick="setM9SegDigit(1)">1</button><button class="btn btn-sm" onclick="setM9SegDigit(2)">2</button><button class="btn btn-sm" onclick="setM9SegDigit(3)">3</button><button class="btn btn-sm" onclick="setM9SegDigit(4)">4</button>
+                <button class="btn btn-sm" onclick="setM9SegDigit(5)">5</button><button class="btn btn-sm" onclick="setM9SegDigit(6)">6</button><button class="btn btn-sm" onclick="setM9SegDigit(7)">7</button><button class="btn btn-sm" onclick="setM9SegDigit(8)">8</button><button class="btn btn-sm" onclick="setM9SegDigit(9)">9</button>
+              </div>
+            </div>
+            <div class="grid-4" style="margin-bottom:12px;">
+              <div><label>Chip</label><select id="m9SegChip" onchange="renderM9Seg()"><option value="47" selected>74LS47 (Ánodo)</option><option value="48">74LS48 (Cátodo)</option></select></div>
+              <div><label>BCD (D C B A)</label><div style="display:flex;gap:3px;"><select id="m9SegD" onchange="renderM9Seg()"><option>0</option><option>1</option></select><select id="m9SegC" onchange="renderM9Seg()"><option>0</option><option>1</option></select><select id="m9SegB" onchange="renderM9Seg()"><option>0</option><option>1</option></select><select id="m9SegA" onchange="renderM9Seg()"><option>0</option><option>1</option></select></div></div>
+              <div><label>LT / BI</label><div style="display:flex;gap:4px;"><select id="m9SegLT" onchange="renderM9Seg()"><option value="1" selected>LT=1</option><option value="0">LT=0</option></select><select id="m9SegBI" onchange="renderM9Seg()"><option value="1" selected>BI=1</option><option value="0">BI=0</option></select></div></div>
+              <div><label>RBI (Sup. 0)</label><select id="m9SegRBI" onchange="renderM9Seg()"><option value="1" selected>1 (Normal)</option><option value="0">0 (Supr. 0)</option></select></div>
+            </div>
+            <div id="m9SegOut"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="m9-comp" class="m9-sub hidden">
+        <div class="card">
+          <div class="card-title"><span>Codificador con Prioridad 4:2 (I₃ &gt; I₂ &gt; I₁ &gt; I₀) + Máscara M</span></div>
+          <div class="pill-row" style="margin-bottom:10px;">
+            <div id="m9PrioBtns" class="pill-row"></div>
+            <select id="m9PrioMask" onchange="renderM9Prio()" style="width:auto;"><option value="0" selected>Máscara M = 0 (Normal)</option><option value="1">M = 1 (Bloquea I₃)</option></select>
+          </div>
+          <div id="m9PrioOut"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>Comparador de Magnitud 8 Bits en Cascada (Dos 74LS85) + Detector de Rango</span></div>
+          <div class="grid-4" style="margin-bottom:12px;">
+            <div><label>A (8 bits)</label><input type="text" id="m9CompA" class="mono" value="01011001" oninput="calcM9Comp()"></div>
+            <div><label>B (8 bits)</label><input type="text" id="m9CompB" class="mono" value="01010110" oninput="calcM9Comp()"></div>
+            <div><label>Rango Mín (Tarea 7 #4)</label><input type="number" id="m9RangeMin" value="40" oninput="calcM9Comp()"></div>
+            <div><label>Rango Máx</label><input type="number" id="m9RangeMax" value="120" oninput="calcM9Comp()"></div>
+          </div>
+          <div id="m9CompOut"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MÓDULO 10: FEEDBACK, LATCHES SR/D Y METAESTABILIDAD (DÍA 9) ==================== -->
+    <section id="mod10" class="mod-section hidden">
+      <div class="subtabs">
+        <button class="subtab-btn active" onclick="switchSubtab('mod10','m10-solver',this)">1. Resolvedor de Problemas Paso a Paso (Consultas Día 9)</button>
+        <button class="subtab-btn" onclick="switchSubtab('mod10','m10-live',this)">2. Simulador Interactivo SVG en Vivo</button>
+        <button class="subtab-btn" onclick="switchSubtab('mod10','m10-wave',this)">3. Cronograma Dinámico Editable</button>
+        <button class="subtab-btn" onclick="switchSubtab('mod10','m10-meta',this)">4. Metaestabilidad y Debouncer</button>
+      </div>
+
+      <div id="m10-solver" class="m10-sub">
+        <div class="card">
+          <div class="card-title">
+            <span>Consulta Inteligente o Problema del Día 9 (Resolución Completa Paso a Paso)</span>
+            <div class="pill-row">
+              <span style="font-size:12px;color:var(--muted)">Cargar ejercicio:</span>
+              <button class="btn btn-sm" onclick="m10SolvePreset('seq_t9_1')">Tarea 9 #1 (NOR)</button>
+              <button class="btn btn-sm" onclick="m10SolvePreset('seq_nand')">Secuencia Latch SR' (NAND)</button>
+              <button class="btn btn-sm" onclick="m10SolvePreset('seq_gated')">Tarea 9 #2 (Gated SR)</button>
+              <button class="btn btn-sm" onclick="m10SolvePreset('deriv_d')">Tarea 9 #3 (Deriv. Latch D)</button>
+              <button class="btn btn-sm" onclick="m10SolvePreset('debouncer')">Tarea 9 #4 (Debouncer)</button>
+              <button class="btn btn-sm" onclick="m10SolvePreset('meta')">Metaestabilidad t_su/t_h</button>
+            </div>
+          </div>
+
+          <div style="margin-bottom:12px;">
+            <label>Escribe tu problema o consulta libre aquí (o usa los formularios de abajo)</label>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <input type="text" id="m10QueryText" placeholder="Ej: Latch SR NOR inicialmente Q=0 con secuencia SR = 10 -> 00 -> 01 -> 00 -> 11 -> 00" style="flex:1;min-width:260px;" />
+              <button class="btn btn-primary" onclick="m10InterpretQuery()">Resolver Consulta Paso a Paso</button>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label>Categoría del Problema (Día 9)</label>
+              <select id="m10SolverMode" onchange="m10RenderSolverFields()">
+                <option value="sequence" selected>A) Análisis paso a paso de secuencia (SR NOR, SR' NAND, Gated SR, Latch D)</option>
+                <option value="derivation">B) Derivación algebraica: Latch D sin prohibición (S·R=0) y NOR vs NAND</option>
+                <option value="debouncer">C) Diseño y cálculos de Debouncer Antirrebote (74LS279 + Pull-Up)</option>
+                <option value="timing">D) Análisis de Metaestabilidad, t_su, t_h y ventana prohibida</option>
+              </select>
+            </div>
+            <div id="m10SolverQuickNote" class="stat-box" style="display:flex;align-items:center;font-size:12px;color:var(--muted);">
+              Ingresa cualquier secuencia de entradas, parámetros de tiempo o circuito y obtén el procedimiento completo justificado con ecuaciones y tablas.
+            </div>
+          </div>
+
+          <!-- Campos dinámicos según categoría -->
+          <div id="m10FieldsSequence" style="margin-top:12px;">
+            <div class="grid-3">
+              <div>
+                <label>Tipo de Latch</label>
+                <select id="m10SolLatchType" onchange="m10SolveCurrent()">
+                  <option value="sr_nor" selected>Latch SR (Compuertas NOR)</option>
+                  <option value="sr_nand">Latch SR' (Compuertas NAND / 74LS279)</option>
+                  <option value="gated_sr">Gated SR Latch (EN, S, R)</option>
+                  <option value="latch_d">Latch D Transparente (EN, D)</option>
+                </select>
+              </div>
+              <div>
+                <label>Estado Inicial Q(t₀)</label>
+                <select id="m10SolInitQ" onchange="m10SolveCurrent()">
+                  <option value="0" selected>Q₀ = 0 (Q'₀ = 1)</option>
+                  <option value="1">Q₀ = 1 (Q'₀ = 0)</option>
+                </select>
+              </div>
+              <div>
+                <label>Secuencia de entradas (separada por -&gt; o comas)</label>
+                <input type="text" id="m10SolSeq" class="mono" value="10 -> 00 -> 01 -> 00 -> 11 -> 00" oninput="m10SolveCurrent()" />
+              </div>
+            </div>
+          </div>
+
+          <div id="m10FieldsDerivation" class="hidden" style="margin-top:12px;">
+            <div class="grid-2">
+              <div>
+                <label>Demostración / Consulta Teórica</label>
+                <select id="m10SolDerivTopic" onchange="m10SolveCurrent()">
+                  <option value="latch_d" selected>Derivación del Latch D (S=D, R=D', demostrar S·R = 0 + NAND)</option>
+                  <option value="nor_vs_nand">Comparativa formal NOR vs NAND + truco de terminales</option>
+                  <option value="race">Origen físico del estado prohibido y Condición de Carrera (11→00)</option>
+                  <option value="bistable">Por qué U1 no tiene memoria y cómo 2 inversores crean 1 bit</option>
+                </select>
+              </div>
+              <div>
+                <label>Valor de prueba D (para verificar paso a paso en Latch D)</label>
+                <select id="m10SolDerivD" onchange="m10SolveCurrent()">
+                  <option value="1" selected>Probar con EN=1, D=1 y luego EN=0</option>
+                  <option value="0">Probar con EN=1, D=0 y luego EN=0</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div id="m10FieldsDebouncer" class="hidden" style="margin-top:12px;">
+            <div class="grid-4">
+              <div><label>Tiempo de rebote (ms)</label><input type="number" id="m10DebMs" value="10" min="1" max="100" oninput="m10SolveCurrent()"></div>
+              <div><label>Voltaje VCC (V)</label><input type="number" id="m10DebVcc" value="5" step="0.1" oninput="m10SolveCurrent()"></div>
+              <div><label>Resistencia Pull-Up (kΩ)</label><input type="number" id="m10DebR" value="10" step="0.5" oninput="m10SolveCurrent()"></div>
+              <div><label>Contacto inicial</label><select id="m10DebContact" onchange="m10SolveCurrent()"><option value="A" selected>Pulsador toca A (S'=0 → Q=1)</option><option value="B">Pulsador toca B (R'=0 → Q=0)</option></select></div>
+            </div>
+          </div>
+
+          <div id="m10FieldsTiming" class="hidden" style="margin-top:12px;">
+            <div class="grid-4">
+              <div><label>t_su Setup requerido (ns)</label><input type="number" id="m10TimTsu" value="4" min="0" step="0.5" oninput="m10SolveCurrent()"></div>
+              <div><label>t_h Hold requerido (ns)</label><input type="number" id="m10TimTh" value="2" min="0" step="0.5" oninput="m10SolveCurrent()"></div>
+              <div><label>Instante cambio de D Δt (ns)</label><input type="number" id="m10TimDelta" value="-1" step="0.5" oninput="m10SolveCurrent()"></div>
+              <div><label>Dato nuevo D_nuevo</label><select id="m10TimD" onchange="m10SolveCurrent()"><option value="1" selected>0 → 1</option><option value="0">1 → 0</option></select></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="m10SolverOut"></div>
+      </div>
+
+      <div id="m10-live" class="m10-sub hidden">
+        <div class="card">
+          <div class="card-title">
+            <span>Selecciona el Circuito Biestable</span>
+            <div class="pill-row">
+              <button class="btn btn-sm" onclick="m10SetType('bistable')">1. Bucle 2 Inversores</button>
+              <button class="btn btn-sm btn-primary" onclick="m10SetType('sr_nor')">2. Latch SR (NOR)</button>
+              <button class="btn btn-sm" onclick="m10SetType('sr_nand')">3. Latch SR' (NAND 74LS279)</button>
+              <button class="btn btn-sm" onclick="m10SetType('gated_sr')">4. Gated SR (Enable)</button>
+              <button class="btn btn-sm" onclick="m10SetType('latch_d')">5. Latch D (74LS75)</button>
+            </div>
+          </div>
+          <div id="m10Controls"></div>
+        </div>
+
+        <div id="m10StatusBox"></div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title"><span>Esquemático Interactivo con Realimentación Cruzada</span></div>
+            <div id="m10SvgWrap" style="overflow-x:auto;"></div>
           </div>
           <div class="card">
-            <div class="card-title"><span>Reglas de Oro del Mapa de Karnaugh</span></div>
-            <div class="step-item"><strong>1. Ejes siempre en Código Gray:</strong> <code>00, 01, 11, 10</code> (solo cambia 1 bit entre vecinos; <code>m₁₂–m₁₅</code> van antes que <code>m₈–m₁₁</code>).</div>
-            <div class="step-item"><strong>2. Tamaños válidos 2ᵏ:</strong> Solo grupos rectangulares/cuadrados de <code>1, 2, 4, 8, 16, 32</code> celdas. Un grupo de 2ᵏ elimina exactamente <code>k</code> variables.</div>
-            <div class="step-item"><strong>3. Topología toroidal:</strong> El borde izquierdo toca al derecho, el superior toca al inferior, y las <strong>4 esquinas</strong> (<code>m₀, m₂, m₈, m₁₀</code>) forman un grupo de 4.</div>
-            <div class="step-item"><strong>4. Don't Care (X):</strong> Trata una <code>X</code> como <code>1</code> (en SOP) o como <code>0</code> (en POS) <strong>solo</strong> si agranda un grupo con al menos un <code>1</code> o <code>0</code> real. Nunca hagas un grupo de puras <code>X</code>.</div>
-            <div class="step-item"><strong>5. Implicante Esencial (EPI):</strong> Es un grupo máximo que cubre al menos una celda real que ningún otro grupo cubre; todo EPI es obligatorio en la respuesta.</div>
+            <div class="card-title"><span>Bitácora de Transiciones de Memoria</span></div>
+            <div id="m10HistoryOut"></div>
           </div>
+        </div>
+      </div>
+
+      <div id="m10-wave" class="m10-sub hidden">
+        <div class="card">
+          <div class="card-title">
+            <span>Editor de Tren de Pulsos y Cronograma Automático</span>
+            <div class="pill-row">
+              <button class="btn btn-sm" onclick="m10WavePreset('sr_nor',0,[1,1,1,1,1,1,1,1],[0,1,0,0,0,1,0,0],[0,0,0,1,0,1,0,0])">Clase (Diap. 7 + Carrera)</button>
+              <button class="btn btn-sm" onclick="m10WavePreset('sr_nor',0,[1,1,1,1,1,1,1,1],[1,0,0,0,1,0,0,0],[0,0,1,0,1,0,0,0])">Tarea 9 #1</button>
+              <button class="btn btn-sm" onclick="m10WavePreset('gated_sr',0,[0,1,1,0,1,1,0,1],[1,1,0,1,0,1,0,0],[0,0,0,0,1,1,0,0])">Tarea 9 #2 (Gated EN)</button>
+              <button class="btn btn-sm" onclick="m10WavePreset('latch_d',0,[1,1,0,0,1,1,0,1],[0,1,0,1,1,0,1,0],[0,0,0,0,0,0,0,0])">Latch D (Transp/Opaco)</button>
+            </div>
+          </div>
+          <div class="grid-2" style="margin-bottom:12px;">
+            <div>
+              <label>Tipo de Latch en Cronograma</label>
+              <select id="m10WaveMode" onchange="renderM10Wave()">
+                <option value="sr_nor" selected>Latch SR (NOR — activo en 1)</option>
+                <option value="sr_nand">Latch SR' (NAND — activo en 0)</option>
+                <option value="gated_sr">Gated SR Latch (con EN)</option>
+                <option value="latch_d">Latch D Transparente (con EN)</option>
+              </select>
+            </div>
+            <div>
+              <label>Estado Inicial Q(t₀ previo)</label>
+              <select id="m10WaveInitQ" onchange="renderM10Wave()">
+                <option value="0" selected>Q inicial = 0</option>
+                <option value="1">Q inicial = 1</option>
+              </select>
+            </div>
+          </div>
+          <p style="font-size:12px;color:var(--muted);margin-top:0;">Haz clic en los botones <code>0</code> / <code>1</code> de cada instante t₀..t₇ para armar tu propio cronograma:</p>
+          <div id="m10WaveEditor" style="margin-bottom:14px;"></div>
+          <div id="m10WaveSvg" style="overflow-x:auto;"></div>
+        </div>
+      </div>
+
+      <div id="m10-meta" class="m10-sub hidden">
+        <div class="card">
+          <div class="card-title"><span>Simulador de Metaestabilidad y Tiempos t_su / t_h (Colina Biestable)</span></div>
+          <div style="margin-bottom:12px;">
+            <label>Desfase temporal entre el cambio de dato D y el cierre de Enable (EN: 1 → 0): <span class="mono">−10 ns .. +10 ns</span></label>
+            <input type="range" id="m10MetaSlider" min="-10" max="10" value="0" oninput="renderM10Meta()" style="width:100%;" />
+          </div>
+          <div id="m10MetaOut"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>Diseño Práctico: Botón Mecánico con Rebote vs. Debouncer con Latch SR' (74LS279)</span>
+            <div class="pill-row">
+              <button class="btn btn-sm btn-primary" onclick="triggerBounceSim()">⚡ Presionar Switch Mecánico (con rebote)</button>
+              <button class="btn btn-sm" onclick="resetBounceSim()">Reiniciar contadores</button>
+            </div>
+          </div>
+          <div id="m10DebounceOut"></div>
         </div>
       </div>
     </section>
   </main>
 </div>
 
+<script src="core.js"></script>
+<script src="mod-u1-extra.js"></script>
+<script src="mod-dia9.js"></script>
 <script>
-/* ==================== UTILIDADES GENERALES ==================== */
-const DIGITS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-function setVal(id, v) { document.getElementById(id).value = v; }
-function esc(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
-
-function toggleTheme() {
-  const html = document.documentElement;
-  const btn = document.getElementById('themeBtn');
-  if (html.classList.contains('dark')) {
-    html.classList.remove('dark'); html.classList.add('light'); btn.textContent = '🌙 Cambiar a Oscuro';
-  } else {
-    html.classList.remove('light'); html.classList.add('dark'); btn.textContent = '☀️ Cambiar a Claro';
-  }
-  if (!document.getElementById('mod6').classList.contains('hidden')) { buildCircuit(); renderGateDemo(); }
-}
-
-const MODULE_META = {
-  mod1: ['Módulo 1: Bases Numéricas y Conversiones', 'Convierte cualquier número entero o fraccionario entre bases 2 a 36 con expansión polinomial, divisiones y agrupamiento.'],
-  mod2: ['Módulo 2: Complementos en Base r y (r − 1)', 'Calcula complementos exactos respetando ceros iniciales y finales en cualquier base (2 a 16).'],
-  mod3: ['Módulo 3: Aritmética con Signo y Detección de Overflow', 'Ejecuta sumas y restas en C₂, C₁ y Signo-Magnitud observando acarreos bit a bit y desbordamiento.'],
-  mod4: ['Módulo 4: Códigos Digitales (BCD, Exceso-3, Gray, ASCII)', 'Codifica, valida tramas, suma con corrección +6, resta en Exceso-3, calcula Gray, Hamming y paridad.'],
-  mod5: ['Módulo 5: Tablas de Verdad Paso a Paso y Álgebra de Boole', 'Ingresa cualquier operación lógica para obtener su tabla de verdad completa con columnas intermedias, SOP/POS, Dual y De Morgan.'],
-  mod6: ['Módulo 6: Simulador de Compuertas y Síntesis NAND / NOR', 'Visualiza y prueba en vivo cualquier función lógica sintetizada en compuertas estándar, 100% NAND o 100% NOR.'],
-  mod7: ['Módulo 7: Mapas de Karnaugh (2–5 Variables) y Quine-McCluskey', 'Resuelve paso a paso con lazos de colores sobre el mapa, condiciones Don\'t Care (X), EPIs, método tabular y riesgos estáticos.']
-};
-
-function switchModule(id) {
-  document.querySelectorAll('.mod-section').forEach(s => s.classList.add('hidden'));
-  document.getElementById(id).classList.remove('hidden');
-  document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.mod === id));
-  document.getElementById('headerTitle').textContent = MODULE_META[id][0];
-  document.getElementById('headerDesc').textContent = MODULE_META[id][1];
-  if (id === 'mod6') { buildCircuit(); renderGateDemo(); renderAssocDemo(); }
-  if (id === 'mod7') { m7Solve(); }
-}
-
-function switchSubtab(modId, subId, btn) {
-  document.querySelectorAll('#' + modId + ' .subtab-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  const cls = modId.replace('mod', 'm') + '-sub';
-  document.querySelectorAll('#' + modId + ' .' + cls).forEach(el => el.classList.add('hidden'));
-  document.getElementById(subId).classList.remove('hidden');
-  if (subId === 'm6-synth') buildCircuit();
-  if (subId === 'm6-gates') { renderGateDemo(); renderAssocDemo(); }
-}
-
-/* ==================== MÓDULO 1: CONVERSIONES ==================== */
-function parseInBase(str, base) {
-  let clean = str.trim().toUpperCase().replace(/,/g, '.').replace(/\s+/g, '');
-  if (!clean) throw new Error('Ingresa un número.');
-  let sign = 1n;
-  if (clean.startsWith('-')) { sign = -1n; clean = clean.slice(1); }
-  else if (clean.startsWith('+')) { clean = clean.slice(1); }
-  const parts = clean.split('.');
-  if (parts.length > 2) throw new Error('El número tiene más de un punto decimal.');
-  const intStr = parts[0] || '0', fracStr = parts[1] || '';
-  const b = BigInt(base);
-  for (const ch of intStr + fracStr) {
-    const d = DIGITS.indexOf(ch);
-    if (d === -1 || d >= base) throw new Error(`El símbolo "${ch}" no es válido en base ${base}.`);
-  }
-  let intVal = 0n;
-  for (const ch of intStr) intVal = intVal * b + BigInt(DIGITS.indexOf(ch));
-  let fracNum = 0n, fracDen = 1n;
-  for (const ch of fracStr) { fracNum = fracNum * b + BigInt(DIGITS.indexOf(ch)); fracDen *= b; }
-  return { sign, intStr, fracStr, intVal, fracNum, fracDen };
-}
-
-function rationalToDecStr(num, den, maxDigits = 10) {
-  const intP = num / den;
-  let rem = num % den;
-  if (rem === 0n) return intP.toString();
-  let frac = '';
-  for (let i = 0; i < maxDigits && rem !== 0n; i++) { rem *= 10n; frac += (rem / den).toString(); rem %= den; }
-  return intP.toString() + '.' + frac;
-}
-
-function rationalToBase(sign, intVal, fracNum, fracDen, baseOut, prec) {
-  const b = BigInt(baseOut);
-  const divSteps = [];
-  let q = intVal;
-  if (q === 0n) divSteps.push({ dividend: '0', quotient: '0', rem: '0', sym: '0' });
-  else {
-    while (q > 0n) {
-      const rem = q % b, nextQ = q / b;
-      divSteps.push({ dividend: q.toString(), quotient: nextQ.toString(), rem: rem.toString(), sym: DIGITS[Number(rem)] });
-      q = nextQ;
-    }
-  }
-  const intOut = divSteps.map(s => s.sym).reverse().join('');
-  const mulSteps = [];
-  let curNum = fracNum, fracOut = '', exact = (curNum === 0n), periodic = false;
-  const seen = new Map();
-  if (curNum > 0n) {
-    for (let i = 0; i < prec; i++) {
-      if (curNum === 0n) { exact = true; break; }
-      if (seen.has(curNum.toString())) periodic = true;
-      seen.set(curNum.toString(), i);
-      const prod = curNum * b, dig = prod / fracDen, nextRem = prod % fracDen, sym = DIGITS[Number(dig)];
-      mulSteps.push({ before: rationalToDecStr(curNum, fracDen, 8), mult: baseOut, prod: rationalToDecStr(prod, fracDen, 8), intDigit: sym, rem: rationalToDecStr(nextRem, fracDen, 8) });
-      fracOut += sym; curNum = nextRem;
-      if (curNum === 0n) { exact = true; break; }
-    }
-  }
-  return { str: (sign < 0n ? '-' : '') + intOut + (fracOut ? '.' + fracOut : ''), intOut, fracOut, divSteps, mulSteps, exact, periodic };
-}
-
-function m1Preset(val, bIn, bOut) { setVal('m1Input', val); setVal('m1BaseIn', bIn); setVal('m1BaseOut', bOut); calcM1(); }
-
-function calcM1() {
-  const errBox = document.getElementById('m1Error');
-  const raw = document.getElementById('m1Input').value;
-  const bIn = Math.min(36, Math.max(2, parseInt(document.getElementById('m1BaseIn').value) || 10));
-  const bOut = Math.min(36, Math.max(2, parseInt(document.getElementById('m1BaseOut').value) || 2));
-  const prec = Math.min(16, Math.max(1, parseInt(document.getElementById('m1Prec').value) || 6));
-  document.getElementById('m1PolyBase').textContent = bIn;
-  document.getElementById('m1DivBase').textContent = bOut;
-
-  try {
-    const parsed = parseInBase(raw, bIn);
-    errBox.classList.add('hidden');
-    const resTarget = rationalToBase(parsed.sign, parsed.intVal, parsed.fracNum, parsed.fracDen, bOut, prec);
-    const resBin = rationalToBase(parsed.sign, parsed.intVal, parsed.fracNum, parsed.fracDen, 2, prec * 2);
-    const resOct = rationalToBase(parsed.sign, parsed.intVal, parsed.fracNum, parsed.fracDen, 8, prec);
-    const resHex = rationalToBase(parsed.sign, parsed.intVal, parsed.fracNum, parsed.fracDen, 16, prec);
-    const resDec = rationalToBase(parsed.sign, parsed.intVal, parsed.fracNum, parsed.fracDen, 10, 12);
-
-    document.getElementById('m1ResTarget').textContent = resTarget.str + '₍' + bOut + '₎';
-    document.getElementById('m1ResBin').textContent = resBin.str + '₂';
-    document.getElementById('m1ResOct').textContent = resOct.str + '₈';
-    document.getElementById('m1ResHex').textContent = resHex.str + '₁₆';
-
-    const terms = [], rows = [], nInt = parsed.intStr.length;
-    for (let i = 0; i < nInt; i++) {
-      const ch = parsed.intStr[i], d = DIGITS.indexOf(ch), exp = nInt - 1 - i;
-      const weight = BigInt(bIn) ** BigInt(exp), prod = BigInt(d) * weight;
-      terms.push(`${d}·${bIn}<sup>${exp}</sup>`);
-      const role = exp === nInt - 1 ? '<span class="tag tag-blue">MSD/MSB</span>' : (exp === 0 && !parsed.fracStr ? '<span class="tag tag-purple">LSD/LSB</span>' : '');
-      rows.push(`<tr><td class="mono">${ch} (${d})</td><td class="mono">${bIn}<sup>${exp}</sup> = ${weight}</td><td class="mono">${prod}</td><td>${role}</td></tr>`);
-    }
-    for (let j = 0; j < parsed.fracStr.length; j++) {
-      const ch = parsed.fracStr[j], d = DIGITS.indexOf(ch), exp = -(j + 1);
-      const den = BigInt(bIn) ** BigInt(j + 1);
-      terms.push(`${d}·${bIn}<sup>${exp}</sup>`);
-      rows.push(`<tr><td class="mono">${ch} (${d})</td><td class="mono">${bIn}<sup>${exp}</sup> = 1/${den}</td><td class="mono">${rationalToDecStr(BigInt(d), den, 10)}</td><td>Fracción</td></tr>`);
-    }
-    document.getElementById('m1PolyOut').innerHTML = `<div class="mono" style="font-size:13px;margin-bottom:10px;word-break:break-word;">${parsed.sign < 0n ? '−(' : ''}${terms.join(' + ')}${parsed.sign < 0n ? ')' : ''} = <strong>${resDec.str}₁₀</strong></div><div class="table-wrap"><table><thead><tr><th>Dígito</th><th>Peso (rⁱ)</th><th>Aporte en Base 10</th><th>Posición</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
-
-    let divHtml = '<div style="font-size:13px;margin-bottom:8px;"><strong>Parte Entera (÷ ' + bOut + '):</strong> leer residuos de abajo hacia arriba ↑</div>';
-    divHtml += '<div class="table-wrap" style="margin-bottom:12px;"><table><thead><tr><th>División</th><th>Cociente</th><th>Residuo</th><th>Orden</th></tr></thead><tbody>';
-    resTarget.divSteps.forEach((s, idx) => {
-      const tag = idx === 0 ? 'LSB (último)' : (idx === resTarget.divSteps.length - 1 ? 'MSB (primero)' : '');
-      divHtml += `<tr><td class="mono">${s.dividend} ÷ ${bOut}</td><td class="mono">${s.quotient}</td><td class="mono"><strong>${s.rem}</strong> (${s.sym})</td><td><span style="font-size:12px;color:var(--muted)">${tag}</span></td></tr>`;
-    });
-    divHtml += '</tbody></table></div>';
-    if (parsed.fracNum > 0n) {
-      divHtml += '<div style="font-size:13px;margin-bottom:8px;"><strong>Parte Fraccionaria (× ' + bOut + '):</strong> leer enteros de arriba hacia abajo ↓</div>';
-      divHtml += '<div class="table-wrap"><table><thead><tr><th>Fracción</th><th>× ' + bOut + '</th><th>Dígito Entero</th><th>Nueva Fracción</th></tr></thead><tbody>';
-      resTarget.mulSteps.forEach(s => { divHtml += `<tr><td class="mono">${s.before}</td><td class="mono">${s.prod}</td><td class="mono"><strong>${s.intDigit}</strong></td><td class="mono">${s.rem}</td></tr>`; });
-      divHtml += '</tbody></table></div>';
-      if (!resTarget.exact) divHtml += `<div class="alert alert-warn" style="margin-top:8px;">Truncado a ${prec} dígitos fraccionarios${resTarget.periodic ? ' (fracción periódica)' : ''}.</div>`;
-    }
-    document.getElementById('m1DivOut').innerHTML = divHtml;
-
-    const bInt = resBin.intOut, bFrac = resBin.fracOut;
-    const padOctL = (3 - (bInt.length % 3)) % 3, padOctR = bFrac ? (3 - (bFrac.length % 3)) % 3 : 0;
-    const padHexL = (4 - (bInt.length % 4)) % 4, padHexR = bFrac ? (4 - (bFrac.length % 4)) % 4 : 0;
-    const octGroupsInt = ('0'.repeat(padOctL) + bInt).match(/.{3}/g) || [];
-    const octGroupsFrac = bFrac ? (bFrac + '0'.repeat(padOctR)).match(/.{3}/g) : [];
-    const hexGroupsInt = ('0'.repeat(padHexL) + bInt).match(/.{4}/g) || [];
-    const hexGroupsFrac = bFrac ? (bFrac + '0'.repeat(padHexR)).match(/.{4}/g) : [];
-    const renderGroupRow = (gInt, gFrac, padL, padR, base) => {
-      const blocksInt = gInt.map((g, i) => {
-        const val = DIGITS[parseInt(g, 2)];
-        const inner = i === 0 && padL > 0 ? `<span style="color:var(--warn)">${g.slice(0, padL)}</span>${g.slice(padL)}` : g;
-        return `<span class="tag tag-blue" style="margin:2px;">${inner} → <strong>${val}</strong></span>`;
-      }).join(' ');
-      const blocksFrac = gFrac.map((g, i) => {
-        const val = DIGITS[parseInt(g, 2)];
-        const inner = i === gFrac.length - 1 && padR > 0 ? `${g.slice(0, g.length - padR)}<span style="color:var(--warn)">${g.slice(g.length - padR)}</span>` : g;
-        return `<span class="tag tag-purple" style="margin:2px;">${inner} → <strong>${val}</strong></span>`;
-      }).join(' ');
-      return blocksInt + (gFrac.length ? ' <strong class="mono">.</strong> ' + blocksFrac : '') + ` <span class="mono">= <strong>${base === 8 ? resOct.str : resHex.str}<sub>${base}</sub></strong></span>`;
-    };
-    document.getElementById('m1GroupOut').innerHTML = `
-      <div class="step-item"><strong>Binario → Octal (bloques de 3 bits, relleno en ámbar):</strong><br><div style="margin-top:6px;">${renderGroupRow(octGroupsInt, octGroupsFrac, padOctL, padOctR, 8)}</div></div>
-      <div class="step-item"><strong>Binario → Hexadecimal (bloques de 4 bits, relleno en ámbar):</strong><br><div style="margin-top:6px;">${renderGroupRow(hexGroupsInt, hexGroupsFrac, padHexL, padHexR, 16)}</div></div>`;
-  } catch (e) { errBox.textContent = e.message; errBox.classList.remove('hidden'); }
-}
-
-function solveBaseEq() {
-  const left = document.getElementById('m1EqLeft').value.trim().toUpperCase();
-  const right = document.getElementById('m1EqRight').value.trim();
-  const rBase = parseInt(document.getElementById('m1EqRightBase').value) || 10;
-  const out = document.getElementById('m1EqOut');
-  try {
-    const target = parseInBase(right, rBase);
-    if (target.fracNum !== 0n) throw new Error('Usa enteros para la ecuación de base.');
-    let maxD = 0;
-    for (const ch of left) { const d = DIGITS.indexOf(ch); if (d < 0) throw new Error(`Símbolo inválido "${ch}".`); if (d > maxD) maxD = d; }
-    const minR = Math.max(2, maxD + 1), sols = [];
-    for (let r = minR; r <= 100; r++) {
-      let val = 0n;
-      for (const ch of left) val = val * BigInt(r) + BigInt(DIGITS.indexOf(ch));
-      if (val === target.intVal) sols.push(r);
-    }
-    const poly = left.split('').map((ch, i) => `${DIGITS.indexOf(ch)}·r<sup>${left.length - 1 - i}</sup>`).join(' + ');
-    out.innerHTML = sols.length
-      ? `<div class="alert alert-ok">Polinomio: <span class="mono">${poly} = ${target.intVal}₁₀</span> (con r ≥ ${minR})<br>Solución: <strong class="mono" style="font-size:17px;">r = ${sols.join(', ')}</strong> ✓</div>`
-      : `<div class="alert alert-warn">No existe base entera r ∈ [${minR}, 100] que cumpla ${poly} = ${target.intVal}₁₀.</div>`;
-  } catch (e) { out.innerHTML = `<div class="alert alert-danger">${esc(e.message)}</div>`; }
-}
-
-function sortMultiBase() {
-  const txt = document.getElementById('m1SortInput').value, out = document.getElementById('m1SortOut');
-  try {
-    const items = txt.split(',').map(s => s.trim()).filter(Boolean).map(tok => {
-      const m = tok.match(/^(.+)_(\d+)$/);
-      if (!m) throw new Error(`Formato inválido "${tok}". Usa numero_base, ej. 2F.8_16`);
-      const base = parseInt(m[2]), p = parseInBase(m[1], base);
-      return { raw: `${m[1]}<sub>${base}</sub>`, valFloat: Number(p.sign) * (Number(p.intVal) + Number(p.fracNum) / Number(p.fracDen)), decStr: (p.sign < 0n ? '-' : '') + rationalToDecStr(p.intVal * p.fracDen + p.fracNum, p.fracDen, 10) };
-    }).sort((a, b) => a.valFloat - b.valFloat);
-    out.innerHTML = '<div class="table-wrap"><table><thead><tr><th>Orden</th><th>Original</th><th>Equivalente Base 10</th></tr></thead><tbody>' +
-      items.map((it, idx) => `<tr><td><strong>#${idx + 1}</strong></td><td class="mono">${it.raw}</td><td class="mono">${it.decStr}₁₀</td></tr>`).join('') + '</tbody></table></div>';
-  } catch (e) { out.innerHTML = `<div class="alert alert-danger">${esc(e.message)}</div>`; }
-}
-
-function calcBus() {
-  const n = Math.min(64, Math.max(1, parseInt(document.getElementById('m1BusBits').value) || 24));
-  const total = 1n << BigInt(n), maxAddr = total - 1n;
-  document.getElementById('m1BusOut').innerHTML = `
-    <div class="grid-4">
-      <div class="stat-box"><div class="stat-label">Total de Direcciones (2ⁿ)</div><div class="stat-value">${total.toLocaleString('en-US')}</div></div>
-      <div class="stat-box"><div class="stat-label">Dirección Máxima (Decimal)</div><div class="stat-value">${maxAddr.toLocaleString('en-US')}₁₀</div></div>
-      <div class="stat-box"><div class="stat-label">Dirección Máxima (Hex)</div><div class="stat-value">0x${maxAddr.toString(16).toUpperCase()}</div></div>
-      <div class="stat-box"><div class="stat-label">Dirección Máxima (Octal)</div><div class="stat-value">${maxAddr.toString(8)}₈</div></div>
-    </div>
-    <div class="stat-box" style="margin-top:12px;"><div class="stat-label">Binario (${n} bits en 1)</div><div class="stat-value">${maxAddr.toString(2)}₂</div></div>`;
-}
-
-/* ==================== MÓDULO 2: COMPLEMENTOS ==================== */
-function m2Preset(num, base) { setVal('m2Input', num); setVal('m2Base', base); calcM2(); }
-function calcM2() {
-  const raw = document.getElementById('m2Input').value.trim().toUpperCase().replace(/,/g, '.').replace(/\s+/g, '');
-  const r = Math.min(16, Math.max(2, parseInt(document.getElementById('m2Base').value) || 10));
-  const out = document.getElementById('m2Out');
-  if (!raw) { out.innerHTML = ''; return; }
-  const parts = raw.split('.');
-  if (parts.length > 2) { out.innerHTML = '<div class="alert alert-danger">Solo se permite un punto decimal.</div>'; return; }
-  const intStr = parts[0] || '', fracStr = parts[1] || '';
-  for (const ch of intStr + fracStr) { const d = DIGITS.indexOf(ch); if (d < 0 || d >= r) { out.innerHTML = `<div class="alert alert-danger">Dígito "${esc(ch)}" inválido en base ${r}.</div>`; return; } }
-  const n = intStr.length, m = fracStr.length, maxD = r - 1;
-  const cr1Str = (n === 0 ? '0' : intStr.split('').map(c => DIGITS[maxD - DIGITS.indexOf(c)]).join('')) + (m > 0 ? '.' + fracStr.split('').map(c => DIGITS[maxD - DIGITS.indexOf(c)]).join('') : '');
-  const allDigits = (intStr + fracStr).split('').map(c => DIGITS.indexOf(c));
-  const isZero = allDigits.every(d => d === 0);
-  let crInt = '0'.repeat(Math.max(1, n)), crFrac = '0'.repeat(m);
-  if (!isZero) {
-    const compArr = allDigits.map(d => maxD - d);
-    let carry = 1;
-    for (let i = compArr.length - 1; i >= 0; i--) { const s = compArr[i] + carry; compArr[i] = s % r; carry = Math.floor(s / r); }
-    const compChars = compArr.map(d => DIGITS[d]).join('');
-    crInt = n === 0 ? '0' : compChars.slice(0, n);
-    crFrac = m > 0 ? compChars.slice(n) : '';
-  }
-  const crStr = crInt + (m > 0 ? '.' + crFrac : '');
-  const verifStr = isZero ? '0' : ('1' + '0'.repeat(n) + (m > 0 ? '.' + '0'.repeat(m) : ''));
-
-  let binaryFastHtml = '';
-  if (r === 2 && !isZero) {
-    const flat = intStr + (m > 0 ? '.' + fracStr : ''), cFlat = crInt + (m > 0 ? '.' + crFrac : ''), lastOneIdx = flat.lastIndexOf('1');
-    let visual = '';
-    for (let i = 0; i < cFlat.length; i++) visual += cFlat[i] === '.' ? '.' : (i >= lastOneIdx ? `<span style="color:var(--accent);font-weight:700">${cFlat[i]}</span>` : `<span style="color:var(--primary);font-weight:700">${cFlat[i]}</span>`);
-    binaryFastHtml = `<div class="step-item"><strong>Método rápido binario:</strong> Copia de derecha a izquierda hasta el primer <code>1</code> (<span style="color:var(--accent)">verde</span>) e invierte a su izquierda (<span style="color:var(--primary)">azul</span>):<br><span class="mono" style="font-size:16px;">${visual}₂</span></div>`;
-  }
-  out.innerHTML = `
-    <div class="grid-3" style="margin-bottom:16px;">
-      <div class="stat-box"><div class="stat-label">Parámetros Exactos</div><div class="stat-value">n = ${n}, m = ${m}, (r−1) = ${DIGITS[maxD]}</div></div>
-      <div class="stat-box"><div class="stat-label">Complemento a la Base Disminuida C<sub>${r-1}</sub></div><div class="stat-value" style="color:var(--primary)">${cr1Str}<sub>${r}</sub></div></div>
-      <div class="stat-box"><div class="stat-label">Complemento a la Base C<sub>${r}</sub></div><div class="stat-value" style="color:var(--accent)">${crStr}<sub>${r}</sub></div></div>
-    </div>
-    <div class="card">
-      <div class="card-title"><span>Procedimiento Paso a Paso</span></div>
-      <div class="step-item"><strong>1. C<sub>${r-1}</sub>(N) = (${r}<sup>${n}</sup> − ${r}<sup>−${m}</sup>) − N:</strong> <span class="mono">${DIGITS[maxD].repeat(Math.max(1,n))}${m>0?'.'+DIGITS[maxD].repeat(m):''} − ${raw} = <strong>${cr1Str}<sub>${r}</sub></strong></span></div>
-      <div class="step-item"><strong>2. C<sub>${r}</sub>(N) = C<sub>${r-1}</sub>(N) + ${r}<sup>−${m}</sup>:</strong> <span class="mono">${cr1Str} + ${m>0?'0.'+'0'.repeat(m-1)+'1':'1'} = <strong>${crStr}<sub>${r}</sub></strong></span></div>
-      ${binaryFastHtml}
-      <div class="step-item"><strong>3. Verificación N + C<sub>${r}</sub>(N) = ${r}<sup>${n}</sup>:</strong> <span class="mono">${raw} + ${crStr} = <strong>${verifStr}<sub>${r}</sub></strong> ✓</span></div>
-    </div>`;
-}
-
-/* ==================== MÓDULO 3: ARITMÉTICA CON SIGNO ==================== */
-function intToBits(val, n) { let s = ''; for (let i = n - 1; i >= 0; i--) s += ((val >> i) & 1) ? '1' : '0'; return s; }
-function group4(s) { return s.replace(/(.{4})(?=.)/g, '$1 '); }
-function encodeSigned(val, n, sys) {
-  if (sys === 'c2') { const min = -(1 << (n - 1)), max = (1 << (n - 1)) - 1; if (val < min || val > max) return { ok: false, min, max }; return { ok: true, bits: intToBits(val >= 0 ? val : ((1 << n) + val), n), min, max }; }
-  const max = (1 << (n - 1)) - 1, min = -max;
-  if (val < min || val > max) return { ok: false, min, max };
-  if (sys === 'c1') return { ok: true, bits: intToBits(val >= 0 ? val : (((1 << n) - 1) + val), n), min, max };
-  return { ok: true, bits: (val < 0 ? '1' : '0') + intToBits(Math.abs(val), n - 1), min, max };
-}
-function addBitsWithCarries(aStr, bStr) {
-  const n = aStr.length, carries = new Array(n + 1).fill(0), sum = new Array(n).fill(0);
-  for (let i = n - 1; i >= 0; i--) { const s = Number(aStr[i]) + Number(bStr[i]) + carries[i + 1]; sum[i] = s & 1; carries[i] = s >> 1; }
-  return { sumStr: sum.join(''), carries, cOutMsb: carries[0], cInMsb: carries[1] };
-}
-function m3Preset(a, b, op, sys, bits) { setVal('m3A',a); setVal('m3B',b); setVal('m3Op',op); setVal('m3Sys',sys); setVal('m3Bits',bits); calcM3(); }
-function calcM3() {
-  const a = parseInt(document.getElementById('m3A').value) || 0, b = parseInt(document.getElementById('m3B').value) || 0;
-  const op = document.getElementById('m3Op').value, sys = document.getElementById('m3Sys').value, n = parseInt(document.getElementById('m3Bits').value) || 8;
-  const out = document.getElementById('m3AluOut');
-  const encA = encodeSigned(a, n, sys), encB = encodeSigned(b, n, sys);
-  if (!encA.ok || !encB.ok) { out.innerHTML = `<div class="alert alert-danger">Operando fuera de rango [${encA.min}, +${encA.max}] en ${n} bits.</div>`; return; }
-  const effBVal = op === '-' ? -b : b, encEffB = encodeSigned(effBVal, n, sys);
-  if (!encEffB.ok) { out.innerHTML = `<div class="alert alert-danger">El opuesto (${effBVal}) excede [${encA.min}, +${encA.max}].</div>`; return; }
-  if (sys === 'sm') {
-    const exact = a + effBVal, encRes = encodeSigned(exact, n, 'sm');
-    out.innerHTML = `<div class="card"><div class="step-item"><strong>A (${a}):</strong> <span class="mono">${group4(encA.bits)}₂</span> | <strong>B<sub>ef</sub> (${effBVal}):</strong> <span class="mono">${group4(encEffB.bits)}₂</span></div><div class="step-item"><strong>Resultado:</strong> ${exact} ${encRes.ok ? '→ <span class="mono">' + group4(encRes.bits) + '₂</span>' : '<span class="tag tag-red">OVERFLOW</span>'}</div></div>`;
-    return;
-  }
-  const add = addBitsWithCarries(encA.bits, encEffB.bits);
-  let finalBits = add.sumStr, endAroundHtml = '';
-  if (sys === 'c1' && add.cOutMsb === 1) {
-    finalBits = addBitsWithCarries(add.sumStr, '0'.repeat(n - 1) + '1').sumStr;
-    endAroundHtml = `<div class="step-item"><strong>End-Around Carry:</strong> <span class="mono">${group4(add.sumStr)} + 1 = <strong>${group4(finalBits)}₂</strong></span></div>`;
-  }
-  const overflow = (add.cInMsb ^ add.cOutMsb) === 1, msbA = Number(encA.bits[0]), msbB = Number(encEffB.bits[0]), msbR = Number(finalBits[0]);
-  let decVal = sys === 'c2' ? (parseInt(finalBits, 2) - (msbR ? (1 << n) : 0)) : (msbR === 0 ? parseInt(finalBits, 2) : -parseInt(finalBits.split('').map(x => x === '1' ? '0' : '1').join(''), 2));
-  let recompHtml = '';
-  if (!overflow && msbR === 1) {
-    const inv = finalBits.split('').map(x => x === '1' ? '0' : '1').join('');
-    const magStr = sys === 'c2' ? intToBits((parseInt(inv, 2) + 1) & ((1 << n) - 1), n) : inv;
-    recompHtml = `<div class="step-item"><strong>Resultado Negativo (MSB = 1):</strong> ${sys.toUpperCase()}(${group4(finalBits)}) = <span class="mono">${group4(magStr)}₂ = ${Math.abs(decVal)}</span> → <strong>${decVal}₁₀</strong></div>`;
-  }
-  let gridHtml = '<div class="table-wrap"><table><thead><tr><th>Bit</th>';
-  for (let i = n - 1; i >= 0; i--) gridHtml += `<th class="mono" style="text-align:center">${i === n - 1 ? 'MSB' : 'b' + i}</th>`;
-  gridHtml += '</tr></thead><tbody><tr><td><strong>Acarreo</strong></td>' + add.carries.slice(1).map((c, idx) => `<td class="mono" style="text-align:center;color:${idx===0?'var(--warn)':'var(--muted)'}">${c}</td>`).join('') + '</tr>';
-  gridHtml += `<tr><td><strong>A (${a})</strong></td>` + encA.bits.split('').map(x => `<td class="mono" style="text-align:center">${x}</td>`).join('') + '</tr>';
-  gridHtml += `<tr><td><strong>B<sub>ef</sub> (${effBVal})</strong></td>` + encEffB.bits.split('').map(x => `<td class="mono" style="text-align:center">${x}</td>`).join('') + '</tr>';
-  gridHtml += `<tr><td><strong>Suma</strong></td>` + add.sumStr.split('').map(x => `<td class="mono" style="text-align:center;font-weight:700">${x}</td>`).join('') + '</tr></tbody></table></div>';
-  out.innerHTML = `
-    <div class="${overflow ? 'alert alert-danger' : 'alert alert-ok'}">${overflow ? `<strong>¡OVERFLOW!</strong> C<sub>in</sub>=${add.cInMsb} ≠ C<sub>out</sub>=${add.cOutMsb}. Real: ${a + effBVal}.` : `<strong>SIN OVERFLOW:</strong> C<sub>in</sub>=${add.cInMsb}, C<sub>out</sub>=${add.cOutMsb} → <strong class="mono">${group4(finalBits)}₂ = ${decVal}₁₀</strong>. ${add.cOutMsb===1 && msbA!==msbB ? '(Acarreo final descartado).' : ''}`}</div>
-    <div class="card"><div class="card-title"><span>Traza Hardware Bit a Bit</span></div>${gridHtml}<div style="margin-top:10px;">${endAroundHtml}${recompHtml}</div></div>`;
-}
-
-function setM3Pattern(p) { setVal('m3PatInput', p); renderM3Inspector(); }
-function toggleBitAt(idx) {
-  const inp = document.getElementById('m3PatInput'); let clean = inp.value.replace(/[^01]/g, '');
-  inp.value = clean.slice(0, idx) + (clean[idx] === '1' ? '0' : '1') + clean.slice(idx + 1); renderM3Inspector();
-}
-function invertM3Pattern() { const inp = document.getElementById('m3PatInput'); inp.value = inp.value.replace(/[^01]/g, '').split('').map(b => b === '1' ? '0' : '1').join(''); renderM3Inspector(); }
-function c2M3Pattern() {
-  const inp = document.getElementById('m3PatInput'), clean = inp.value.replace(/[^01]/g, ''); if (!clean) return;
-  const mask = (1n << BigInt(clean.length)) - 1n; inp.value = (((BigInt('0b' + clean) ^ mask) + 1n) & mask).toString(2).padStart(clean.length, '0'); renderM3Inspector();
-}
-function renderM3Inspector() {
-  const clean = document.getElementById('m3PatInput').value.replace(/[^01]/g, '');
-  const bitsDiv = document.getElementById('m3BitButtons'), out = document.getElementById('m3InspectOut');
-  if (!clean || clean.length > 32) { bitsDiv.innerHTML = ''; out.innerHTML = '<div class="alert alert-warn">Ingresa entre 1 y 32 bits.</div>'; return; }
-  bitsDiv.innerHTML = clean.split('').map((b, idx) => `<button class="bit-btn ${b === '1' ? 'bit-1' : ''}" onclick="toggleBitAt(${idx})">${b}</button>`).join('');
-  const n = BigInt(clean.length), unsigned = BigInt('0b' + clean);
-  let sm = unsigned, c1 = unsigned, c2 = unsigned;
-  if (clean[0] === '1') {
-    const mag = clean.slice(1) ? BigInt('0b' + clean.slice(1)) : 0n; sm = mag === 0n ? '-0' : -mag;
-    const invVal = BigInt('0b' + clean.split('').map(x => x === '1' ? '0' : '1').join('')); c1 = invVal === 0n ? '-0' : -invVal;
-    c2 = unsigned - (1n << n);
-  }
-  const maxC2 = (1n << (n - 1n)) - 1n, minC2 = -(1n << (n - 1n));
-  out.innerHTML = `
-    <div class="grid-4">
-      <div class="stat-box"><div class="stat-label">Sin Signo</div><div class="stat-value">${unsigned}₁₀</div></div>
-      <div class="stat-box"><div class="stat-label">Signo-Magnitud</div><div class="stat-value">${sm}₁₀</div></div>
-      <div class="stat-box"><div class="stat-label">Complemento a 1 (C₁)</div><div class="stat-value">${c1}₁₀</div></div>
-      <div class="stat-box"><div class="stat-label">Complemento a 2 (C₂)</div><div class="stat-value" style="color:var(--accent)">${c2}₁₀</div></div>
-    </div>
-    <div class="grid-3" style="margin-top:12px;">
-      <div class="stat-box"><div class="stat-label">Hex / Octal</div><div class="stat-value">0x${unsigned.toString(16).toUpperCase()} / ${unsigned.toString(8)}₈</div></div>
-      <div class="stat-box"><div class="stat-label">Rango C₂ (${n} bits)</div><div class="stat-value">[${minC2}, +${maxC2}]</div></div>
-      <div class="stat-box"><div class="stat-label">Rango C₁ / S-M</div><div class="stat-value">[−${maxC2}, +${maxC2}]</div></div>
-    </div>`;
-}
-
-/* ==================== MÓDULO 4: CÓDIGOS ==================== */
-const AIKEN_2421 = ['0000','0001','0010','0011','0100','1011','1100','1101','1110','1111'];
-function calcM4Codes() {
-  const raw = document.getElementById('m4DecIn').value.trim().replace(/,/g, '.'), out = document.getElementById('m4CodesOut');
-  if (!/^\d+(\.\d+)?$/.test(raw)) { out.innerHTML = '<div class="alert alert-danger">Ingresa solo dígitos decimales.</div>'; return; }
-  const bcd=[], ex3=[], aiken=[], rows=[];
-  for (const ch of raw) {
-    if (ch === '.') { bcd.push('.'); ex3.push('.'); aiken.push('.'); continue; }
-    const d = parseInt(ch), b = d.toString(2).padStart(4,'0'), e = (d+3).toString(2).padStart(4,'0'), a = AIKEN_2421[d];
-    bcd.push(b); ex3.push(e); aiken.push(a);
-    rows.push(`<tr><td class="mono"><strong>${d}</strong></td><td class="mono">${b}</td><td class="mono">${e}</td><td class="mono">${a}</td></tr>`);
-  }
-  out.innerHTML = `<div class="step-item"><strong>BCD 8421:</strong> <span class="mono">${bcd.join(' ').replace(' . ','.')}</span></div>
-    <div class="step-item"><strong>Exceso-3:</strong> <span class="mono">${ex3.join(' ').replace(' . ','.')}</span></div>
-    <div class="step-item"><strong>Aiken 2421:</strong> <span class="mono">${aiken.join(' ').replace(' . ','.')}</span></div>
-    <div class="table-wrap"><table><thead><tr><th>Dígito</th><th>BCD 8421</th><th>Exceso-3</th><th>Aiken 2421</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
-}
-function checkBcdFrame() {
-  const bits = document.getElementById('m4BcdCheck').value.replace(/[^01]/g, ''), out = document.getElementById('m4BcdCheckOut');
-  if (!bits || bits.length % 4 !== 0) { out.innerHTML = '<div class="alert alert-warn">La trama debe tener múltiplo de 4 bits.</div>'; return; }
-  const quads = bits.match(/.{4}/g); let validAll = true; const decDigits = [];
-  const tags = quads.map(q => { const v = parseInt(q,2); if (v<=9) { decDigits.push(v); return `<span class="tag tag-green" style="margin:2px;">${q} = ${v} ✓</span>`; } validAll = false; return `<span class="tag tag-red" style="margin:2px;">${q} = ${v} (Inválido) ✗</span>`; }).join(' ');
-  out.innerHTML = `<div class="alert ${validAll?'alert-ok':'alert-danger'}">${validAll?`Trama BCD <strong>VÁLIDA</strong> → <strong>${decDigits.join('')}₁₀</strong>`:'Trama BCD <strong>INVÁLIDA</strong>: estados prohibidos 1010–1111.'}</div><div>${tags}</div>`;
-}
-function m4MathPreset(a, b, mode) { setVal('m4MathA',a); setVal('m4MathB',b); setVal('m4MathMode',mode); calcM4Math(); }
-function calcM4Math() {
-  let aStr = String(Math.max(0, parseInt(document.getElementById('m4MathA').value)||0)), bStr = String(Math.max(0, parseInt(document.getElementById('m4MathB').value)||0));
-  const mode = document.getElementById('m4MathMode').value, out = document.getElementById('m4MathOut');
-  const len = Math.max(aStr.length, bStr.length); aStr = aStr.padStart(len,'0'); bStr = bStr.padStart(len,'0');
-  if (mode === 'bcd') {
-    let carry = 0; const decades = [];
-    for (let i=len-1;i>=0;i--) {
-      const da=parseInt(aStr[i]), db=parseInt(bStr[i]), rawSum=da+db+carry, needsFix=rawSum>9, fixed=needsFix?rawSum+6:rawSum;
-      decades.unshift({ pos:len-i, a:da.toString(2).padStart(4,'0'), b:db.toString(2).padStart(4,'0'), cIn:carry, rawBin:(rawSum&0xF).toString(2).padStart(4,'0'), rawDec:rawSum, needsFix, finalBin:(fixed&0xF).toString(2).padStart(4,'0'), finalDig:fixed&0xF, cOut:fixed>>4 });
-      carry = fixed >> 4;
-    }
-    const resStr = (carry?'0001 ':'') + decades.map(d=>d.finalBin).join(' ');
-    out.innerHTML = `<div class="alert alert-ok">Resultado BCD: <strong class="mono">${resStr}</strong> = <strong>${parseInt(aStr)+parseInt(bStr)}₁₀</strong></div>` +
-      '<div class="table-wrap"><table><thead><tr><th>Década</th><th>A + B + C_in</th><th>Suma 4-bit</th><th>¿+0110?</th><th>Final</th><th>C_out</th></tr></thead><tbody>' +
-      decades.map(d=>`<tr><td>${d.pos}</td><td class="mono">${d.a}+${d.b}+${d.cIn}</td><td class="mono">${d.rawBin} (${d.rawDec})</td><td>${d.needsFix?'<span class="tag tag-amber">Sí → +0110</span>':'<span class="tag tag-green">No</span>'}</td><td class="mono"><strong>${d.finalBin}</strong> (${d.finalDig})</td><td class="mono">${d.cOut}</td></tr>`).join('') + '</tbody></table></div>';
-  } else {
-    const mNum=parseInt(aStr), nNum=parseInt(bStr);
-    const mEx3=aStr.split('').map(d=>(parseInt(d)+3).toString(2).padStart(4,'0')), nEx3=bStr.split('').map(d=>(parseInt(d)+3).toString(2).padStart(4,'0'));
-    const nC9Ex3=nEx3.map(q=>q.split('').map(b=>b==='1'?'0':'1').join(''));
-    let carry=0; const rawDecs=new Array(len), carriesOut=new Array(len);
-    for (let i=len-1;i>=0;i--) { const s=parseInt(mEx3[i],2)+parseInt(nC9Ex3[i],2)+carry; rawDecs[i]=s&0xF; carriesOut[i]=s>>4; carry=carriesOut[i]; }
-    const eac=carry;
-    if (eac===1) { let c2=1; for (let i=len-1;i>=0;i--) { const s=rawDecs[i]+c2; rawDecs[i]=s&0xF; if(s>>4) carriesOut[i]=1; c2=s>>4; } }
-    let finalEx3 = rawDecs.map((v,i)=>((carriesOut[i]?(v+3):(v-3+16))&0xF).toString(2).padStart(4,'0'));
-    if (eac===0) finalEx3 = finalEx3.map(q=>q.split('').map(b=>b==='1'?'0':'1').join(''));
-    out.innerHTML = `<div class="step-item"><strong>1. M Ex-3:</strong> <span class="mono">${mEx3.join(' ')}</span> | <strong>C₉(N):</strong> <span class="mono">${nC9Ex3.join(' ')}</span></div>
-      <div class="alert alert-ok">Resultado Exceso-3: <strong class="mono">${finalEx3.join(' ')}</strong> → <strong>${mNum-nNum}₁₀</strong></div>`;
-  }
-}
-function calcM4Gray() {
-  const bits = document.getElementById('m4GrayIn').value.replace(/[^01]/g, ''), dir = document.getElementById('m4GrayDir').value, out = document.getElementById('m4GrayOut');
-  if (!bits) { out.innerHTML = '<div class="alert alert-warn">Ingresa bits.</div>'; return; }
-  const res = [bits[0]], steps = [`MSB: <strong>${res[0]}</strong>`];
-  if (dir === 'b2g') {
-    for (let i=1;i<bits.length;i++) { const g=Number(bits[i-1])^Number(bits[i]); res.push(String(g)); steps.push(`G<sub>${bits.length-1-i}</sub> = ${bits[i-1]} ⊕ ${bits[i]} = <strong>${g}</strong>`); }
-    out.innerHTML = `<div class="alert alert-ok">Gray: <strong class="mono">${res.join('')}<sub>Gray</sub></strong></div><div class="step-item">${steps.join('<br>')}</div>`;
-  } else {
-    for (let i=1;i<bits.length;i++) { const b=Number(res[i-1])^Number(bits[i]); res.push(String(b)); steps.push(`B<sub>${bits.length-1-i}</sub> = ${res[i-1]} ⊕ ${bits[i]} = <strong>${b}</strong>`); }
-    const binStr = res.join(''), val = BigInt('0b'+binStr);
-    out.innerHTML = `<div class="alert alert-ok">Binario: <strong class="mono">${binStr}₂</strong> = ${val}₁₀ = 0x${val.toString(16).toUpperCase()}</div><div class="step-item">${steps.join('<br>')}</div>`;
-  }
-}
-function calcHamming() {
-  const a = document.getElementById('m4HamA').value.replace(/[^01]/g,''), b = document.getElementById('m4HamB').value.replace(/[^01]/g,''), out = document.getElementById('m4HamOut');
-  if (!a || a.length !== b.length) { out.innerHTML = '<div class="alert alert-warn">Ambas palabras deben tener igual longitud.</div>'; return; }
-  let dist = 0, xorStr = '';
-  for (let i=0;i<a.length;i++) { const diff = a[i]!==b[i]; if(diff) dist++; xorStr += diff?'<span style="color:var(--danger);font-weight:700">1</span>':'0'; }
-  out.innerHTML = `<div class="alert alert-info"><strong>Distancia de Hamming = ${dist}</strong></div><div class="step-item mono">A: ${a}<br>B: ${b}<br>⊕: ${xorStr}</div>`;
-}
-function calcAscii() {
-  const txt = document.getElementById('m4AsciiIn').value, out = document.getElementById('m4AsciiOut');
-  if (!txt) { out.innerHTML = ''; return; }
-  const rows = [], hexEven = [], hexOdd = [];
-  for (const ch of txt) {
-    const code = ch.charCodeAt(0)&0x7F, b7 = code.toString(2).padStart(7,'0'), ones = b7.split('').filter(x=>x==='1').length;
-    const pE = ones%2===0?'0':'1', pO = ones%2===0?'1':'0';
-    const hE = parseInt(pE+b7,2).toString(16).toUpperCase().padStart(2,'0'), hO = parseInt(pO+b7,2).toString(16).toUpperCase().padStart(2,'0');
-    hexEven.push(hE); hexOdd.push(hO);
-    rows.push(`<tr><td class="mono"><strong>'${esc(ch)}'</strong></td><td class="mono">${code}</td><td class="mono">${b7} (${ones})</td><td class="mono"><strong>${pE}</strong>${b7} (0x${hE})</td><td class="mono"><strong>${pO}</strong>${b7} (0x${hO})</td></tr>`);
-  }
-  out.innerHTML = `<div class="grid-2" style="margin-bottom:12px;"><div class="stat-box"><div class="stat-label">Hex (Paridad Par)</div><div class="stat-value">${hexEven.join(' ')}</div></div><div class="stat-box"><div class="stat-label">Hex (Paridad Impar)</div><div class="stat-value">${hexOdd.join(' ')}</div></div></div>
-    <div class="table-wrap"><table><thead><tr><th>Carácter</th><th>Dec</th><th>ASCII 7 bits</th><th>8 bits Par</th><th>8 bits Impar</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
-}
-
-/* ==================== MOTOR BOOLEANO + QUINE-MCCLUSKEY DETALLADO ==================== */
-function tokenizeBool(input) {
-  let s = input.replace(/\[/g,'(').replace(/\]/g,')').replace(/·|•/g,'*').replace(/⊕/g,'^').replace(/⊙/g,'~^').replace(/→/g,'->');
-  const tokens = []; let i = 0;
-  while (i < s.length) {
-    const ch = s[i];
-    if (/\s/.test(ch)) { i++; continue; }
-    if (s.slice(i,i+3)==='<->') { tokens.push({type:'XNOR'}); i+=3; continue; }
-    if (s.slice(i,i+2)==='->') { tokens.push({type:'IMP'}); i+=2; continue; }
-    if (s.slice(i,i+2)==='~^') { tokens.push({type:'XNOR'}); i+=2; continue; }
-    if (ch==='(') { tokens.push({type:'LP'}); i++; continue; }
-    if (ch===')') { tokens.push({type:'RP'}); i++; continue; }
-    if (ch==='\'') { tokens.push({type:'POSTNOT'}); i++; continue; }
-    if (ch==='!'||ch==='~') { tokens.push({type:'PRENOT'}); i++; continue; }
-    if (ch==='*'||ch==='&') { tokens.push({type:'AND'}); i++; continue; }
-    if (ch==='+'||ch==='|') { tokens.push({type:'OR'}); i++; continue; }
-    if (ch==='^') { tokens.push({type:'XOR'}); i++; continue; }
-    if (ch==='=') { tokens.push({type:'XNOR'}); i++; continue; }
-    if (ch==='0'||ch==='1') { tokens.push({type:'CONST',val:Number(ch)}); i++; continue; }
-    if (/[A-Za-z]/.test(ch)) {
-      let name = ch, j = i + 1;
-      while (j < s.length && /\d/.test(s[j])) { name += s[j]; j++; }
-      tokens.push({type:'VAR',name}); i = j; continue;
-    }
-    throw new Error(`Carácter no reconocido: "${ch}"`);
-  }
-  const out = [], canEnd = t => t==='VAR'||t==='CONST'||t==='RP'||t==='POSTNOT', canStart = t => t==='VAR'||t==='CONST'||t==='LP'||t==='PRENOT';
-  for (let k=0;k<tokens.length;k++) { out.push(tokens[k]); if (k+1<tokens.length && canEnd(tokens[k].type) && canStart(tokens[k+1].type)) out.push({type:'AND'}); }
-  return out;
-}
-
-function parseBool(input) {
-  const toks = tokenizeBool(input); if (!toks.length) throw new Error('Ingresa una expresión booleana.');
-  let pos = 0; const peek = () => toks[pos], eat = () => toks[pos++];
-  function parseImp() { let l=parseOr(); while(peek()&&(peek().type==='IMP'||peek().type==='XNOR')){ const op=eat().type; l={op,left:l,right:parseOr()}; } return l; }
-  function parseOr() { let l=parseXor(); while(peek()&&peek().type==='OR'){ eat(); l={op:'OR',left:l,right:parseXor()}; } return l; }
-  function parseXor() { let l=parseAnd(); while(peek()&&peek().type==='XOR'){ eat(); l={op:'XOR',left:l,right:parseAnd()}; } return l; }
-  function parseAnd() { let l=parseUnary(); while(peek()&&peek().type==='AND'){ eat(); l={op:'AND',left:l,right:parseUnary()}; } return l; }
-  function parseUnary() {
-    if (peek()&&peek().type==='PRENOT') { eat(); return {op:'NOT',child:parseUnary()}; }
-    let n = parseAtom(); while (peek()&&peek().type==='POSTNOT') { eat(); n={op:'NOT',child:n}; } return n;
-  }
-  function parseAtom() {
-    const t = peek(); if (!t) throw new Error('Expresión incompleta.');
-    if (t.type==='VAR') { eat(); return {op:'VAR',name:t.name}; }
-    if (t.type==='CONST') { eat(); return {op:'CONST',val:t.val}; }
-    if (t.type==='LP') { eat(); const inner=parseImp(); if(!peek()||peek().type!=='RP') throw new Error('Falta ")"'); eat(); return inner; }
-    throw new Error(`Token inesperado: ${t.type}`);
-  }
-  const ast = parseImp(); if (pos<toks.length) throw new Error('Sobra contenido al final.');
-  const varsSet = new Set();
-  (function col(n){ if(!n)return; if(n.op==='VAR') varsSet.add(n.name); col(n.child); col(n.left); col(n.right); })(ast);
-  const vars = Array.from(varsSet).sort((a,b)=>{ const ma=a.match(/^([A-Za-z]+)(\d+)$/), mb=b.match(/^([A-Za-z]+)(\d+)$/); if(ma&&mb&&ma[1]===mb[1]) return Number(mb[2])-Number(ma[2]); return a.localeCompare(b); });
-  return { ast, vars };
-}
-
-function evalAst(n, env) {
-  switch (n.op) {
-    case 'VAR': return env[n.name] ? 1 : 0;
-    case 'CONST': return n.val ? 1 : 0;
-    case 'NOT': return evalAst(n.child, env) ? 0 : 1;
-    case 'AND': return evalAst(n.left, env) & evalAst(n.right, env);
-    case 'OR': return evalAst(n.left, env) | evalAst(n.right, env);
-    case 'XOR': return evalAst(n.left, env) ^ evalAst(n.right, env);
-    case 'XNOR': return (evalAst(n.left, env) ^ evalAst(n.right, env)) ? 0 : 1;
-    case 'IMP': return (!evalAst(n.left, env) || evalAst(n.right, env)) ? 1 : 0;
-  }
-}
-
-function astToStr(n, pOp = null) {
-  if (n.op === 'VAR') return n.name;
-  if (n.op === 'CONST') return String(n.val);
-  if (n.op === 'NOT') return (n.child.op==='VAR'||n.child.op==='CONST') ? astToStr(n.child)+"'" : `(${astToStr(n.child)})'`;
-  const sym = { AND:'·', OR:' + ', XOR:' ⊕ ', XNOR:' ⊙ ', IMP:' → ' }[n.op];
-  const prec = { IMP:1, XNOR:1, OR:2, XOR:3, AND:4 };
-  const s = astToStr(n.left, n.op) + sym + astToStr(n.right, n.op);
-  return (pOp && prec[n.op] < prec[pOp]) ? `(${s})` : s;
-}
-
-function collectSubNodes(ast) {
-  const list = [], seen = new Set();
-  const rootStr = astToStr(ast);
-  (function post(n) {
-    if (!n || n.op === 'VAR' || n.op === 'CONST') return;
-    if (n.child) post(n.child);
-    if (n.left) post(n.left);
-    if (n.right) post(n.right);
-    const label = astToStr(n);
-    if (label !== rootStr && !seen.has(label)) {
-      seen.add(label);
-      list.push({ label, node: n });
-    }
-  })(ast);
-  return list;
-}
-
-function dualAst(n) {
-  if (n.op==='VAR') return {op:'VAR',name:n.name};
-  if (n.op==='CONST') return {op:'CONST',val:1-n.val};
-  if (n.op==='NOT') return {op:'NOT',child:dualAst(n.child)};
-  if (n.op==='AND') return {op:'OR',left:dualAst(n.left),right:dualAst(n.right)};
-  if (n.op==='OR') return {op:'AND',left:dualAst(n.left),right:dualAst(n.right)};
-  if (n.op==='XOR') return {op:'XNOR',left:dualAst(n.left),right:dualAst(n.right)};
-  if (n.op==='XNOR') return {op:'XOR',left:dualAst(n.left),right:dualAst(n.right)};
-  return {op:'OR',left:{op:'NOT',child:dualAst(n.left)},right:dualAst(n.right)};
-}
-
-function cloneAst(n) {
-  if (!n) return null;
-  if (n.op==='VAR') return {op:'VAR',name:n.name};
-  if (n.op==='CONST') return {op:'CONST',val:n.val};
-  if (n.op==='NOT') return {op:'NOT',child:cloneAst(n.child)};
-  return {op:n.op,left:cloneAst(n.left),right:cloneAst(n.right)};
-}
-
-function deMorganSteps(ast) {
-  let cur = (function ex(n){ if(n.op==='IMP') return {op:'OR',left:{op:'NOT',child:ex(n.left)},right:ex(n.right)}; if(n.op==='NOT') return {op:'NOT',child:ex(n.child)}; if(n.left) return {op:n.op,left:ex(n.left),right:ex(n.right)}; return cloneAst(n); })(ast);
-  const steps = [{ expr: astToStr(cur), rule: 'Expresión inicial' }];
-  for (let it = 0; it < 30; it++) {
-    let chg = null;
-    cur = (function s1(n) {
-      if (chg) return n;
-      if (n.op === 'NOT') {
-        const c = n.child;
-        if (c.op==='NOT') { chg='Involución: (X\')\' = X'; return c.child; }
-        if (c.op==='CONST') { chg='Complemento constante'; return {op:'CONST',val:1-c.val}; }
-        if (c.op==='AND') { chg='1ª Ley De Morgan: (A·B)\' = A\' + B\''; return {op:'OR',left:{op:'NOT',child:c.left},right:{op:'NOT',child:c.right}}; }
-        if (c.op==='OR') { chg='2ª Ley De Morgan: (A+B)\' = A\' · B\''; return {op:'AND',left:{op:'NOT',child:c.left},right:{op:'NOT',child:c.right}}; }
-        if (c.op==='XOR') { chg='Negación XOR → XNOR'; return {op:'XNOR',left:c.left,right:c.right}; }
-        if (c.op==='XNOR') { chg='Negación XNOR → XOR'; return {op:'XOR',left:c.left,right:c.right}; }
-        return {op:'NOT',child:s1(c)};
-      }
-      if (n.left) { const nl=s1(n.left); if(chg) return {op:n.op,left:nl,right:n.right}; return {op:n.op,left:nl,right:s1(n.right)}; }
-      return n;
-    })(cur);
-    if (!chg) break;
-    steps.push({ expr: astToStr(cur), rule: chg });
-  }
-  return { finalAst: cur, steps };
-}
-
-function impPatternStr(imp, nVars) {
-  let s = '';
-  for (let i = 0; i < nVars; i++) {
-    const bp = nVars - 1 - i;
-    s += ((imp.mask >> bp) & 1) ? '–' : (((imp.val >> bp) & 1) ? '1' : '0');
-  }
-  return s;
-}
-
-function impToTerm(imp, vars, isPos) {
-  const n = vars.length;
-  if (imp.mask === (1 << n) - 1) return isPos ? '0' : '1';
-  const lits = [];
-  for (let i = 0; i < n; i++) {
-    const bp = n - 1 - i;
-    if ((imp.mask >> bp) & 1) continue;
-    const bitVal = (imp.val >> bp) & 1;
-    lits.push(vars[i] + ((isPos ? bitVal === 1 : bitVal === 0) ? "'" : ''));
-  }
-  return isPos ? (lits.length > 1 ? `(${lits.join(' + ')})` : lits[0]) : lits.join('');
-}
-
-function quineMcCluskeyDetailed(nVars, realTargets, dontCares = []) {
-  const allInputs = Array.from(new Set([...realTargets, ...dontCares])).sort((a, b) => a - b);
-  const dcSet = new Set(dontCares);
-  const realSet = new Set(realTargets);
-  const pop = x => x.toString(2).split('1').length - 1;
-
-  if (realTargets.length === 0) {
-    return { isConst: true, constVal: 0, columns: [], primes: [], essentialPIs: [], solutions: [[]], hazards: [] };
-  }
-  if (allInputs.length === (1 << nVars)) {
-    const taut = { val: 0, mask: (1 << nVars) - 1, cov: new Set(allInputs), src: allInputs, used: false };
-    return { isConst: true, constVal: 1, columns: [], primes: [taut], essentialPIs: [taut], solutions: [[taut]], hazards: [] };
-  }
-
-  let groups = Array.from({ length: nVars + 1 }, () => []);
-  allInputs.forEach(m => {
-    groups[pop(m)].push({ val: m, mask: 0, cov: new Set([m]), src: [m], used: false, isDC: dcSet.has(m) });
-  });
-
-  const columns = [];
-  const rawPrimes = [];
-
-  while (groups.some(g => g.length > 0)) {
-    const colSnapshot = [];
-    groups.forEach((g, w) => { if (g.length) colSnapshot.push({ weight: w, items: g.slice() }); });
-
-    const next = Array.from({ length: nVars + 1 }, () => []);
-    const seenKey = new Set();
-
-    for (let i = 0; i < groups.length - 1; i++) {
-      for (const a of groups[i]) {
-        for (const b of groups[i + 1]) {
-          if (a.mask !== b.mask) continue;
-          const diff = a.val ^ b.val;
-          if (diff !== 0 && (diff & (diff - 1)) === 0) {
-            a.used = true; b.used = true;
-            const nm = a.mask | diff, nv = a.val & ~nm, key = `${nv}:${nm}`;
-            if (!seenKey.has(key)) {
-              seenKey.add(key);
-              const cov = new Set([...a.cov, ...b.cov]);
-              const src = Array.from(cov).sort((x, y) => x - y);
-              next[pop(nv)].push({ val: nv, mask: nm, cov, src, used: false });
-            }
-          }
-        }
-      }
-    }
-    columns.push(colSnapshot);
-    groups.forEach(g => g.forEach(imp => { if (!imp.used) rawPrimes.push(imp); }));
-    groups = next;
-  }
-
-  // Prohibido formar grupos con solo Don't Cares
-  const primes = rawPrimes.filter(p => realTargets.some(m => p.cov.has(m)));
-
-  const uncovered = new Set(realTargets);
-  const essentialPIs = [];
-  const essentialReason = new Map();
-
-  for (const m of realTargets) {
-    const cp = primes.filter(p => p.cov.has(m));
-    if (cp.length === 1) {
-      const ep = cp[0];
-      if (!essentialPIs.includes(ep)) {
-        essentialPIs.push(ep);
-        essentialReason.set(ep, m);
-      }
-      ep.cov.forEach(x => uncovered.delete(x));
-    }
-  }
-
-  let solutions = [];
-  if (uncovered.size === 0) {
-    solutions = [essentialPIs.slice()];
-  } else {
-    const remM = Array.from(uncovered);
-    const remP = primes.filter(p => !essentialPIs.includes(p) && remM.some(m => p.cov.has(m)));
-    let bestLen = Infinity, bestLits = Infinity;
-    const litC = p => nVars - pop(p.mask);
-
-    (function search(idx, covMask, cur) {
-      if (cur.length > bestLen) return;
-      if (covMask === (1 << remM.length) - 1) {
-        const lits = cur.reduce((s, p) => s + litC(p), 0);
-        if (cur.length < bestLen || (cur.length === bestLen && lits < bestLits)) {
-          bestLen = cur.length; bestLits = lits; solutions = [essentialPIs.concat(cur)];
-        } else if (cur.length === bestLen && lits === bestLits && solutions.length < 4) {
-          solutions.push(essentialPIs.concat(cur));
-        }
-        return;
-      }
-      if (idx >= remP.length) return;
-      const p = remP[idx];
-      let pMask = 0;
-      remM.forEach((m, mi) => { if (p.cov.has(m)) pMask |= (1 << mi); });
-      if ((covMask | pMask) !== covMask) {
-        cur.push(p);
-        search(idx + 1, covMask | pMask, cur);
-        cur.pop();
-      }
-      search(idx + 1, covMask, cur);
-    })(0, 0, []);
-  }
-
-  // Detectar Riesgos Estáticos (Static Hazards) en la primera solución
-  const chosen = solutions[0] || [];
-  const hazards = [];
-  if (chosen.length > 1) {
-    for (let i = 0; i < realTargets.length; i++) {
-      for (let j = i + 1; j < realTargets.length; j++) {
-        const a = realTargets[i], b = realTargets[j];
-        const diff = a ^ b;
-        if (diff !== 0 && (diff & (diff - 1)) === 0) {
-          const coveredTogether = chosen.some(p => p.cov.has(a) && p.cov.has(b));
-          if (!coveredTogether) {
-            const bridge = primes.find(p => p.cov.has(a) && p.cov.has(b));
-            if (bridge) hazards.push({ a, b, bridge });
-          }
-        }
-      }
-    }
-  }
-
-  return { isConst: false, columns, primes, essentialPIs, essentialReason, solutions, hazards };
-}
-
-function implicantsToSop(imps, vars) {
-  if (!imps.length) return '0';
-  return imps.map(imp => impToTerm(imp, vars, false)).join(' + ');
-}
-function implicantsToPos(imps, vars) {
-  if (!imps.length) return '1';
-  return imps.map(imp => impToTerm(imp, vars, true)).join(' · ');
-}
-
-/* ==================== MÓDULO 5: TABLAS DE VERDAD Y BOOLE ==================== */
-let m5State = { vars: [], outputs: [], subCols: [] };
-
-function m5Preset(expr) { setVal('m5ExprF', expr); setVal('m5ExprG', ''); calcM5(); }
-function insertSym(id, sym) {
-  const inp = document.getElementById(id), s = inp.selectionStart ?? inp.value.length, e = inp.selectionEnd ?? inp.value.length;
-  inp.value = inp.value.slice(0, s) + sym + inp.value.slice(e);
-  inp.focus();
-  if (id === 'm5ExprF') calcM5();
-}
-
-function calcM5(keepManual = false) {
-  const errBox = document.getElementById('m5Error'), equivBox = document.getElementById('m5EquivAlert');
-  const rawF = document.getElementById('m5ExprF').value, rawG = document.getElementById('m5ExprG').value.trim();
-  const showSteps = document.getElementById('m5ShowSteps').checked;
-
-  try {
-    const parsedF = parseBool(rawF);
-    if (parsedF.vars.length > 6) throw new Error('Usa máximo 6 variables distintas para la tabla.');
-    errBox.classList.add('hidden');
-    const n = parsedF.vars.length, rows = 1 << n;
-
-    if (!keepManual) {
-      m5State.vars = parsedF.vars;
-      m5State.subCols = collectSubNodes(parsedF.ast);
-      m5State.outputs = [];
-      m5State.subVals = [];
-      for (let r = 0; r < rows; r++) {
-        const env = {};
-        for (let i = 0; i < n; i++) env[parsedF.vars[i]] = (r >> (n - 1 - i)) & 1;
-        m5State.outputs.push(evalAst(parsedF.ast, env));
-        m5State.subVals.push(m5State.subCols.map(sc => evalAst(sc.node, env)));
-      }
-    }
-
-    let gOutputs = null;
-    if (rawG) {
-      const parsedG = parseBool(rawG);
-      gOutputs = []; const diffs = [];
-      for (let r = 0; r < rows; r++) {
-        const env = {};
-        for (let i = 0; i < n; i++) env[parsedF.vars[i]] = (r >> (n - 1 - i)) & 1;
-        const gv = evalAst(parsedG.ast, env);
-        gOutputs.push(gv);
-        if (gv !== m5State.outputs[r]) diffs.push(r.toString(2).padStart(n, '0'));
-      }
-      equivBox.classList.remove('hidden');
-      equivBox.className = diffs.length === 0 ? 'alert alert-ok' : 'alert alert-warn';
-      equivBox.innerHTML = diffs.length === 0
-        ? `<strong>¡EQUIVALENTES!</strong> F ≡ G en las ${rows} filas.`
-        : `<strong>NO son equivalentes.</strong> Difieren en ${diffs.length} fila(s): <span class="mono">${diffs.join(', ')}</span>`;
-    } else equivBox.classList.add('hidden');
-
-    const mins = [], maxs = [];
-    m5State.outputs.forEach((v, idx) => (v === 1 ? mins : maxs).push(idx));
-
-    document.getElementById('m5TableStats').textContent = `${rows} filas • ${mins.length} unos • ${maxs.length} ceros`;
-
-    const qmSop = quineMcCluskeyDetailed(n, mins, []);
-    const qmPos = quineMcCluskeyDetailed(n, maxs, []);
-    const minSop = qmSop.isConst ? String(qmSop.constVal) : implicantsToSop(qmSop.solutions[0] || [], m5State.vars);
-    const minPos = qmPos.isConst ? String(1 - qmPos.constVal) : implicantsToPos(qmPos.solutions[0] || [], m5State.vars);
-
-    const canSopTerms = mins.map(m => {
-      const bin = m.toString(2).padStart(n, '0');
-      return m5State.vars.map((v, i) => v + (bin[i] === '0' ? "'" : '')).join('');
-    }).join(' + ') || '0';
-    const canPosTerms = maxs.map(m => {
-      const bin = m.toString(2).padStart(n, '0');
-      return '(' + m5State.vars.map((v, i) => v + (bin[i] === '1' ? "'" : '')).join(' + ') + ')';
-    }).join(' · ') || '1';
-
-    document.getElementById('m5SimpOut').innerHTML = `
-      <div class="step-item"><strong>SOP Canónica:</strong> <span class="mono">F = Σm(${mins.join(', ') || '∅'})</span><br><span class="mono" style="font-size:12px;color:var(--muted)">${esc(canSopTerms)}</span></div>
-      <div class="step-item"><strong>POS Canónica:</strong> <span class="mono">F = ΠM(${maxs.join(', ') || '∅'})</span><br><span class="mono" style="font-size:12px;color:var(--muted)">${esc(canPosTerms)}</span></div>
-      <div class="step-item"><strong>SOP Mínima:</strong> <span class="mono" style="font-size:15px;color:var(--accent)">F = ${esc(minSop)}</span></div>
-      <div class="step-item"><strong>POS Mínimo:</strong> <span class="mono" style="font-size:15px;color:var(--primary)">F = ${esc(minPos)}</span></div>`;
-
-    if (!keepManual) {
-      const dAst = dualAst(parsedF.ast);
-      const dm = deMorganSteps({ op: 'NOT', child: parsedF.ast });
-      const dmSelf = deMorganSteps(parsedF.ast);
-      document.getElementById('m5AlgebraOut').innerHTML = `
-        <div class="step-item"><strong>Dual Fᴰ (+ ↔ ·, 0 ↔ 1):</strong><br><span class="mono">${esc(astToStr(dAst))}</span></div>
-        <div class="step-item"><strong>Complemento F':</strong><br><span class="mono">${esc(astToStr(dm.finalAst))}</span></div>
-        <div class="step-item"><strong>De Morgan paso a paso sobre F:</strong><br>${dmSelf.steps.map(st => `<div style="margin-top:4px;"><span class="mono">${esc(st.expr)}</span> <span style="font-size:12px;color:var(--muted)">(${esc(st.rule)})</span></div>`).join('')}</div>`;
-    }
-
-    // Tabla de verdad completa con subcolumnas intermedias
-    let tHtml = '<div class="table-wrap" style="max-height:420px;overflow-y:auto;"><table><thead><tr><th>Índice</th>';
-    m5State.vars.forEach(v => tHtml += `<th class="mono" style="text-align:center">${esc(v)}</th>`);
-    if (showSteps && !keepManual) {
-      m5State.subCols.forEach(sc => tHtml += `<th class="mono" style="text-align:center;color:var(--primary)">${esc(sc.label)}</th>`);
-    }
-    tHtml += '<th style="text-align:center;color:var(--accent)">Salida F</th><th>Término Canónico</th>';
-    if (gOutputs) tHtml += '<th style="text-align:center">G</th>';
-    tHtml += '</tr></thead><tbody>';
-
-    for (let r = 0; r < rows; r++) {
-      const bin = r.toString(2).padStart(n, '0');
-      const fv = m5State.outputs[r];
-      const termStr = fv === 1
-        ? `m<sub>${r}</sub> = ${m5State.vars.map((v, i) => v + (bin[i] === '0' ? "'" : '')).join('·')}`
-        : `M<sub>${r}</sub> = ${m5State.vars.map((v, i) => v + (bin[i] === '1' ? "'" : '')).join(' + ')}`;
-      tHtml += `<tr><td class="mono" style="color:var(--muted)">${r}</td>`;
-      for (const b of bin) tHtml += `<td class="mono" style="text-align:center">${b}</td>`;
-      if (showSteps && !keepManual) {
-        m5State.subVals[r].forEach(sv => tHtml += `<td class="mono" style="text-align:center;color:var(--muted)">${sv}</td>`);
-      }
-      tHtml += `<td style="text-align:center"><button class="btn btn-sm mono" style="min-width:36px;${fv?'background:var(--accent-soft);border-color:var(--accent);color:var(--accent)':''}" onclick="toggleTruthRow(${r})">${fv}</button></td>`;
-      tHtml += `<td class="mono" style="font-size:12px;">${termStr}</td>`;
-      if (gOutputs) {
-        const diff = gOutputs[r] !== fv;
-        tHtml += `<td class="mono" style="text-align:center;${diff?'color:var(--danger);font-weight:700':''}">${gOutputs[r]}</td>`;
-      }
-      tHtml += '</tr>';
-    }
-    document.getElementById('m5TruthOut').innerHTML = tHtml + '</tbody></table></div>';
-  } catch (e) { errBox.textContent = e.message; errBox.classList.remove('hidden'); }
-}
-
-function toggleTruthRow(r) {
-  m5State.outputs[r] = m5State.outputs[r] ? 0 : 1;
-  calcM5(true);
-}
-
-function sendToCircuit() { setVal('m6Expr', document.getElementById('m5ExprF').value); switchModule('mod6'); }
-function sendToKmap() {
-  setVal('m7InputType', 'expr');
-  m7ToggleInputType();
-  setVal('m7ExprIn', document.getElementById('m5ExprF').value);
-  m7ApplyInput();
-  switchModule('mod7');
-}
-
-/* ==================== MÓDULO 6: COMPUERTAS Y CIRCUITOS SVG ==================== */
-let m6Inputs = {};
-function m6Load(expr, tech) { setVal('m6Expr', expr); setVal('m6Tech', tech); buildCircuit(); }
-function synthesizeGates(ast, tech) {
-  const nodes = [], varNodes = {}; let nextId = 1;
-  const addNode = (op, ins, label = '') => { const id = 'g' + (nextId++); nodes.push({ id, op, ins, label }); return id; };
-  const getVar = name => varNodes[name] || (varNodes[name] = addNode('VAR', [], name));
-  const getConst = val => addNode('CONST', [], String(val));
-  if (tech === 'std') {
-    const c = n => n.op==='VAR'?getVar(n.name):n.op==='CONST'?getConst(n.val):n.op==='NOT'?addNode('NOT',[c(n.child)]):n.op==='IMP'?addNode('OR',[addNode('NOT',[c(n.left)]),c(n.right)]):addNode(n.op,[c(n.left),c(n.right)]);
-    return { nodes, outId: c(ast) };
-  }
-  const G = tech === 'nand' ? 'NAND' : 'NOR', notCache = {};
-  const makeNot = id => notCache[id] || (notCache[id] = addNode(G, [id, id]));
-  function cu(n) {
-    if (n.op === 'VAR') return getVar(n.name);
-    if (n.op === 'CONST') return getConst(n.val);
-    if (n.op === 'NOT') {
-      const c = n.child;
-      if (tech === 'nand' && c.op === 'AND') return addNode('NAND', [cu(c.left), cu(c.right)]);
-      if (tech === 'nor' && c.op === 'OR') return addNode('NOR', [cu(c.left), cu(c.right)]);
-      if (tech === 'nor' && c.op === 'XOR') { const a = cu(c.left), b = cu(c.right), g1 = addNode('NOR', [a, b]); return addNode('NOR', [addNode('NOR', [a, g1]), addNode('NOR', [b, g1])]); }
-      if (c.op === 'NOT') return cu(c.child);
-      return makeNot(cu(c));
-    }
-    if (n.op === 'IMP') return cu({ op: 'OR', left: { op: 'NOT', child: n.left }, right: n.right });
-    if (tech === 'nand' && n.op === 'OR') {
-      const gi = nd => nd.op === 'AND' ? addNode('NAND', [cu(nd.left), cu(nd.right)]) : (nd.op === 'NOT' ? cu(nd.child) : makeNot(cu(nd)));
-      return addNode('NAND', [gi(n.left), gi(n.right)]);
-    }
-    if (tech === 'nor' && n.op === 'AND') {
-      const gi = nd => nd.op === 'OR' ? addNode('NOR', [cu(nd.left), cu(nd.right)]) : (nd.op === 'NOT' ? cu(nd.child) : makeNot(cu(nd)));
-      return addNode('NOR', [gi(n.left), gi(n.right)]);
-    }
-    const a = cu(n.left), b = cu(n.right);
-    if (n.op === 'XOR') {
-      if (tech === 'nand') { const g1 = addNode('NAND', [a, b]); return addNode('NAND', [addNode('NAND', [a, g1]), addNode('NAND', [b, g1])]); }
-      const g1 = addNode('NOR', [a, b]); return makeNot(addNode('NOR', [addNode('NOR', [a, g1]), addNode('NOR', [b, g1])]));
-    }
-    if (n.op === 'XNOR') {
-      if (tech === 'nor') { const g1 = addNode('NOR', [a, b]); return addNode('NOR', [addNode('NOR', [a, g1]), addNode('NOR', [b, g1])]); }
-      const g1 = addNode('NAND', [a, b]); return makeNot(addNode('NAND', [addNode('NAND', [a, g1]), addNode('NAND', [b, g1])]));
-    }
-    if (tech === 'nand' && n.op === 'AND') return makeNot(addNode('NAND', [a, b]));
-    if (tech === 'nor' && n.op === 'OR') return makeNot(addNode('NOR', [a, b]));
-    return a;
-  }
-  const rawOut = cu(ast), used = new Set(), byId = Object.fromEntries(nodes.map(nd => [nd.id, nd]));
-  (function mk(id) { if (used.has(id)) return; used.add(id); byId[id].ins.forEach(mk); })(rawOut);
-  return { nodes: nodes.filter(nd => used.has(nd.id)), outId: rawOut };
-}
-function evalGateOp(op, v) { return op==='NOT'?1-v[0]:op==='AND'?(v[0]&v[1]):op==='OR'?(v[0]|v[1]):op==='NAND'?(1-(v[0]&v[1])):op==='NOR'?(1-(v[0]|v[1])):op==='XOR'?(v[0]^v[1]):(1-(v[0]^v[1])); }
-function toggleM6Input(v) { m6Inputs[v] = m6Inputs[v] ? 0 : 1; buildCircuit(); }
-function drawGateShape(op, x, y, fill, stroke, textCol) {
-  let shape = ''; const hb = (op==='NOT'||op==='NAND'||op==='NOR'||op==='XNOR'), bOp = op==='NAND'?'AND':op==='NOR'?'OR':op==='XNOR'?'XOR':op;
-  if (bOp==='NOT') shape=`<polygon points="${x-24},${y-17} ${x+20},${y} ${x-24},${y+17}" fill="${fill}" stroke="${stroke}" stroke-width="2.2" />`;
-  else if (bOp==='AND') shape=`<path d="M ${x-26} ${y-19} L ${x} ${y-19} A 26 19 0 0 1 ${x} ${y+19} L ${x-26} ${y+19} Z" fill="${fill}" stroke="${stroke}" stroke-width="2.2" />`;
-  else if (bOp==='OR') shape=`<path d="M ${x-26} ${y-19} Q ${x-14} ${y} ${x-26} ${y+19} Q ${x+6} ${y+19} ${x+24} ${y} Q ${x+6} ${y-19} ${x-26} ${y-19} Z" fill="${fill}" stroke="${stroke}" stroke-width="2.2" />`;
-  else if (bOp==='XOR') shape=`<path d="M ${x-31} ${y-19} Q ${x-19} ${y} ${x-31} ${y+19}" fill="none" stroke="${stroke}" stroke-width="2.2" /><path d="M ${x-24} ${y-19} Q ${x-12} ${y} ${x-24} ${y+19} Q ${x+8} ${y+19} ${x+24} ${y} Q ${x+8} ${y-19} ${x-24} ${y-19} Z" fill="${fill}" stroke="${stroke}" stroke-width="2.2" />`;
-  return shape + (hb?`<circle cx="${x+27}" cy="${y}" r="5" fill="${fill}" stroke="${stroke}" stroke-width="2.2" />`:'') + `<text x="${x-(bOp==='NOT'?9:2)}" y="${y+4}" text-anchor="middle" font-size="12" font-weight="700" font-family="monospace" fill="${textCol}">${op}</text>`;
-}
-function buildCircuit() {
-  const expr = document.getElementById('m6Expr').value, tech = document.getElementById('m6Tech').value;
-  const errBox = document.getElementById('m6Error'), inBar = document.getElementById('m6InputsBar'), wrap = document.getElementById('m6SvgWrap');
-  try {
-    const parsed = parseBool(expr); errBox.classList.add('hidden');
-    parsed.vars.forEach(v => { if (!(v in m6Inputs)) m6Inputs[v] = 0; });
-    inBar.innerHTML = parsed.vars.map(v => `<button class="btn ${m6Inputs[v]?'btn-primary':''}" onclick="toggleM6Input('${esc(v)}')"><span class="mono">${esc(v)} = ${m6Inputs[v]}</span></button>`).join('');
-    const { nodes, outId } = synthesizeGates(parsed.ast, tech), byId = Object.fromEntries(nodes.map(nd => [nd.id, nd]));
-    const level = {}, valMap = {};
-    nodes.forEach(nd => {
-      if (nd.op==='VAR') { level[nd.id]=0; valMap[nd.id]=m6Inputs[nd.label]?1:0; }
-      else if (nd.op==='CONST') { level[nd.id]=0; valMap[nd.id]=Number(nd.label); }
-      else { level[nd.id]=Math.max(...nd.ins.map(i=>level[i]))+1; valMap[nd.id]=evalGateOp(nd.op,nd.ins.map(i=>valMap[i])); }
-    });
-    const maxLvl = Math.max(...Object.values(level), 1), colGroups = Array.from({ length: maxLvl + 1 }, () => []);
-    nodes.forEach(nd => colGroups[level[nd.id]].push(nd));
-    const colW = 148, rowH = 68, padX = 56, padY = 36, maxRows = Math.max(...colGroups.map(g => g.length), 1);
-    const svgW = Math.max(560, (maxLvl + 2) * colW + padX), svgH = Math.max(220, maxRows * rowH + padY * 2), pos = {};
-    colGroups.forEach((grp, lx) => { const sy = (svgH - grp.length * rowH) / 2 + rowH / 2; grp.forEach((nd, idx) => pos[nd.id] = { x: padX + lx * colW, y: sy + idx * rowH }); });
-    const isLight = document.documentElement.classList.contains('light');
-    const cHigh = '#10b981', cLow = isLight ? '#94a3b8' : '#475569', cCard = isLight ? '#f8fafc' : '#1a2542', cText = isLight ? '#0f172a' : '#eef2ff', cStroke = isLight ? '#334155' : '#64748b';
-    let svg = `<svg width="${svgW}" height="${svgH}" viewBox="0 0 ${svgW} ${svgH}" style="display:block;min-width:${svgW}px;">`;
-    nodes.forEach(nd => { const p2 = pos[nd.id]; nd.ins.forEach((inId, idx) => { const p1=pos[inId], yOff=nd.ins.length===1?0:(idx===0?-10:10), x1=p1.x+(byId[inId].op==='VAR'||byId[inId].op==='CONST'?28:34), y1=p1.y, x2=p2.x-26, y2=p2.y+yOff, mx=(x1+x2)/2, h=valMap[inId]===1; svg+=`<path d="M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}" fill="none" stroke="${h?cHigh:cLow}" stroke-width="${h?2.8:2}" />`; }); });
-    const outPos = pos[outId], outHigh = valMap[outId] === 1, fx = outPos.x + 84;
-    svg += `<line x1="${outPos.x+34}" y1="${outPos.y}" x2="${fx}" y2="${outPos.y}" stroke="${outHigh?cHigh:cLow}" stroke-width="3" /><circle cx="${fx+14}" cy="${outPos.y}" r="16" fill="${outHigh?'rgba(16,185,129,0.22)':cCard}" stroke="${outHigh?cHigh:cStroke}" stroke-width="2.5" /><text x="${fx+14}" y="${outPos.y+5}" text-anchor="middle" font-size="14" font-weight="700" font-family="monospace" fill="${outHigh?cHigh:cText}">F=${valMap[outId]}</text>`;
-    nodes.forEach(nd => {
-      const { x, y } = pos[nd.id], v = valMap[nd.id], st = v ? cHigh : cStroke;
-      if (nd.op==='VAR'||nd.op==='CONST') svg += `<rect x="${x-28}" y="${y-16}" width="56" height="32" rx="8" fill="${v?'rgba(16,185,129,0.18)':cCard}" stroke="${st}" stroke-width="2" /><text x="${x}" y="${y+5}" text-anchor="middle" font-size="13" font-weight="700" font-family="monospace" fill="${cText}">${esc(nd.label)}=${v}</text>`;
-      else svg += drawGateShape(nd.op, x, y, cCard, st, cText);
-    });
-    wrap.innerHTML = svg + '</svg>';
-    document.getElementById('m6Stats').textContent = `Total compuertas: ${nodes.filter(nd => nd.op !== 'VAR' && nd.op !== 'CONST').length} (${tech.toUpperCase()})`;
-  } catch (e) { errBox.textContent = e.message; errBox.classList.remove('hidden'); }
-}
-const GATE_INFO = {
-  AND:{eq:'F = A · B',rule:'Salida 1 solo si todas son 1.',use:'Enable y máscaras.'},
-  OR:{eq:'F = A + B',rule:'Salida 1 si al menos una es 1.',use:'Banderas IRQ.'},
-  NOT:{eq:'F = A\'',rule:'Invierte la entrada.',use:'Literales complementados.'},
-  NAND:{eq:'F = (A · B)\'',rule:'Salida 0 solo si todas son 1.',use:'Universal CMOS.'},
-  NOR:{eq:'F = (A + B)\'',rule:'Salida 1 solo si todas son 0.',use:'Zero Flag y Latches.'},
-  XOR:{eq:'F = A ⊕ B',rule:'Salida 1 si son distintas.',use:'Sumadores, Gray y paridad.'},
-  XNOR:{eq:'F = (A ⊕ B)\'',rule:'Salida 1 si son iguales.',use:'Comparadores e IA XNOR-Net.'}
-};
-let curGate = 'AND', gateA = 0, gateB = 1;
-function selectGate(g) { curGate = g; renderGateDemo(); }
-function toggleGateIn(w) { if (w==='A') gateA=1-gateA; else gateB=1-gateB; renderGateDemo(); }
-function renderGateDemo() {
-  const box = document.getElementById('m6GateDemo'), info = GATE_INFO[curGate], isU = curGate === 'NOT', res = evalGateOp(curGate, isU ? [gateA] : [gateA, gateB]);
-  const isLight = document.documentElement.classList.contains('light'), cHigh='#10b981', cLow=isLight?'#94a3b8':'#475569', cCard=isLight?'#f8fafc':'#1a2542', cText=isLight?'#0f172a':'#eef2ff';
-  let svg = `<svg width="280" height="120" viewBox="0 0 280 120"><line x1="20" y1="${isU?60:44}" x2="108" y2="${isU?60:44}" stroke="${gateA?cHigh:cLow}" stroke-width="3"/><text x="12" y="${isU?64:48}" font-size="13" font-family="monospace" font-weight="700" fill="${cText}">A=${gateA}</text>`;
-  if (!isU) svg += `<line x1="20" y1="76" x2="108" y2="76" stroke="${gateB?cHigh:cLow}" stroke-width="3"/><text x="12" y="80" font-size="13" font-family="monospace" font-weight="700" fill="${cText}">B=${gateB}</text>`;
-  svg += `<line x1="162" y1="60" x2="225" y2="60" stroke="${res?cHigh:cLow}" stroke-width="3"/>${drawGateShape(curGate,134,60,cCard,res?cHigh:cLow,cText)}<circle cx="240" cy="60" r="16" fill="${res?'rgba(16,185,129,0.2)':cCard}" stroke="${res?cHigh:cLow}" stroke-width="2.5"/><text x="240" y="65" text-anchor="middle" font-size="14" font-family="monospace" font-weight="700" fill="${res?cHigh:cText}">F=${res}</text></svg>`;
-  const combos = isU ? [[0],[1]] : [[0,0],[0,1],[1,0],[1,1]];
-  box.innerHTML = `<div class="grid-2"><div><div class="pill-row" style="margin-bottom:10px;"><button class="btn ${gateA?'btn-primary':''}" onclick="toggleGateIn('A')">A = ${gateA}</button>${isU?'':`<button class="btn ${gateB?'btn-primary':''}" onclick="toggleGateIn('B')">B = ${gateB}</button>`}</div>${svg}<div class="step-item" style="margin-top:8px;"><strong>${info.eq}</strong> — ${info.rule} (${info.use})</div></div><div class="table-wrap"><table><thead><tr><th>A</th>${isU?'':'<th>B</th>'}<th>F</th></tr></thead><tbody>${combos.map(c=>`<tr><td class="mono">${c[0]}</td>${isU?'':`<td class="mono">${c[1]}</td>`}<td class="mono">${evalGateOp(curGate,c)}</td></tr>`).join('')}</tbody></table></div></div>`;
-}
-function renderAssocDemo() {
-  let rows = '';
-  for (let i=0;i<8;i++) {
-    const A=(i>>2)&1, B=(i>>1)&1, C=i&1, casc=!((!(A||B))||C)?1:0, nor3=!(A||B||C)?1:0;
-    rows += `<tr style="${casc!==nor3?'background:var(--danger-soft);':''}"><td class="mono">${A}</td><td class="mono">${B}</td><td class="mono">${C}</td><td class="mono">${casc}</td><td class="mono">${nor3}</td><td>${casc!==nor3?'<span class="tag tag-red">Difieren ≠</span>':'<span class="tag tag-green">Igual</span>'}</td></tr>`;
-  }
-  document.getElementById('m6AssocDemo').innerHTML = `<div class="table-wrap"><table><thead><tr><th>A</th><th>B</th><th>C</th><th>((A+B)'+C)'</th><th>(A+B+C)'</th><th>Comparación</th></tr></thead><tbody>${rows}</tbody></table></div>`;
-}
-
-/* ==================== MÓDULO 7: MAPAS DE KARNAUGH Y QUINE-MCCLUSKEY ==================== */
-const LOOP_COLORS = ['#10b981', '#3b82f6', '#f59e0b', '#ec4899', '#a855f7', '#06b6d4', '#84cc16', '#f97316'];
-const GRAY2 = ['00', '01', '11', '10'];
-let m7Cells = new Array(16).fill(0); // 0, 1, or 'X'
-let m7HighlightIdx = -1;
-
-function m7PresetSop(nVars, onesStr, dcStr) {
-  const defNames = ['A','B','C','D','E'].slice(0, nVars).join(',');
-  setVal('m7VarsCount', nVars);
-  setVal('m7VarNames', defNames);
-  setVal('m7InputType', 'sop');
-  m7ToggleInputType();
-  setVal('m7MainList', onesStr);
-  setVal('m7DcList', dcStr);
-  m7ApplyInput();
-}
-
-function m7PresetExpr(expr) {
-  setVal('m7InputType', 'expr');
-  m7ToggleInputType();
-  setVal('m7ExprIn', expr);
-  m7ApplyInput();
-}
-
-function m7RebuildDefaults() {
-  const n = parseInt(document.getElementById('m7VarsCount').value) || 4;
-  setVal('m7VarNames', ['A','B','C','D','E'].slice(0, n).join(','));
-  m7Cells = new Array(1 << n).fill(0);
-  m7HighlightIdx = -1;
-  m7SyncListsFromCells();
-  m7Solve();
-}
-
-function m7ToggleInputType() {
-  const t = document.getElementById('m7InputType').value;
-  document.getElementById('m7RowMinterms').classList.toggle('hidden', t === 'expr');
-  document.getElementById('m7RowExpr').classList.toggle('hidden', t !== 'expr');
-  document.getElementById('m7MainListLabel').textContent = t === 'pos'
-    ? 'Maxitérminos ΠM (índices donde F = 0, separados por coma)'
-    : 'Minitérminos Σm (índices donde F = 1, separados por coma)';
-}
-
-function m7GetVarNames() {
-  const n = parseInt(document.getElementById('m7VarsCount').value) || 4;
-  const raw = document.getElementById('m7VarNames').value.split(',').map(s => s.trim()).filter(Boolean);
-  const def = ['A','B','C','D','E'];
-  const out = [];
-  for (let i = 0; i < n; i++) out.push(raw[i] || def[i]);
-  return out;
-}
-
-function m7ParseIdxList(str, maxIdx) {
-  if (!str.trim()) return [];
-  return str.split(/[\s,;]+/).filter(Boolean).map(tok => {
-    const v = parseInt(tok, 10);
-    if (isNaN(v) || v < 0 || v > maxIdx) throw new Error(`Índice "${tok}" fuera de rango [0, ${maxIdx}].`);
-    return v;
-  });
-}
-
-function m7ApplyInput() {
-  const errBox = document.getElementById('m7Error');
-  const type = document.getElementById('m7InputType').value;
-  try {
-    errBox.classList.add('hidden');
-    if (type === 'expr') {
-      const parsed = parseBool(document.getElementById('m7ExprIn').value);
-      const n = parsed.vars.length;
-      if (n < 2 || n > 5) throw new Error('El Mapa K soporta expresiones de 2 a 5 variables.');
-      setVal('m7VarsCount', n);
-      setVal('m7VarNames', parsed.vars.join(','));
-      const total = 1 << n;
-      m7Cells = new Array(total).fill(0);
-      for (let r = 0; r < total; r++) {
-        const env = {};
-        for (let i = 0; i < n; i++) env[parsed.vars[i]] = (r >> (n - 1 - i)) & 1;
-        m7Cells[r] = evalAst(parsed.ast, env);
-      }
-    } else {
-      const n = parseInt(document.getElementById('m7VarsCount').value) || 4;
-      const total = 1 << n;
-      const mainList = m7ParseIdxList(document.getElementById('m7MainList').value, total - 1);
-      const dcList = m7ParseIdxList(document.getElementById('m7DcList').value, total - 1);
-      m7Cells = new Array(total).fill(type === 'pos' ? 1 : 0);
-      mainList.forEach(idx => m7Cells[idx] = (type === 'pos' ? 0 : 1));
-      dcList.forEach(idx => m7Cells[idx] = 'X');
-    }
-    m7HighlightIdx = -1;
-    m7Solve();
-  } catch (e) {
-    errBox.textContent = e.message;
-    errBox.classList.remove('hidden');
-  }
-}
-
-function m7ClearAll(val) {
-  const n = parseInt(document.getElementById('m7VarsCount').value) || 4;
-  m7Cells = new Array(1 << n).fill(val);
-  m7HighlightIdx = -1;
-  m7SyncListsFromCells();
-  m7Solve();
-}
-
-function m7CycleCell(idx) {
-  const cur = m7Cells[idx];
-  m7Cells[idx] = cur === 0 ? 1 : (cur === 1 ? 'X' : 0);
-  m7HighlightIdx = -1;
-  m7SyncListsFromCells();
-  m7Solve();
-}
-
-function m7SyncListsFromCells() {
-  const type = document.getElementById('m7InputType').value;
-  if (type === 'expr') return;
-  const mains = [], dcs = [];
-  m7Cells.forEach((v, idx) => {
-    if (v === 'X') dcs.push(idx);
-    else if ((type === 'pos' && v === 0) || (type === 'sop' && v === 1)) mains.push(idx);
-  });
-  setVal('m7MainList', mains.join(','));
-  setVal('m7DcList', dcs.join(','));
-}
-
-function m7SetHighlight(idx) {
-  m7HighlightIdx = (m7HighlightIdx === idx) ? -1 : idx;
-  m7Solve();
-}
-
-function explainImplicant(imp, vars, isPos) {
-  const n = vars.length;
-  const fixed = [], eliminated = [];
-  for (let i = 0; i < n; i++) {
-    const bp = n - 1 - i;
-    if ((imp.mask >> bp) & 1) eliminated.push(vars[i]);
-    else fixed.push({ name: vars[i], val: (imp.val >> bp) & 1 });
-  }
-  const term = impToTerm(imp, vars, isPos);
-  const fixedTxt = fixed.map(f => `${f.name}=${f.val}`).join(', ') || 'ninguna';
-  const elimTxt = eliminated.length ? eliminated.join(', ') : 'ninguna (grupo de 1 celda)';
-  return { term, fixedTxt, elimTxt, size: imp.src ? imp.src.length : (1 << eliminated.length) };
-}
-
-function findContiguousRanges(indices, maxLen) {
-  if (indices.length === maxLen) return [{ start: 0, end: maxLen - 1, wrapLeft: false, wrapRight: false }];
-  if (indices.length === 1) return [{ start: indices[0], end: indices[0], wrapLeft: false, wrapRight: false }];
-  if (indices.length === 2 && indices[0] === 0 && indices[1] === maxLen - 1) {
-    return [
-      { start: 0, end: 0, wrapLeft: true, wrapRight: false },
-      { start: maxLen - 1, end: maxLen - 1, wrapLeft: false, wrapRight: true }
-    ];
-  }
-  return [{ start: indices[0], end: indices[indices.length - 1], wrapLeft: false, wrapRight: false }];
-}
-
-function render2DKmapGrid(nSub, subVars, rowBitShift, colBitShift, layerOffset, layerTitle, activeImps, nTotalVars) {
-  const rowBits = (nSub === 4) ? GRAY2 : ['0', '1'];
-  const colBits = (nSub === 2) ? ['0', '1'] : GRAY2;
-  const rowLabel = (nSub === 4) ? subVars[0] + subVars[1] : subVars[0];
-  const colLabel = (nSub === 2) ? subVars[1] : (nSub === 3 ? subVars[1] + subVars[2] : subVars[2] + subVars[3]);
-
-  const R = rowBits.length, C = colBits.length;
-  const cellW = 74, cellH = 58, headW = 68, headH = 38;
-  const totalW = headW + C * cellW + 16;
-  const totalH = headH + R * cellH + 16;
-
-  // Construir tabla base posicionada exactamente bajo SVG overlay
-  let html = `<div style="margin-bottom:10px;">`;
-  if (layerTitle) html += `<div style="font-size:13px;font-weight:700;margin-bottom:6px;color:var(--primary)">${layerTitle}</div>`;
-  html += `<div style="position:relative;width:${totalW}px;height:${totalH}px;">`;
-
-  // Cabezal esquina
-  html += `<div class="mono" style="position:absolute;left:0;top:0;width:${headW}px;height:${headH}px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;background:var(--card-2);border:1px solid var(--border);border-radius:8px 0 0 0;">${esc(rowLabel)} \\ ${esc(colLabel)}</div>`;
-  colBits.forEach((cb, c) => {
-    html += `<div class="mono" style="position:absolute;left:${headW + c * cellW}px;top:0;width:${cellW}px;height:${headH}px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:var(--card-2);border:1px solid var(--border);${c===C-1?'border-radius:0 8px 0 0;':''}">${cb}</div>`;
-  });
-  rowBits.forEach((rb, r) => {
-    html += `<div class="mono" style="position:absolute;left:0;top:${headH + r * cellH}px;width:${headW}px;height:${cellH}px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:var(--card-2);border:1px solid var(--border);${r===R-1?'border-radius:0 0 0 8px;':''}">${rb}</div>`;
-    colBits.forEach((cb, c) => {
-      const localIdx = parseInt(rb + cb, 2);
-      const mIdx = layerOffset + localIdx;
-      const val = m7Cells[mIdx];
-      const bg = val === 1 ? 'var(--accent-soft)' : (val === 'X' ? 'var(--warn-soft)' : 'var(--card)');
-      const col = val === 1 ? 'var(--accent)' : (val === 'X' ? 'var(--warn)' : 'var(--muted)');
-      html += `<button onclick="m7CycleCell(${mIdx})" style="position:absolute;left:${headW + c * cellW}px;top:${headH + r * cellH}px;width:${cellW}px;height:${cellH}px;background:${bg};border:1px solid var(--border);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px;color:var(--fg);">
-        <span class="mono" style="font-size:18px;font-weight:800;color:${col};line-height:1.1;">${val}</span>
-        <span class="mono" style="font-size:12px;color:var(--muted);">m<sub>${mIdx}</sub></span>
-      </button>`;
-    });
-  });
-
-  // SVG overlay para los lazos de colores
-  let svg = `<svg width="${totalW}" height="${totalH}" viewBox="0 0 ${totalW} ${totalH}" style="position:absolute;left:0;top:0;pointer-events:none;">`;
-  activeImps.forEach((imp, gIdx) => {
-    if (m7HighlightIdx !== -1 && m7HighlightIdx !== gIdx) return;
-    // Verificar si este implicante aplica a esta capa (para 5 vars, bit MSB es A)
-    if (nTotalVars === 5) {
-      const aMasked = (imp.mask >> 4) & 1;
-      const aVal = (imp.val >> 4) & 1;
-      const isLayer1 = layerOffset === 16 ? 1 : 0;
-      if (!aMasked && aVal !== isLayer1) return;
-    }
-
-    // Encontrar filas y columnas cubiertas en esta capa 2D
-    const rowSet = new Set(), colSet = new Set();
-    for (let r = 0; r < R; r++) {
-      for (let c = 0; c < C; c++) {
-        const mIdx = layerOffset + parseInt(rowBits[r] + colBits[c], 2);
-        if ((mIdx & ~imp.mask) === imp.val) {
-          rowSet.add(r); colSet.add(c);
-        }
-      }
-    }
-    if (!rowSet.size || !colSet.size) return;
-
-    const rRanges = findContiguousRanges(Array.from(rowSet).sort((a,b)=>a-b), R);
-    const cRanges = findContiguousRanges(Array.from(colSet).sort((a,b)=>a-b), C);
-    const color = LOOP_COLORS[gIdx % LOOP_COLORS.length];
-    const inset = 5 + (gIdx % 4) * 3.5;
-
-    rRanges.forEach(rr => {
-      cRanges.forEach(cr => {
-        const x1 = headW + cr.start * cellW + (cr.wrapLeft ? 0 : inset);
-        const x2 = headW + (cr.end + 1) * cellW - (cr.wrapRight ? 0 : inset);
-        const y1 = headH + rr.start * cellH + (rr.wrapLeft ? 0 : inset);
-        const y2 = headH + (rr.end + 1) * cellH - (rr.wrapRight ? 0 : inset);
-        const w = Math.max(12, x2 - x1), h = Math.max(12, y2 - y1);
-        svg += `<rect x="${x1}" y="${y1}" width="${w}" height="${h}" rx="12" fill="${color}1c" stroke="${color}" stroke-width="2.6" ${(cr.wrapLeft||cr.wrapRight||rr.wrapLeft||rr.wrapRight)?'stroke-dasharray="6,3"':''} />`;
-      });
-    });
-  });
-  svg += '</svg>';
-
-  html += svg + '</div></div>';
-  return html;
-}
-
-function m7Solve() {
-  const n = parseInt(document.getElementById('m7VarsCount').value) || 4;
-  const vars = m7GetVarNames();
-  const goal = document.getElementById('m7Goal').value; // 'sop' o 'pos'
-  const isPos = (goal === 'pos');
-
-  const ones = [], zeros = [], dcs = [];
-  m7Cells.forEach((v, i) => {
-    if (v === 1) ones.push(i);
-    else if (v === 0) zeros.push(i);
-    else dcs.push(i);
-  });
-
-  const targets = isPos ? zeros : ones;
-  const qm = quineMcCluskeyDetailed(n, targets, dcs);
-  const chosen = qm.solutions[0] || [];
-
-  // También calcular sin Don't Care para comparar ahorro
-  let dcSavingsHtml = '';
-  if (dcs.length > 0 && !qm.isConst) {
-    const qmNoDc = quineMcCluskeyDetailed(n, targets, []);
-    const cNoDc = qmNoDc.solutions[0] || [];
-    const litsWith = chosen.reduce((s, p) => s + (n - p.mask.toString(2).split('1').length + 1), 0);
-    const litsNo = cNoDc.reduce((s, p) => s + (n - p.mask.toString(2).split('1').length + 1), 0);
-    const exprNo = isPos ? implicantsToPos(cNoDc, vars) : implicantsToSop(cNoDc, vars);
-    dcSavingsHtml = `<div class="alert alert-info"><strong>Ahorro gracias a Don't Care (X):</strong> Sin usar <code>X</code> sería <span class="mono">${esc(exprNo)}</span> (${cNoDc.length} términos, ${litsNo} literales). Con <code>X</code> se reduce a <strong>${chosen.length} términos, ${litsWith} literales</strong> (ahorro de ${Math.max(0, litsNo - litsWith)} literal(es)).</div>`;
-  }
-
-  // Render Mapa K (2-4 vars o 2 capas para 5 vars)
-  const board = document.getElementById('m7KmapBoard');
-  if (n === 5) {
-    const subV = vars.slice(1);
-    board.innerHTML = `<div style="display:flex;flex-wrap:wrap;gap:18px;">
-      ${render2DKmapGrid(4, subV, 2, 0, 0, `Capa ${vars[0]} = 0 (m₀ – m₁₅)`, chosen, 5)}
-      ${render2DKmapGrid(4, subV, 2, 0, 16, `Capa ${vars[0]} = 1 (m₁₆ – m₃₁)`, chosen, 5)}
-    </div>`;
-  } else {
-    board.innerHTML = render2DKmapGrid(n, vars, 0, 0, 0, '', chosen, n);
-  }
-
-  // Badge y Solución
-  document.getElementById('m7GoalBadge').textContent = isPos ? 'POS (Agrupando 0s)' : 'SOP (Agrupando 1s)';
-  const solOut = document.getElementById('m7SolutionOut');
-
-  let finalExpr = '';
-  if (qm.isConst) {
-    finalExpr = isPos ? String(1 - qm.constVal) : String(qm.constVal);
-    solOut.innerHTML = `<div class="alert alert-ok"><strong class="mono" style="font-size:17px;">F = ${finalExpr}</strong> (función constante).</div>`;
-  } else {
-    finalExpr = isPos ? implicantsToPos(chosen, vars) : implicantsToSop(chosen, vars);
-    let altHtml = '';
-    if (qm.solutions.length > 1) {
-      altHtml = `<div class="alert alert-info"><strong>Función cíclica / múltiples soluciones mínimas equivalentes (${qm.solutions.length}):</strong><br>` +
-        qm.solutions.map((sol, idx) => `<span class="mono">Solución ${idx + 1}: F = ${esc(isPos ? implicantsToPos(sol, vars) : implicantsToSop(sol, vars))}</span>`).join('<br>') + '</div>';
-    }
-
-    const cardsHtml = chosen.map((imp, idx) => {
-      const color = LOOP_COLORS[idx % LOOP_COLORS.length];
-      const info = explainImplicant(imp, vars, isPos);
-      const isEss = qm.essentialPIs.includes(imp);
-      const essM = qm.essentialReason.get(imp);
-      const active = m7HighlightIdx === idx;
-      const cellTags = (imp.src || []).map(m => {
-        const isX = m7Cells[m] === 'X';
-        return `${isPos && !isX ? 'M' : 'm'}<sub>${m}</sub>${isX ? '(X)' : ''}`;
-      }).join(', ');
-      return `<div class="group-card ${active ? 'active-group' : ''}" onclick="m7SetHighlight(${idx})" style="border-left:5px solid ${color};">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-          <strong class="mono" style="font-size:15px;color:${color}">Grupo ${idx + 1}: ${esc(info.term)}</strong>
-          ${isEss ? `<span class="tag tag-green">EPI Esencial (único en ${isPos?'M':'m'}${essM})</span>` : `<span class="tag tag-purple">Implicante Primo</span>`}
-        </div>
-        <div style="font-size:12px;margin-top:4px;">
-          <strong>Celdas (${info.size}):</strong> <span class="mono">{${cellTags}}</span><br>
-          <strong>Se mantienen fijas:</strong> <span class="mono">${esc(info.fixedTxt)}</span> • <strong>Se eliminan:</strong> <span class="mono">${esc(info.elimTxt)}</span>
-        </div>
-      </div>`;
-    }).join('');
-
-    solOut.innerHTML = `
-      <div class="alert alert-ok"><div style="font-size:12px;color:var(--muted);font-weight:600;">Ecuación Mínima ${isPos ? 'POS' : 'SOP'} (${chosen.length} grupo(s)):</div><strong class="mono" style="font-size:18px;">F = ${esc(finalExpr)}</strong></div>
-      ${altHtml}${dcSavingsHtml}
-      <div style="font-size:12px;color:var(--muted);margin-bottom:6px;">Haz clic en un grupo para aislar su lazo en el mapa:</div>
-      ${cardsHtml}
-      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
-        <button class="btn btn-sm btn-primary" onclick="m7SendToCircuit('${esc(finalExpr)}','${isPos?'nor':'nand'}')">Implementar en ${isPos?'NOR':'NAND'} (M6) →</button>
-      </div>`;
-  }
-
-  // Análisis extra: formas canónicas + detección de Riesgo Estático
-  let hazHtml = '';
-  if (!isPos && qm.hazards && qm.hazards.length > 0) {
-    hazHtml = `<div class="alert alert-warn" style="margin-top:10px;"><strong>⚠ Riesgo Estático (Static-1 Hazard) Detectado:</strong><br>` +
-      qm.hazards.map(h => `Transición adyacente sin puente entre <span class="mono">m<sub>${h.a}</sub> ↔ m<sub>${h.b}</sub></span> → Agrega el término de consenso <strong class="mono">+ ${esc(implicantsToSop([h.bridge], vars))}</strong> para eliminar el glitch.`).join('<br>') + `</div>`;
-  } else if (!isPos && chosen.length > 1) {
-    hazHtml = `<div class="alert alert-ok" style="margin-top:10px;"><strong>Libre de Riesgo Estático-1:</strong> Todos los pares adyacentes de unos comparten al menos un lazo.</div>`;
-  }
-
-  document.getElementById('m7ExtraAnalysis').innerHTML = `
-    <div class="card-title"><span>Resumen Canónico y Análisis de Hardware</span></div>
-    <div class="grid-2">
-      <div class="stat-box"><div class="stat-label">Minitérminos (SOP)</div><div class="stat-value" style="font-size:14px;">Σm(${ones.join(', ') || '∅'})${dcs.length ? ` + d(${dcs.join(', ')})` : ''}</div></div>
-      <div class="stat-box"><div class="stat-label">Maxitérminos (POS)</div><div class="stat-value" style="font-size:14px;">ΠM(${zeros.join(', ') || '∅'})${dcs.length ? ` · D(${dcs.join(', ')})` : ''}</div></div>
-    </div>
-    ${hazHtml}
-  `;
-
-  // Render Subtab 2: Método Tabular Completo Quine-McCluskey
-  renderQmTabular(n, vars, targets, dcs, qm, isPos);
-}
-
-function m7SendToCircuit(expr, tech) {
-  setVal('m6Expr', expr);
-  setVal('m6Tech', tech);
-  switchModule('mod6');
-}
-
-function renderQmTabular(n, vars, targets, dcs, qm, isPos) {
-  const out = document.getElementById('m7QmOut');
-  if (qm.isConst) {
-    out.innerHTML = `<div class="alert alert-info">La función es una constante (${isPos ? 1 - qm.constVal : qm.constVal}); no requiere tabulación Quine-McCluskey.</div>`;
-    return;
-  }
-
-  // Paso 1 y Paso 2: Columnas de emparejamiento
-  let colsHtml = '<div style="display:flex;gap:14px;overflow-x:auto;padding-bottom:8px;">';
-  qm.columns.forEach((col, cIdx) => {
-    colsHtml += `<div style="min-width:250px;flex:1;"><div class="tag tag-blue" style="margin-bottom:6px;">${cIdx === 0 ? 'Paso 1: Agrupación por Peso' : `Paso 2.${cIdx}: Emparejamiento`}</div><div class="table-wrap"><table><thead><tr><th>Peso</th><th>Celdas</th><th>Binario</th><th>Estado</th></tr></thead><tbody>`;
-    col.forEach(grp => {
-      grp.items.forEach(it => {
-        const pat = impPatternStr(it, n);
-        const srcStr = it.src.join(',') + (it.isDC ? ' (X)' : '');
-        const badge = it.used ? '<span class="tag tag-green">✓ Comb.</span>' : (targets.some(m => it.cov.has(m)) ? '<span class="tag tag-amber">★ PI</span>' : '<span class="tag tag-purple">Solo X</span>');
-        colsHtml += `<tr><td class="mono">${grp.weight}</td><td class="mono">${srcStr}</td><td class="mono"><strong>${pat}</strong></td><td>${badge}</td></tr>`;
-      });
-    });
-    colsHtml += '</tbody></table></div></div>';
-  });
-  colsHtml += '</div>';
-
-  // Paso 3: Tabla de Cobertura (excluyendo las X!)
-  let covHtml = `<div style="margin-top:14px;"><div class="tag tag-green" style="margin-bottom:8px;">Paso 3: Tabla de Cobertura (solo ${isPos ? 'maxitérminos' : 'minitérminos'} reales; las X se excluyen)</div>`;
-  covHtml += '<div class="table-wrap"><table><thead><tr><th>Implicante Primo (PI)</th><th>Término</th>';
-  targets.forEach(m => covHtml += `<th class="mono" style="text-align:center">${isPos ? 'M' : 'm'}${m}</th>`);
-  covHtml += '<th>Tipo</th></tr></thead><tbody>';
-
-  qm.primes.forEach(p => {
-    const isEss = qm.essentialPIs.includes(p);
-    const term = impToTerm(p, vars, isPos);
-    covHtml += `<tr style="${isEss ? 'background:var(--accent-soft);' : ''}"><td class="mono">${impPatternStr(p, n)} (${p.src.join(',')})</td><td class="mono"><strong>${esc(term)}</strong></td>`;
-    targets.forEach(m => {
-      covHtml += `<td class="mono" style="text-align:center;font-weight:700;">${p.cov.has(m) ? '✕' : ''}</td>`;
-    });
-    covHtml += `<td>${isEss ? '<span class="tag tag-green">EPI Esencial</span>' : '<span class="tag tag-blue">PI</span>'}</td></tr>`;
-  });
-  covHtml += '</tbody></table></div></div>';
-
-  const solStr = isPos ? implicantsToPos(qm.solutions[0] || [], vars) : implicantsToSop(qm.solutions[0] || [], vars);
-  out.innerHTML = colsHtml + covHtml + `<div class="alert alert-ok" style="margin-top:12px;">Expresión mínima obtenida por Quine-McCluskey: <strong class="mono" style="font-size:16px;">F = ${esc(solStr)}</strong></div>`;
-}
-
-/* ==================== INICIALIZACIÓN ==================== */
-calcM1();
-solveBaseEq();
-sortMultiBase();
-calcBus();
-calcM2();
-calcM3();
-renderM3Inspector();
-calcM4Codes();
-checkBcdFrame();
-calcM4Math();
-calcM4Gray();
-calcHamming();
-calcAscii();
-calcM5();
-m7ApplyInput();
+  calcM1(); solveBaseEq(); sortMultiBase(); calcBus();
+  calcM2(); calcM3(); renderM3Inspector();
+  calcM4Codes(); checkBcdFrame(); calcM4Math(); calcM4Gray(); calcHamming(); calcAscii();
+  calcM5(); m7ApplyInput();
+  m8Init(); m9Init(); renderM10All();
 </script>
 </body>
 </html>

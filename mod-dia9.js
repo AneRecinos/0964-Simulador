@@ -676,11 +676,11 @@ function m10SolveSequence() {
         }
       } else if (Sn === 0 && Rn === 1) {
         prevForbidden = false; Q = 1; Qn = 0;
-        stateBadge = '<span class="tag tag-green">SET (S'=0)</span>';
+        stateBadge = "<span class=\"tag tag-green\">SET (S'=0)</span>";
         calcDesc = `S'=0 entra a NAND 1 → fuerza <span class="mono">Q = (0 · ${prevQn})' = 1</span>. Este 1 va a NAND 2 con R'=1 → <span class="mono">Q' = (1 · 1)' = 0</span>.`;
       } else {
         prevForbidden = false; Q = 0; Qn = 1;
-        stateBadge = '<span class="tag tag-purple">RESET (R'=0)</span>';
+        stateBadge = "<span class=\"tag tag-purple\">RESET (R'=0)</span>";
         calcDesc = `R'=0 entra a NAND 2 → fuerza <span class="mono">Q' = (0 · ${prevQ})' = 1</span>. Este 1 va a NAND 1 con S'=1 → <span class="mono">Q = (1 · 1)' = 0</span>.`;
       }
     } else if (type === 'gated_sr') {

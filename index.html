@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Simulador Interactivo — Organización Computacional (0964) USAC</title>
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=20261215b" />
 </head>
 <body>
 <div class="app-shell">
@@ -689,15 +689,22 @@
   </main>
 </div>
 
-<script src="core.js"></script>
-<script src="mod-u1-extra.js"></script>
-<script src="mod-dia9.js"></script>
+<script src="core.js?v=20261215b"></script>
+<script src="mod-u1-extra.js?v=20261215b"></script>
+<script src="mod-dia9.js?v=20261215b"></script>
 <script>
-  calcM1(); solveBaseEq(); sortMultiBase(); calcBus();
-  calcM2(); calcM3(); renderM3Inspector();
-  calcM4Codes(); checkBcdFrame(); calcM4Math(); calcM4Gray(); calcHamming(); calcAscii();
-  calcM5(); m7ApplyInput();
-  m8Init(); m9Init(); renderM10All();
+  try { calcM1(); solveBaseEq(); sortMultiBase(); calcBus(); } catch(e) { console.error(e); }
+  try { calcM2(); calcM3(); renderM3Inspector(); } catch(e) { console.error(e); }
+  try { calcM4Codes(); checkBcdFrame(); calcM4Math(); calcM4Gray(); calcHamming(); calcAscii(); } catch(e) { console.error(e); }
+  try { calcM5(); m7ApplyInput(); } catch(e) { console.error(e); }
+  try { if (typeof m8Init === 'function') m8Init(); } catch(e) { console.error(e); }
+  try { if (typeof m9Init === 'function') m9Init(); } catch(e) { console.error(e); }
+  try {
+    if (typeof renderM10All === 'function') renderM10All();
+    if (typeof m10SolveCurrent !== 'function') {
+      document.getElementById('m10SolverOut').innerHTML = '<div class="alert alert-danger"><strong>Falta actualizar <code>mod-dia9.js</code> en GitHub Pages:</strong> Sube la versión más reciente de <code>mod-dia9.js</code> desde tu carpeta local y recarga la página (Ctrl+F5).</div>';
+    }
+  } catch(e) { console.error(e); }
 </script>
 </body>
 </html>

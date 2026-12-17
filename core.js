@@ -25,7 +25,9 @@ const MODULE_META = {
   mod7: ['Módulo 7: Mapas de Karnaugh (2–5 Variables) y Quine-McCluskey', 'Resuelve paso a paso con lazos de colores sobre el mapa, condiciones Don\'t Care (X), EPIs, método tabular y riesgos estáticos.'],
   mod8: ['Módulo 8: Sumadores, CLA, ALU y MUX / DEMUX (Días 5–6)', 'Medio Sumador, Sumador Completo, Sumador-Restador con Overflow, Carry Look-Ahead, Slice ALU y Síntesis sin compuertas con MUX.'],
   mod9: ['Módulo 9: Decodificadores, 7-Segmentos, Prioridad y Comparadores (Día 7)', 'Decodificadores 74LS138, Display 7 Segmentos (74LS47/48), Codificador de Prioridad y Comparador 74LS85 en cascada de 8 bits.'],
-  mod10: ['Módulo 10: Feedback Digital, Latches SR/D y Metaestabilidad (Día 9)', 'Simulador en vivo de realimentación biestable, Latches SR (NOR/NAND), Gated SR, Latch D, cronograma editable, metaestabilidad y debouncer.']
+  mod10: ['Módulo 10: Feedback Digital, Latches SR/D y Metaestabilidad (Día 9)', 'Simulador en vivo de realimentación biestable, Latches SR (NOR/NAND), Gated SR, Latch D, cronograma editable, metaestabilidad y debouncer.'],
+  mod11: ['Módulo 11: Flip-Flops y Diagramas de Tiempo (Día 10)', 'Analiza FF tipo D, JK y T, preset/clear asíncronos, flancos activos, cronogramas y restricciones t_su, t_h y t_cq.'],
+  mod12: ['Módulo 12: Diagramas de Estado y FSM Mealy/Moore (Día 11)', 'Modela detectores de secuencia con solapamiento, compara Mealy y Moore, genera tablas, diagramas y códigos de estado.']
 };
 
 function switchModule(id) {
@@ -39,6 +41,8 @@ function switchModule(id) {
   if (id === 'mod8' && typeof m8Init === 'function') { m8Init(); }
   if (id === 'mod9' && typeof m9Init === 'function') { m9Init(); }
   if (id === 'mod10' && typeof renderM10All === 'function') { renderM10All(); }
+  if (id === 'mod11' && typeof m11Init === 'function') { m11Init(); }
+  if (id === 'mod12' && typeof m12Init === 'function') { m12Init(); }
 }
 
 function switchSubtab(modId, subId, btn) {
@@ -50,6 +54,8 @@ function switchSubtab(modId, subId, btn) {
   if (subId === 'm6-synth') buildCircuit();
   if (subId === 'm6-gates') { renderGateDemo(); renderAssocDemo(); }
   if (modId === 'mod10' && typeof renderM10All === 'function') { renderM10All(); }
+  if (modId === 'mod11' && typeof m11Init === 'function') { m11Init(); }
+  if (modId === 'mod12' && typeof m12Init === 'function') { m12Init(); }
 }
 
 /* ==================== MÓDULO 1: CONVERSIONES ==================== */

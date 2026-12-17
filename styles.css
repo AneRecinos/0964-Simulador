@@ -267,6 +267,9 @@ th {
   color: var(--muted);
 }
 .table-wrap { overflow-x: auto; border-radius: 10px; }
+.muted { color: var(--muted); font-size: 13px; }
+.data-table { min-width: 620px; }
+.data-table td { vertical-align: top; }
 
 .tag {
   display: inline-block;

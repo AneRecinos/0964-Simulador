@@ -700,7 +700,7 @@
       <div class="card"><div class="card-title"><span>Resolver un problema de Flip-Flops</span></div>
         <p class="muted">Introduce la secuencia muestreada en los flancos activos. Para JK escribe pares J,K separados por espacios; para D o T escribe bits separados por espacios o comas. Los eventos asíncronos se aplican antes del flanco indicado.</p>
         <div class="grid-2">
-          <div><label>Problema (descripción o enunciado)</label><input id="m11Problem" value="FF JK flanco de bajada, Q inicial=0; secuencia JK: 00 10 11 00 01" oninput="m11Solve()" style="width:100%" /></div>
+          <div style="grid-column:1/-1"><label>Enunciado completo del problema</label><textarea id="m11Problem" rows="3">Flip-Flop JK 74LS76 de flanco de bajada, Q inicial=0. Analiza la secuencia JK: 00 -> 10 -> 11 -> 00 -> 01.</textarea><div class="pill-row" style="margin-top:8px"><button class="btn btn-primary" onclick="m11SolveProblem()">Analizar enunciado y resolver</button></div></div>
           <div><label>Flip-Flop</label><select id="m11Type" onchange="m11Solve()"><option value="D">D</option><option value="JK" selected>JK</option><option value="T">T</option></select></div>
           <div><label>Flanco activo</label><select id="m11Edge" onchange="m11Solve()"><option value="rise">Subida (↑)</option><option value="fall" selected>Bajada (↓)</option></select></div>
           <div><label>Estado inicial Q₀</label><select id="m11Initial" onchange="m11Solve()"><option value="0" selected>0</option><option value="1">1</option></select></div>
@@ -712,7 +712,7 @@
       </div>
       <div class="card"><div class="card-title"><span>Restricciones temporales y frecuencia máxima</span></div>
         <p class="muted">T_clk mínimo = t_cq + suma de retardos combinacionales + t_su. t_h se verifica como restricción aparte.</p>
-        <div class="grid-4"><div><label>t_cq (ns)</label><input id="m11Tcq" type="number" value="4" min="0" step="0.1" oninput="m11Timing()"></div><div><label>t_su (ns)</label><input id="m11Tsu" type="number" value="2" min="0" step="0.1" oninput="m11Timing()"></div><div><label>t_h (ns)</label><input id="m11Th" type="number" value="1" min="0" step="0.1" oninput="m11Timing()"></div><div><label>Puertas × retardo c/u (ns)</label><input id="m11Gates" value="3 × 3" oninput="m11Timing()"></div></div><div id="m11TimingOut" style="margin-top:10px"></div>
+        <div class="grid-4"><div><label>t_cq (ns)</label><input id="m11Tcq" type="number" value="4" min="0" step="0.1" oninput="m11Timing()"></div><div><label>t_su (ns)</label><input id="m11Tsu" type="number" value="2" min="0" step="0.1" oninput="m11Timing()"></div><div><label>t_h (ns)</label><input id="m11Th" type="number" value="1" min="0" step="0.1" oninput="m11Timing()"></div><div><label>Puertas × retardo c/u (ns)</label><input id="m11Gates" value="3 × 3" oninput="m11Timing()"></div><div><label>Reloj de entrada para divisor (MHz)</label><input id="m11Fclk" type="number" value="80" min="0" step="0.1" oninput="m11Timing()"></div><div><label>Etapas FF-T en cascada</label><input id="m11Stages" type="number" value="3" min="0" max="32" step="1" oninput="m11Timing()"></div></div><div id="m11TimingOut" style="margin-top:10px"></div>
       </div>
       <div class="card"><div class="card-title"><span>Del latch transparente al Flip-Flop por flanco</span></div><div class="grid-2"><div class="step-item"><strong>Latch D (nivel):</strong> cuando EN=1, Q sigue continuamente a D; en una cadena, varios latches pueden quedar transparentes a la vez y el dato puede atravesar más de una etapa.</div><div class="step-item"><strong>Flip-Flop D (flanco):</strong> captura D una vez en la transición activa y conserva Q entre flancos. En un Master-Slave, el maestro abre con CLK=1 y el esclavo con CLK=0; el cambio se transfiere en el flanco de bajada. Triángulo = flanco; burbuja + triángulo = flanco de bajada.</div></div></div>
     </section>
@@ -720,12 +720,13 @@
     <section id="mod12" class="mod-section hidden">
       <div class="card"><div class="card-title"><span>Resolver un problema de FSM paso a paso</span></div>
         <p class="muted">El modo detector construye una FSM determinista con solapamiento para cualquier patrón binario. También puedes calcular codificación, estados no usados y entradas de excitación.</p>
-        <div class="pill-row" style="margin-bottom:12px"><button class="btn btn-sm" onclick="setVal('m12Mode','detector');setVal('m12Problem','Detector de secuencia 1011 con solapamiento');setVal('m12Model','mealy');m12RenderFields()">Tarea: 1011 Mealy</button><button class="btn btn-sm" onclick="setVal('m12Mode','detector');setVal('m12Problem','Detector de secuencia 110 con solapamiento');setVal('m12Model','moore');m12RenderFields()">Tarea: 110 Moore</button><button class="btn btn-sm" onclick="m12Preset('assignment')">6 estados Gray</button><button class="btn btn-sm" onclick="m12Preset('excitation')">Excitación JK</button></div>
+        <div class="pill-row" style="margin-bottom:12px"><button class="btn btn-sm" onclick="m12Preset('1011')">Tarea: 1011 Mealy</button><button class="btn btn-sm" onclick="m12Preset('110')">Tarea: 110 Moore</button><button class="btn btn-sm" onclick="m12Preset('assignment')">6 estados Gray</button><button class="btn btn-sm" onclick="m12Preset('excitation')">Excitación JK</button></div>
         <div class="grid-2"><div><label>Tipo de problema</label><select id="m12Mode" onchange="m12RenderFields()"><option value="detector">Detector de secuencia</option><option value="assignment">Asignación de estados</option><option value="excitation">Tabla de excitación</option></select></div>
-          <div id="m12ModelWrap"><label>Modelo de salida</label><select id="m12Model" onchange="m12Solve()"><option value="mealy">Mealy</option><option value="moore">Moore</option></select></div>
-          <div id="m12PatternWrap"><label>Enunciado / patrón binario (ej. detectar 1011 con solapamiento)</label><input id="m12Problem" value="Detector de secuencia 1011 con solapamiento" oninput="m12Solve()" style="width:100%"></div>
+          <div id="m12ModelWrap"><label>Modelo de salida</label><select id="m12Model" onchange="m12Solve()"><option value="mealy">Mealy</option><option value="moore">Moore</option><option value="compare">Comparar ambos</option></select></div>
+          <div id="m12PatternWrap" style="grid-column:1/-1"><label>Enunciado completo del problema</label><textarea id="m12Problem" rows="3">Diseña un detector Mealy para la secuencia 1011 con solapamiento. Traza las salidas para X=1 0 1 1 0 1 1.</textarea><div class="pill-row" style="margin-top:8px"><button class="btn btn-primary" onclick="m12SolveProblem()">Analizar enunciado y resolver</button></div></div>
+          <div id="m12StreamWrap"><label>Cadena de entrada para trazar (opcional)</label><input id="m12InputStream" value="1 0 1 1 0 1 1" oninput="m12Solve()" style="width:100%;font-family:var(--mono)"></div>
           <div id="m12StatesWrap" class="hidden"><label>Número de estados M</label><input id="m12States" type="number" min="1" value="4" oninput="m12Solve()"></div>
-          <div id="m12EncodingWrap" class="hidden"><label>Codificación</label><select id="m12Encoding" onchange="m12Solve()"><option value="binary">Binaria</option><option value="gray">Gray (secuencia cíclica)</option><option value="onehot">One-Hot</option></select></div>
+          <div id="m12EncodingWrap" class="hidden"><label>Codificación</label><select id="m12Encoding" onchange="m12Solve()"><option value="binary">Binaria</option><option value="gray">Gray (secuencia cíclica)</option><option value="onehot">One-Hot</option><option value="compare">Comparar binaria, Gray y One-Hot</option></select></div>
           <div id="m12TransitionWrap" class="hidden"><label>Transición Q→Q' (bits; vectorial: 00→01, 01→11)</label><input id="m12Transition" value="00→01; 01→11; 11→10; 10→00" oninput="m12Solve()"></div>
           <div id="m12FFWrap" class="hidden"><label>Flip-Flop para excitación</label><select id="m12FF" onchange="m12Solve()"><option>D</option><option>JK</option><option>T</option></select></div>
         </div>
@@ -738,8 +739,8 @@
 <script src="core.js?v=20261217a"></script>
 <script src="mod-u1-extra.js?v=20261215b"></script>
 <script src="mod-dia9.js?v=20261215c"></script>
-<script src="mod-dia10.js?v=20261217a"></script>
-<script src="mod-dia11.js?v=20261217a"></script>
+<script src="mod-dia10.js?v=20261217b"></script>
+<script src="mod-dia11.js?v=20261217b"></script>
 <script>
   try { calcM1(); solveBaseEq(); sortMultiBase(); calcBus(); } catch(e) { console.error(e); }
   try { calcM2(); calcM3(); renderM3Inspector(); } catch(e) { console.error(e); }

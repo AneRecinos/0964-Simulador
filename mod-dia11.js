@@ -116,20 +116,22 @@ function m12Detector(out) {
 }
 
 function m12DrawGraph(n, transitions, model, full) {
+function m12DrawGraph(n, transitions, model, full) {
   const markerId = `m12Arrow-${model}`;
   const W=Math.max(560,n*72),H=Math.max(360,n*54),cx=W/2,cy=H/2,R=Math.min(W,H)*0.36, r=25;
   const pts=Array.from({length:n},(_,i)=>({x:cx+R*Math.cos(-Math.PI/2+2*Math.PI*i/n),y:cy+R*Math.sin(-Math.PI/2+2*Math.PI*i/n)}));
   let s=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;min-width:500px;height:${H}px"><defs><marker id="${markerId}" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0 L0 6 L8 3 z" fill="#94a3b8"/></marker></defs><path d="M${pts[0].x-54} ${pts[0].y} L${pts[0].x-r-3} ${pts[0].y}" stroke="#fbbf24" stroke-width="2" marker-end="url(#${markerId})"/><text x="${pts[0].x-58}" y="${pts[0].y-8}" fill="#fbbf24" font-size="12">Reset</text>`;
   for (const t of transitions) {
     const a=pts[t.from],b=pts[t.to];
+    const label = `${t.bit}${model==='mealy'?'/'+t.z:''}`;
     if (t.from===t.to) {
       const d=`M${a.x-r/2} ${a.y-r/2} Q${a.x-35} ${a.y-60} ${a.x+r/2} ${a.y-r/2}`;
-      s+=`<path d="${d}" fill="none" stroke="#94a3b8" marker-end="url(#${markerId})"/><text x="${a.x-6}" y="${a.y-r-29}" text-anchor="middle" fill="#e2e8f0" font-size="12">${t.bit}${model==='mealy'?'/'+t.z:''}</text>`;
+      s+=`<path d="${d}" fill="none" stroke="#94a3b8" marker-end="url(#${markerId})"/><text x="${a.x-6}" y="${a.y-r-29}" text-anchor="middle" fill="#111827" stroke="#ffffff" stroke-width="4" paint-order="stroke" font-size="12" font-weight="600">${label}</text>`;
     } else {
       const dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy),ux=dx/len,uy=dy/len,nx=-uy,ny=ux;
       const start={x:a.x+ux*(r+2),y:a.y+uy*(r+2)},end={x:b.x-ux*(r+5),y:b.y-uy*(r+5)};
       const sign=t.bit==='0'?1:-1, bend=12*sign, mx=(start.x+end.x)/2+nx*bend,my=(start.y+end.y)/2+ny*bend;
-      s+=`<path d="M${start.x} ${start.y} Q${mx} ${my} ${end.x} ${end.y}" fill="none" stroke="#94a3b8" marker-end="url(#${markerId})"/><text x="${mx+nx*10}" y="${my+ny*10}" text-anchor="middle" fill="#e2e8f0" font-size="12">${t.bit}${model==='mealy'?'/'+t.z:''}</text>`;
+      s+=`<path d="M${start.x} ${start.y} Q${mx} ${my} ${end.x} ${end.y}" fill="none" stroke="#94a3b8" marker-end="url(#${markerId})"/><text x="${mx+nx*14}" y="${my+ny*14}" text-anchor="middle" fill="#111827" stroke="#ffffff" stroke-width="4" paint-order="stroke" font-size="12" font-weight="600">${label}</text>`;
     }
   }
   pts.forEach((p,i)=>{const z=model==='moore'&&i===full?1:0;s+=`<circle cx="${p.x}" cy="${p.y}" r="${r}" fill="var(--card-2)" stroke="${z?'#34d399':'#60a5fa'}" stroke-width="2.5"/><text x="${p.x}" y="${p.y+4}" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">S${i}${model==='moore'?'/'+z:''}</text>`;});
